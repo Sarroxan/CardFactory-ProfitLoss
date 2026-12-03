@@ -8,13 +8,13 @@ or released without the owner's say-so. A push to `main` starts a build.
 
 
 
-## On branch `next-features` (owner, 3 Dec 2026) - not built or released yet
+## Released - v1.2.2 (3 Dec 2026, owner's say-so: "Release"), from branch `next-features`
 
 | Change | State |
 |---|---|
-| Daily Briefing page 2 (concept B1): Add-on Sales shows the top 5 tracked items (was 4) plus the yellow Total row; rows 21 pt apart (were 24), same box and letter sizes. DailyBriefingSheet.AddOnColumns 4 → 5, AddOnRowStep 24 → 21. | Written, not built |
-| New date pulls straight away (owner, 3 Dec): after OK on the calendar, if the period changed, signed in and nothing pulling, PeriodDate_Click runs the same as the Refresh / Generate reports button (GrabFlooidReportsAsync(fresh: !_reportsActive)). Signed out or busy: as before. No new UI. | Written, not built |
-| Fix (owner's photo, 3 Dec): on a week, Branch Performance (Performance tab, its totals strip: sales, transactions, units, ABV, AUB) showed only the last day (Sun) while Team Performance showed the week. ApplyBranchPerformance now uses Flooid's PERIOD SUMMARY hours and period totals when the report has more than one day. One day unchanged. | Written, not built |
+| Daily Briefing page 2 (concept B1): Add-on Sales shows the top 5 tracked items (was 4) plus the yellow Total row; rows 21 pt apart (were 24), same box and letter sizes. DailyBriefingSheet.AddOnColumns 4 → 5, AddOnRowStep 24 → 21. | Released in 1.2.2 |
+| New date pulls straight away (owner, 3 Dec): after OK on the calendar, if the period changed, signed in and nothing pulling, PeriodDate_Click runs the same as the Refresh / Generate reports button (GrabFlooidReportsAsync(fresh: !_reportsActive)). Signed out or busy: as before. No new UI. | Released in 1.2.2 |
+| Fix (owner's photo, 3 Dec): on a week, Branch Performance (Performance tab, its totals strip: sales, transactions, units, ABV, AUB) showed only the last day (Sun) while Team Performance showed the week. ApplyBranchPerformance now uses Flooid's PERIOD SUMMARY hours and period totals when the report has more than one day. One day unchanged. | Released in 1.2.2 |
 ## Released - v1.2.1 (3 Dec 2026, owner's say-so: "Release"), from branch `next-features`
 
 | Change | State |
