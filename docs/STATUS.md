@@ -13,6 +13,7 @@ or released without the owner's say-so. A push to `main` starts a build.
 | Change | State |
 |---|---|
 | Daily Briefing page 2 (concept B1): Add-on Sales shows the top 5 tracked items (was 4) plus the yellow Total row; rows 21 pt apart (were 24), same box and letter sizes. DailyBriefingSheet.AddOnColumns 4 → 5, AddOnRowStep 24 → 21. | Written, not built |
+| New date pulls straight away (owner, 3 Dec): after OK on the calendar, if the period changed, signed in and nothing pulling, PeriodDate_Click runs the same as the Refresh / Generate reports button (GrabFlooidReportsAsync(fresh: !_reportsActive)). Signed out or busy: as before. No new UI. | Written, not built |
 ## Released - v1.2.1 (3 Dec 2026, owner's say-so: "Release"), from branch `next-features`
 
 | Change | State |

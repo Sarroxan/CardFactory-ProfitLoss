@@ -750,9 +750,10 @@ public partial class MainWindow : Window
     // K1: one date button. Single day or date range is chosen inside the calendar, so the
     // main screen no longer needs its own Day / Range switch. The stored values are still
     // Daily and Date Range, so saved files and every report path are unchanged.
-    private void PeriodDate_Click(object sender, RoutedEventArgs e)
+    private async void PeriodDate_Click(object sender, RoutedEventArgs e)
     {
         if (DataContext is not MainViewModel viewModel) return;
+        var before = (viewModel.HistoricalTargetMode, viewModel.RangeStartDate?.Date, viewModel.SelectedDate?.Date);
 
         var isRange = string.Equals(viewModel.HistoricalTargetMode, "Date Range", StringComparison.OrdinalIgnoreCase);
         var dialog = new ThemedDatePickerWindow(
@@ -776,6 +777,15 @@ public partial class MainWindow : Window
             viewModel.HistoricalTargetMode = "Daily";
             viewModel.SelectedDate = dialog.SelectedDate;
         }
+
+        // Owner, 3 Dec 2026: a new date pulls its figures straight away - the same as pressing
+        // Refresh (or Generate reports on Reports) - when signed in and nothing is already pulling.
+        // Signed out or busy: as before, press the button when ready.
+        var after = (viewModel.HistoricalTargetMode, viewModel.RangeStartDate?.Date, viewModel.SelectedDate?.Date);
+        if (after == before) return;
+        if (_flooidGrabBusy || _flooidLoginWindow is not { IsSignedIn: true }) return;
+        AppFiles.AppendDiagnostic($"[{DateTime.Now:HH:mm:ss}] New date on the calendar - pulling its figures{Environment.NewLine}");
+        await GrabFlooidReportsAsync(fresh: !_reportsActive);
     }
 
     // Stage 6B.30: the speed control reflects the file rather than assuming, so opening
