@@ -79,12 +79,22 @@ public partial class FlooidLoginWindow : Window
         set => SetValue(PeopleHubTickVisibilityProperty, value);
     }
 
-    public void SetPeopleHubSignedIn(bool signedIn)
+    /// <summary>The PeopleHub side's tick and "Budgets saved to …" line (concept C1).</summary>
+    public void SetPeopleHubSaved(DateTime? lastDay)
     {
-        PeopleHubTickVisibility = signedIn ? Visibility.Visible : Visibility.Collapsed;
-        if (PeopleHubSignedInText is null) return;
-        PeopleHubSignedInText.Visibility = signedIn ? Visibility.Visible : Visibility.Collapsed;
-        PeopleHubSignInButton.Content = signedIn ? "Sign in again" : "Sign in with Microsoft";
+        var current = lastDay is { } last && last.Date >= DateTime.Today;
+        PeopleHubTickVisibility = current ? Visibility.Visible : Visibility.Collapsed;
+        if (PeopleHubSavedText is null) return;
+        PeopleHubSavedText.Inlines.Clear();
+        if (lastDay is { } day)
+        {
+            PeopleHubSavedText.Inlines.Add(new System.Windows.Documents.Run("Budgets saved to "));
+            PeopleHubSavedText.Inlines.Add(new System.Windows.Documents.Run(day.ToString("ddd d MMM", System.Globalization.CultureInfo.GetCultureInfo("en-GB"))) { FontWeight = FontWeights.Bold });
+        }
+        else
+        {
+            PeopleHubSavedText.Inlines.Add(new System.Windows.Documents.Run("No budgets saved yet"));
+        }
     }
 
     /// <summary>Opens on the PeopleHub side (from the main window's "Sign in to PeopleHub").</summary>

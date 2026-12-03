@@ -573,6 +573,9 @@
                                                     Click="AccountForget_Click" />
                                             <Button Content="Open Flooid back office" Style="{StaticResource AccountMenuItemStyle}"
                                                     Click="AccountOpenFlooid_Click" />
+                                            <!-- Owner, 3 Dec 2026 (concept C1): PeopleHub is reached from here once Flooid is connected. -->
+                                            <Button x:Name="AccountPeopleHubButton" Content="Connect PeopleHub" Style="{StaticResource AccountMenuItemStyle}"
+                                                    Click="AccountPeopleHub_Click" />
                                         </StackPanel>
                                     </Border>
                                 </Popup>
@@ -582,9 +585,9 @@
                                      line. Right edge held at 1206 and vertical centre held at 45, so
                                      it shrinks in place and nothing else in the header moves. -->
                                 <Button x:Name="FlooidConnectButton"
-                                        Canvas.Left="966"
+                                        Canvas.Left="1034"
                                         Canvas.Top="27"
-                                        Width="114"
+                                        Width="172"
                                         Height="36"
                                         Padding="0"
                                         Background="Transparent"
@@ -611,11 +614,12 @@
                                                  the yellow border, so it stands out on the navy header (6B.60). The grey
                                                  dot is darker (#8A99AD) to read on white, and the yellow "signing in"
                                                  dot gets a thin navy ring for the same reason. -->
-                                            <Border x:Name="FlooidPill" Background="White" BorderBrush="{StaticResource CfYellow}" BorderThickness="2,2,0,2" CornerRadius="18,0,0,18">
-                                                <Grid Margin="14,0,10,0">
-                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                    <Ellipse x:Name="FlooidTemplateVersionDot" Grid.Column="0" Width="9" Height="9" Fill="#8A99AD" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                    <TextBlock x:Name="FlooidConnectText" Grid.Column="1" Text="Flooid" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                            <Border x:Name="FlooidPill" Background="White" BorderBrush="{StaticResource CfYellow}" BorderThickness="2" CornerRadius="18">
+                                                <Grid Margin="13,0,11,0">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
+                                                    <Ellipse x:Name="FlooidTemplateVersionDot" Grid.Column="0" Width="9" Height="9" Fill="#8A99AD" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                    <TextBlock x:Name="FlooidConnectText" Grid.Column="1" Text="CONNECT" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                    <Path x:Name="FlooidConnectArrow" Grid.Column="2" Data="M2,8 L16,8 M11,3 L16,8 L11,13" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="16" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Grid>
                                             </Border>
                                             <ControlTemplate.Triggers>
@@ -627,6 +631,8 @@
                                                      timed the session out. -->
                                                 <Trigger Property="Tag" Value="Good">
                                                     <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="#35C46F"/>
+                                                    <Setter TargetName="FlooidConnectText" Property="Text" Value="CONNECTED"/>
+                                                    <Setter TargetName="FlooidConnectArrow" Property="Visibility" Value="Collapsed"/>
                                                 </Trigger>
                                                 <Trigger Property="Tag" Value="Working">
                                                     <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="{StaticResource CfYellow}"/>
@@ -638,54 +644,6 @@
                                         </ControlTemplate>
                                     </Button.Template>
                                </Button>
-                                <!-- PeopleHub (owner, 3 Dec 2026, concept H2): the sign-in pill split in two - Flooid on
-                                     the left (as before: signs in, or opens the account menu), PeopleHub on the right
-                                     with its own dot (green signed in, red not). -->
-                                <Button x:Name="PeopleHubPillButton"
-                                        Canvas.Left="1080"
-                                        Canvas.Top="27"
-                                        Width="126"
-                                        Height="36"
-                                        Padding="0"
-                                        Background="Transparent"
-                                        BorderThickness="0"
-                                        Cursor="Hand"
-                                        Click="PeopleHubPill_Click">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="PeopleHubPill" Background="White" BorderBrush="{StaticResource CfYellow}" BorderThickness="0,2,2,2" CornerRadius="0,18,18,0">
-                                                <Grid>
-                                                    <Border Width="1.5" HorizontalAlignment="Left" Margin="0,5" Background="#DCE5F0"/>
-                                                    <StackPanel Orientation="Horizontal" Margin="12,0,12,0" VerticalAlignment="Center">
-                                                        <Ellipse Width="9" Height="9" VerticalAlignment="Center" Margin="0,0,8,0">
-                                                            <Ellipse.Style>
-                                                                <Style TargetType="Ellipse">
-                                                                    <Setter Property="Fill" Value="#FF6B73"/>
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding PeopleHubSignedIn}" Value="True"><Setter Property="Fill" Value="#35C46F"/></DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </Ellipse.Style>
-                                                        </Ellipse>
-                                                        <TextBlock Text="PeopleHub" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
-                                                    </StackPanel>
-                                                </Grid>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="PeopleHubPill" Property="Background" Value="#FFF8D8"/></Trigger>
-                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="PeopleHubPill" Property="Background" Value="#FFF0A8"/></Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                    <Button.Style>
-                                        <Style TargetType="Button">
-                                            <Setter Property="ToolTip" Value="PeopleHub: not signed in - press to sign in (fills the Sales target from XD Roster)"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding PeopleHubSignedIn}" Value="True"><Setter Property="ToolTip" Value="PeopleHub: signed in - Sales target from XD Roster. Press to sign out."/></DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Button.Style>
-                                </Button>
                             </Canvas>
                         </Border>
 
@@ -2105,20 +2063,48 @@
                                                      TextChanged="NumericTextBox_TextChanged"
                                                      LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
                                         </Border>
-                                            <!-- PeopleHub (owner, 3 Dec 2026, concept X1): green "XD Roster" tab while the box holds
-                                                 XD Roster's Budget Sales; signed out, a tab that opens the PeopleHub sign-in. -->
+                                            <!-- PeopleHub (owner, 3 Dec 2026, concepts X1, C1 + W1): one tab - Connect PeopleHub / green
+                                                 XD Roster / amber days left / red update needed. Pressing it (not the green one)
+                                                 opens the PeopleHub sign-in. -->
                                             <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,-8" Height="13" Padding="7,0"
-                                                    Background="#1B6B5A" CornerRadius="7,7,0,0" Cursor="Help"
-                                                    ToolTip="Budget Sales from XD Roster (PeopleHub) for this date. Type over it to use your own."
-                                                    Visibility="{Binding SalesTargetFromXdRoster, Converter={StaticResource LastYearChipVisibility}}">
-                                                <TextBlock Text="XD Roster" Foreground="White" FontFamily="Arial" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" />
-                                            </Border>
-                                            <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,-8" Height="13" Padding="7,0"
-                                                    Background="White" BorderBrush="#1B6B5A" BorderThickness="1,1,1,0" CornerRadius="7,7,0,0" Cursor="Hand"
-                                                    ToolTip="Sign in to PeopleHub to fill the Sales target from XD Roster's Budget Sales"
-                                                    MouseLeftButtonUp="PeopleHubSignIn_Click"
-                                                    Visibility="{Binding PeopleHubSignedOut, Converter={StaticResource LastYearChipVisibility}}">
-                                                <TextBlock Text="Sign in to PeopleHub" Foreground="#1B6B5A" FontFamily="Arial" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" />
+                                                    CornerRadius="7,7,0,0" MouseLeftButtonUp="PeopleHubSignIn_Click">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Setter Property="Cursor" Value="Hand"/>
+                                                        <Setter Property="Background" Value="White"/>
+                                                        <Setter Property="BorderBrush" Value="#1B6B5A"/>
+                                                        <Setter Property="BorderThickness" Value="1,1,1,0"/>
+                                                        <Setter Property="ToolTip" Value="Connect PeopleHub to save XD Roster's Budget Sales for the next 4 weeks as the Sales target"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding XdRosterChipState}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                                            <DataTrigger Binding="{Binding XdRosterChipState}" Value="Good">
+                                                                <Setter Property="Background" Value="#1B6B5A"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Help"/>
+                                                                <Setter Property="ToolTip" Value="Budget Sales from XD Roster for this date. Type over it to use your own."/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding XdRosterChipState}" Value="Warn">
+                                                                <Setter Property="Background" Value="#F5A623"/><Setter Property="BorderThickness" Value="0"/>
+                                                                <Setter Property="ToolTip" Value="The saved XD Roster budgets run out soon - press to connect PeopleHub and save the next 4 weeks"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding XdRosterChipState}" Value="Bad">
+                                                                <Setter Property="Background" Value="#C53D46"/><Setter Property="BorderThickness" Value="0"/>
+                                                                <Setter Property="ToolTip" Value="No XD Roster budget saved for today - press to connect PeopleHub and save the next 4 weeks"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock Text="{Binding XdRosterChipText}" FontFamily="Arial" FontSize="9" FontWeight="Bold" VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#1B6B5A"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding XdRosterChipState}" Value="Good"><Setter Property="Foreground" Value="White"/></DataTrigger>
+                                                                <DataTrigger Binding="{Binding XdRosterChipState}" Value="Bad"><Setter Property="Foreground" Value="White"/></DataTrigger>
+                                                                <DataTrigger Binding="{Binding XdRosterChipState}" Value="Warn"><Setter Property="Foreground" Value="#183153"/></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </Border>
                                         </Grid>
                                         <TextBlock Text="{Binding SalesSummaryText}" Tag="{Binding SalesVarianceState}" Style="{StaticResource HtmlMetricTextStyle}" FontSize="13" MinWidth="80" Margin="14,0,0,0" />

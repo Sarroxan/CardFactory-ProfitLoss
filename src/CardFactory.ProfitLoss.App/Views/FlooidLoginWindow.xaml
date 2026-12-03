@@ -192,7 +192,7 @@
                                 <TextBlock Text="Card Factory" FontFamily="{StaticResource CfLogoSmallFont}" FontSize="12" Foreground="White" />
                                 <TextBlock Text="Profit &amp; Loss" FontFamily="{StaticResource CfTitleFont}" FontSize="28"
                                            Foreground="White" Margin="0,-2,0,0" />
-                                <TextBlock Text="Sign in with your Flooid account" FontFamily="Arial" FontSize="11"
+                                <TextBlock Text="Connect to carry on" FontFamily="Arial" FontSize="11"
                                            Foreground="#D6E4F5" Margin="0,1,0,0" />
                             </StackPanel>
                         </StackPanel>
@@ -244,22 +244,16 @@
                         </UniformGrid>
                     </Border>
 
-                    <!-- PeopleHub side: Microsoft's own page opens in the PeopleHub window. -->
+                    <!-- PeopleHub side (concept C1): saves XD Roster's Budget Sales for the next 4 weeks; Microsoft's own
+                         page opens in the PeopleHub window. -->
                     <StackPanel x:Name="PeopleHubSidePanel" Margin="26,18,26,22" Visibility="Collapsed">
                         <TextBlock TextWrapping="Wrap" FontFamily="Arial" FontSize="12.5" Foreground="{StaticResource CfInk}">
-                            <Run Text="Gets your" /><Run Text=" Budget Sales " FontWeight="Bold" /><Run Text="from XD Roster for the Sales target." />
+                            <Run Text="Saves your" /><Run Text=" Budget Sales " FontWeight="Bold" /><Run Text="from XD Roster for the next 4 weeks." />
                         </TextBlock>
-                        <Button x:Name="PeopleHubSignInButton" Content="Sign in with Microsoft" Height="40" Margin="0,14,0,0"
+                        <Button x:Name="PeopleHubSignInButton" Content="Connect with Microsoft" Height="40" Margin="0,14,0,0"
                                 FontSize="13" Style="{StaticResource ModernSecondaryButtonStyle}" Click="PeopleHubSignIn_Click" />
-                        <TextBlock x:Name="PeopleHubSignedInText" Visibility="Collapsed" Margin="0,10,0,0" HorizontalAlignment="Center"
-                                   Text="✓ Signed in to PeopleHub" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="#1D8F4E" />
-                        <TextBlock Margin="4,12,0,0" FontFamily="Arial" FontSize="11.5" Foreground="{StaticResource CfMuted}" LineHeight="19">
-                            <Run Text="1.  Your work email" /><LineBreak />
-                            <Run Text="2.  Your password" /><LineBreak />
-                            <Run Text="3.  The code from your authenticator app" />
-                        </TextBlock>
-                        <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}"
-                                   Text="Microsoft's own page - the app doesn't keep your Microsoft password. Signed out when the app closes." />
+                        <TextBlock x:Name="PeopleHubSavedText" Margin="0,10,0,0" FontFamily="Arial" FontSize="11" Foreground="{StaticResource CfMuted}"
+                                   Text="No budgets saved yet" />
                     </StackPanel>
 
                     <Grid x:Name="FlooidSidePanel" Margin="26,18,26,22">
@@ -300,7 +294,7 @@
                         </CheckBox>
 
                         <Button x:Name="LoginSubmitButton"
-                                Content="Login"
+                                Content="Connect"
                                 Tag="NoGlyph"
                                 Height="40"
                                 FontSize="13"

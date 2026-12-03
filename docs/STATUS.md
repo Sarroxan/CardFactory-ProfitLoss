@@ -15,6 +15,7 @@ or released without the owner's say-so. A push to `main` starts a build.
 | Change | State |
 |---|---|
 | Flooid's page flashed for about a second after signing in (owner, 3 Dec): once signed in the card hid and revealed the browser until the 0.9 s auto-close. FlooidLoginWindow.UpdateCustomLoginPanel now hides the window at once when signed in (not for "Open Flooid back office"). | Written, not built |
+| PeopleHub reworked (concepts C1 + W1, owner 3 Dec 21:49): header back to one Flooid pill, signed-out text CONNECT (was FLOOID LOGIN); sign-in window keeps the Flooid / PeopleHub switch, buttons Connect / Connect with Microsoft, PeopleHub side shows "Budgets saved to …"; account menu "Connect PeopleHub · budgets to …". Connecting saves Budget Sales per day from this Monday to today+27 (XdRosterBudgetStore, DPAPI xd-roster-budgets.json, days older than 8 weeks dropped); the Sales target fills from the saved days without signing in. One tab under it: Connect PeopleHub / green XD Roster / amber "n days left – update" (≤ 7) / red "update needed". The PeopleHub sign-in is still never kept. | Written, not built |
 ## Released - v1.2.3 (3 Dec 2026, owner's say-so: "Release it so I'll update and test"), from branch `next-features`
 
 | Change | State |

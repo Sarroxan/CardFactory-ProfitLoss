@@ -224,19 +224,77 @@ public sealed class MainViewModel : ObservableObject
     public bool SalesTargetFromXdRoster
     {
         get => _salesTargetFromXdRoster;
-        private set => SetProperty(ref _salesTargetFromXdRoster, value);
+        private set
+        {
+            if (SetProperty(ref _salesTargetFromXdRoster, value)) UpdateXdRosterChip();
+        }
+    }
+
+    // The one tab under the Sales target (owner, 3 Dec 2026, concepts C1 + W1): "Connect PeopleHub"
+    // before any budgets are saved; green "XD Roster" while the box holds a saved budget; amber
+    // "XD Roster · n days left – update" with a week or less saved; red "update needed" when today
+    // isn't saved. States: "", Connect, Good, Warn, Bad.
+    private DateTime? _xdRosterLastDay;
+    private bool _xdRosterEverSaved;
+    private string _xdRosterChipState = string.Empty;
+    private string _xdRosterChipText = string.Empty;
+
+    public string XdRosterChipState
+    {
+        get => _xdRosterChipState;
+        private set => SetProperty(ref _xdRosterChipState, value);
+    }
+
+    public string XdRosterChipText
+    {
+        get => _xdRosterChipText;
+        private set => SetProperty(ref _xdRosterChipText, value);
+    }
+
+    public void SetXdRosterCoverage(DateTime? lastDay)
+    {
+        _xdRosterLastDay = lastDay?.Date;
+        _xdRosterEverSaved = lastDay is not null;
+        UpdateXdRosterChip();
+    }
+
+    private void UpdateXdRosterChip()
+    {
+        var today = DateTime.Today;
+        if (!_xdRosterEverSaved)
+        {
+            XdRosterChipText = "Connect PeopleHub";
+            XdRosterChipState = "Connect";
+            return;
+        }
+        var daysLeft = (_xdRosterLastDay!.Value - today).Days + 1;
+        if (daysLeft <= 0)
+        {
+            XdRosterChipText = "XD Roster · update needed";
+            XdRosterChipState = "Bad";
+        }
+        else if (daysLeft <= 7)
+        {
+            XdRosterChipText = $"XD Roster · {daysLeft} day{(daysLeft == 1 ? "" : "s")} left – update";
+            XdRosterChipState = "Warn";
+        }
+        else if (SalesTargetFromXdRoster)
+        {
+            XdRosterChipText = "XD Roster";
+            XdRosterChipState = "Good";
+        }
+        else
+        {
+            XdRosterChipText = string.Empty;
+            XdRosterChipState = string.Empty;
+        }
     }
 
     public bool PeopleHubSignedIn
     {
         get => _peopleHubSignedIn;
-        set
-        {
-            if (SetProperty(ref _peopleHubSignedIn, value)) OnPropertyChanged(nameof(PeopleHubSignedOut));
-        }
+        set => SetProperty(ref _peopleHubSignedIn, value);
     }
-
-    public bool PeopleHubSignedOut => !_peopleHubSignedIn;
 
     public void SetSalesTargetFromXdRoster(decimal budgetSales)
     {

@@ -127,6 +127,7 @@ public partial class MainWindow : Window
         SetBranchPerformanceView(false);
         SetBranchDetailView(BranchDetail.Performance);
         InitialiseAddOns();
+        ShowXdRosterCoverage();   // the tab under the Sales target, from the budgets saved on this PC
         StartAutoRefresh();
 
         FitToWorkArea();
@@ -1579,6 +1580,9 @@ public partial class MainWindow : Window
         AccountForgetButton.IsEnabled = CredentialStore.Exists || !string.IsNullOrWhiteSpace(user)
                                         || FlooidLoginWindow.RememberedStoreCode is not null;
         AccountChangeStoreButton.Visibility = FlooidLoginWindow.AccountHasSeveralStores ? Visibility.Visible : Visibility.Collapsed;
+        AccountPeopleHubButton.Content = _xdBudgets.LastDay is { } savedTo
+            ? $"Connect PeopleHub · budgets to {savedTo:d MMM}"
+            : "Connect PeopleHub";
         FlooidAccountMenu.IsOpen = true;
     }
 
@@ -1678,7 +1682,7 @@ public partial class MainWindow : Window
         var loginWindow = new FlooidLoginWindow { Owner = this };
         loginWindow.ConnectionStatusChanged += FlooidLoginWindow_ConnectionStatusChanged;
         loginWindow.PeopleHubSignInRequested += (_, _) => _ = OpenPeopleHubAsync();
-        loginWindow.SetPeopleHubSignedIn(_peopleHub.IsSignedIn);
+        loginWindow.SetPeopleHubSaved(_xdBudgets.LastDay);
         loginWindow.SignInSubmitted += FlooidLoginWindow_SignInSubmitted;
         _flooidLoginWindow = loginWindow;
         return loginWindow;
