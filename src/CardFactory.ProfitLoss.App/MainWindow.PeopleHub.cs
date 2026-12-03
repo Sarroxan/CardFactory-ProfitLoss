@@ -111,11 +111,14 @@ public partial class MainWindow
     // The "Sign in to PeopleHub" tab under the Sales target.
     private void PeopleHubSignIn_Click(object sender, MouseButtonEventArgs e) => _ = OpenPeopleHubAsync();
 
-    private void AccountPeopleHub_Click(object sender, RoutedEventArgs e)
+    // The PeopleHub half of the header pill (concept H2): signs in, or offers to sign out.
+    private void PeopleHubPill_Click(object sender, RoutedEventArgs e)
     {
-        FlooidAccountMenu.IsOpen = false;
         if (_peopleHub.IsSignedIn)
         {
+            var sure = new ThemedConfirmationWindow("PeopleHub", "Sign out of PeopleHub?",
+                "The Sales target stops filling from XD Roster until you sign in again.", "Sign out") { Owner = this };
+            if (sure.ShowDialog() != true) return;
             _peopleHub.Refresh = null;
             _peopleHub.SignOut();
             _peopleHubWindow?.CloseForGood();   // its cookies go with it

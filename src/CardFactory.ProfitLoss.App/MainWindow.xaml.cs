@@ -1579,7 +1579,6 @@ public partial class MainWindow : Window
         AccountForgetButton.IsEnabled = CredentialStore.Exists || !string.IsNullOrWhiteSpace(user)
                                         || FlooidLoginWindow.RememberedStoreCode is not null;
         AccountChangeStoreButton.Visibility = FlooidLoginWindow.AccountHasSeveralStores ? Visibility.Visible : Visibility.Collapsed;
-        AccountPeopleHubButton.Content = _peopleHub.IsSignedIn ? "Sign out of PeopleHub" : "Sign in to PeopleHub";
         FlooidAccountMenu.IsOpen = true;
     }
 
