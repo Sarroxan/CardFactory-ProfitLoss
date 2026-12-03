@@ -59,13 +59,13 @@ public static class DailyBriefingSheet
     public sealed record Data(DateTime Date, Measure Sales, Measure Abv, Measure Aub, IReadOnlyList<Hour> Hours,
         Reports? Reports, IReadOnlyList<Person> Team, int TeamNotShown)
     {
-        /// <summary>Page 2's Add-on Sales: the four tracked add-ons that sold the most (totals only
+        /// <summary>Page 2's Add-on Sales: the five tracked add-ons that sold the most (totals only
         /// are printed); null when not retrieved (left empty).</summary>
         public AddOnSalesSummary? AddOns { get; init; }
     }
 
-    /// <summary>Add-ons on page 2 (owner, 16 Nov 2026): the four that sold the most.</summary>
-    public const int AddOnColumns = 4;
+    /// <summary>Add-ons on page 2: the five that sold the most (owner, 3 Dec 2026, concept B1; was four).</summary>
+    public const int AddOnColumns = 5;
 
     /// <summary>The day's figures as the app holds them. Call only in single-day mode.</summary>
     /// <param name="addOns">The add-ons tracked in the Add-on Sales tab.</param>
@@ -235,7 +235,7 @@ public static class DailyBriefingSheet
     // row in yellow. No names: who sold what is in the app's Add-on Sales tab. Nothing is written
     // when add-ons weren't read.
     private const double AddOnLeft = 65.0, AddOnSoldX = 182.0, AddOnSoldWidth = 46.0, AddOnValueX = 232.0,
-        AddOnValueWidth = 68.0, AddOnFirstRow = 394.4, AddOnRowStep = 24.0, AddOnRowHeight = 18.0;
+        AddOnValueWidth = 68.0, AddOnFirstRow = 394.4, AddOnRowStep = 21.0, AddOnRowHeight = 18.0;   // B1: rows 21 pt apart (were 24) so 5 + Total fit
 
     private static void FillPageTwo(Canvas c, Data d)
     {

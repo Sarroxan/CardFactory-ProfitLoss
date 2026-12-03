@@ -7,6 +7,12 @@ Owner's rule: features and fixes are gathered first. Nothing is pushed to `main`
 or released without the owner's say-so. A push to `main` starts a build.
 
 
+
+## On branch `next-features` (owner, 3 Dec 2026) - not built or released yet
+
+| Change | State |
+|---|---|
+| Daily Briefing page 2 (concept B1): Add-on Sales shows the top 5 tracked items (was 4) plus the yellow Total row; rows 21 pt apart (were 24), same box and letter sizes. DailyBriefingSheet.AddOnColumns 4 → 5, AddOnRowStep 24 → 21. | Written, not built |
 ## Released - v1.2.1 (3 Dec 2026, owner's say-so: "Release"), from branch `next-features`
 
 | Change | State |
