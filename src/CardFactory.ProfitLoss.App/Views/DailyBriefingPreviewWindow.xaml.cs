@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Printing;
 using System.Text;
@@ -29,7 +30,14 @@ public partial class DailyBriefingPreviewWindow : Window
     // Owner, 7 Nov 2026: the Team Scorecard opens in this same window. It is a web page (the
     // P1 / W1 design), so it is shown and printed by a browser inside the window rather than
     // drawn as pages: _html is set for it, and the zoom switch and page arrows are hidden.
-    private readonly string? _html;
+    private string? _html;
+    // Owner, 3 Dec 2026 (concept T1): the week's Team Scorecard has a "Week target £" box in the
+    // top bar; typing in it rebuilds the page with that target (the Sales box and the day tiles).
+    private readonly Func<decimal, string>? _rebuildWithWeekTarget;
+    private bool _weekTargetDirty;
+    private System.Windows.Threading.DispatcherTimer? _weekTargetTimer;
+    private string? _shownPage;
+    private TaskCompletionSource? _pageShown;
     private readonly string? _fileStem;
     private CoreWebView2Environment? _htmlEnvironment;
     private bool IsWebPage => _html is not null;
@@ -86,7 +94,8 @@ public partial class DailyBriefingPreviewWindow : Window
     }
 
     /// <summary>A web page (the Team Scorecard), A4 portrait.</summary>
-    public DailyBriefingPreviewWindow(string title, string what, string fileStem, string html)
+    public DailyBriefingPreviewWindow(string title, string what, string fileStem, string html,
+        Func<decimal, string>? rebuildWithWeekTarget = null, decimal weekTarget = 0m)
     {
         InitializeComponent();
         Title = title;
@@ -101,6 +110,13 @@ public partial class DailyBriefingPreviewWindow : Window
         PagerBar.Visibility = Visibility.Collapsed;
         PageScroller.Visibility = Visibility.Collapsed;
         HtmlView.Visibility = Visibility.Visible;
+
+        _rebuildWithWeekTarget = rebuildWithWeekTarget;
+        if (rebuildWithWeekTarget is not null)
+        {
+            WeekTargetPanel.Visibility = Visibility.Visible;
+            WeekTargetBox.Text = weekTarget > 0m ? weekTarget.ToString("#,##0.##", CultureInfo.GetCultureInfo("en-GB")) : string.Empty;
+        }
 
         var area = SystemParameters.WorkArea;
         Width = Math.Min(Math.Round(area.Width * 0.9), 1600);
@@ -126,14 +142,6 @@ public partial class DailyBriefingPreviewWindow : Window
             // The same separate browser data as "Open as a PDF" used: Flooid's sign-in is never touched.
             // Owner, 16 Nov 2026 (option 1): the page file is deleted as soon as it has been
             // shown (and when the window closes), and the browser keeps nothing on disk.
-            var folder = AppFiles.TempFolder;
-            Directory.CreateDirectory(folder);
-            var page = Path.Combine(folder, $"{_fileStem}-{DateTime.Now:HHmmss}.html");
-            var html = _html!.Contains("</head>", StringComparison.OrdinalIgnoreCase)
-                ? _html.Replace("</head>", ScreenOnly + "</head>", StringComparison.OrdinalIgnoreCase)
-                : ScreenOnly + _html;
-            await File.WriteAllTextAsync(page, html, Encoding.UTF8);
-
             var data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "CardFactory", "ProfitLoss", "WebView2-Pdf");
             Directory.CreateDirectory(data);
@@ -142,17 +150,78 @@ public partial class DailyBriefingPreviewWindow : Window
             options.ProfileName = "Preview";
             options.IsInPrivateModeEnabled = true;
             await HtmlView.EnsureCoreWebView2Async(_htmlEnvironment, options);
-            HtmlView.CoreWebView2.NavigationCompleted += (_, _) => DeletePage(page);
-            Closed += (_, _) => DeletePage(page);
+            HtmlView.CoreWebView2.NavigationCompleted += (_, _) =>
+            {
+                if (_shownPage is not null) DeletePage(_shownPage);
+                _pageShown?.TrySetResult();
+            };
+            Closed += (_, _) => { if (_shownPage is not null) DeletePage(_shownPage); };
             HtmlView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             HtmlView.CoreWebView2.Settings.AreDevToolsEnabled = false;
             HtmlView.CoreWebView2.Settings.IsZoomControlEnabled = false;
-            HtmlView.CoreWebView2.Navigate(new Uri(page).AbsoluteUri);
+            await ShowHtmlAsync();
         }
         catch (Exception ex)
         {
             ShowProblem($"The {_what.Split(" for ")[0]} could not be shown.", ex.Message);
         }
+    }
+
+    // Writes the page to a file the browser opens (deleted once shown) and waits until it has.
+    private async Task ShowHtmlAsync()
+    {
+        var folder = AppFiles.TempFolder;
+        Directory.CreateDirectory(folder);
+        if (_shownPage is not null) DeletePage(_shownPage);
+        var page = Path.Combine(folder, $"{_fileStem}-{DateTime.Now:HHmmssfff}.html");
+        var html = _html!.Contains("</head>", StringComparison.OrdinalIgnoreCase)
+            ? _html.Replace("</head>", ScreenOnly + "</head>", StringComparison.OrdinalIgnoreCase)
+            : ScreenOnly + _html;
+        await File.WriteAllTextAsync(page, html, Encoding.UTF8);
+        _shownPage = page;
+        _pageShown = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        HtmlView.CoreWebView2.Navigate(new Uri(page).AbsoluteUri);
+        await Task.WhenAny(_pageShown.Task, Task.Delay(TimeSpan.FromSeconds(10)));
+    }
+
+    // ---- Week target (concept T1) ----
+
+    private void WeekTargetBox_PreviewTextInput(object sender, TextCompositionEventArgs e) =>
+        e.Handled = !e.Text.All(c => char.IsDigit(c) || c is '.' or ',' or '£');
+
+    private void WeekTargetBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_rebuildWithWeekTarget is null || !IsLoaded) return;
+        _weekTargetDirty = true;
+        // Redraw once typing pauses, not on every key.
+        _weekTargetTimer ??= new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
+        _weekTargetTimer.Tick -= WeekTargetTimer_Tick;
+        _weekTargetTimer.Tick += WeekTargetTimer_Tick;
+        _weekTargetTimer.Stop();
+        _weekTargetTimer.Start();
+    }
+
+    private async void WeekTargetTimer_Tick(object? sender, EventArgs e)
+    {
+        _weekTargetTimer?.Stop();
+        try { await ApplyWeekTargetAsync(); }
+        catch (Exception ex) { ShowProblem("The week target could not be shown.", ex.Message); }
+    }
+
+    /// <summary>Redraws the page with the typed target, if it changed (also just before Print / Save).</summary>
+    private async Task ApplyWeekTargetAsync()
+    {
+        _weekTargetTimer?.Stop();
+        if (!_weekTargetDirty || _rebuildWithWeekTarget is null || HtmlView.CoreWebView2 is null) return;
+        _weekTargetDirty = false;
+        _html = _rebuildWithWeekTarget(TypedWeekTarget());
+        await ShowHtmlAsync();
+    }
+
+    private decimal TypedWeekTarget()
+    {
+        var text = new string(WeekTargetBox.Text.Where(c => char.IsDigit(c) || c == '.').ToArray());
+        return decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var value) ? Math.Max(0m, Math.Round(value, 2)) : 0m;
     }
 
     private static void DeletePage(string page)
@@ -310,6 +379,7 @@ public partial class DailyBriefingPreviewWindow : Window
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (e.OriginalSource is TextBox) return;   // arrows move the cursor in the Week target box
         switch (e.Key)
         {
             case Key.Right or Key.PageDown when _fitPage || e.Key == Key.PageDown:
@@ -362,6 +432,7 @@ public partial class DailyBriefingPreviewWindow : Window
         {
             if (IsWebPage)
             {
+                await ApplyWeekTargetAsync();
                 await PrintWebPageAsync(choices, firstPageOnly);
                 return;
             }
@@ -389,6 +460,7 @@ public partial class DailyBriefingPreviewWindow : Window
         {
             if (IsWebPage)
             {
+                await ApplyWeekTargetAsync();
                 await SaveWebPageAsPdfAsync();
                 return;
             }

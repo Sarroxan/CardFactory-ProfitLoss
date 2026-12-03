@@ -6,6 +6,12 @@ Update this whenever something is confirmed or found broken, so no one repeats w
 Owner's rule: features and fixes are gathered first. Nothing is pushed to `main`, built
 or released without the owner's say-so. A push to `main` starts a build.
 
+
+## On branch `next-features` (owner, 3 Dec 2026) - not built or released yet
+
+| Change | State |
+|---|---|
+| Week target on the Team Scorecard (concept T1): on a week, the preview's top bar has a "Week target £" box (starts with the main screen's Sales target). Typing redraws the page after a short pause - Week Sales bar, % of target, day tiles (even share). Print / Save as PDF use it (redrawn first if just typed). TeamScorecard.Build(vm, addOns, weekTarget); P&L untouched. Not kept after the preview closes. | Written, not built |
 ## Released - v1.2.0 (27 Nov 2026, owner's say-so: "Release"), from branch `next-features`
 
 | Change | State |

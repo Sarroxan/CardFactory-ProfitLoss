@@ -32,7 +32,10 @@ internal static class TeamScorecard
     }
 
     /// <param name="addOns">The add-ons tracked in the Add-on Sales tab (for the week's sheet).</param>
-    public static string Build(MainViewModel vm, IReadOnlyList<AddOnItem>? addOns = null)
+    /// <param name="weekTarget">Owner, 3 Dec 2026 (concept T1): the week's sales target typed in the
+    /// preview's top bar. Null = the main screen's Sales target. Only the Sales box and the day
+    /// tiles use it; P&amp;L still uses the ABV target.</param>
+    public static string Build(MainViewModel vm, IReadOnlyList<AddOnItem>? addOns = null, decimal? weekTarget = null)
     {
         static string H(string? s) => WebUtility.HtmlEncode(s ?? string.Empty);
 
@@ -55,7 +58,7 @@ internal static class TeamScorecard
 
         // Week (owner, 16 Nov 2026, concept X2) and day (owner, 18 Nov 2026, concept S1): the same
         // layout - a day shows its hours where a week shows its days.
-        AppendWeek(sb, vm, addOns, smileyImg);
+        AppendWeek(sb, vm, addOns, smileyImg, Math.Max(0m, weekTarget ?? vm.SalesTarget));
         sb.Append("</div></body></html>");
         return sb.ToString();
     }
@@ -69,7 +72,7 @@ internal static class TeamScorecard
     // A day (owner, 18 Nov 2026, concept S1) uses this same layout: "day" for "week" in the
     // titles, and the hours as tiles (sales, share of the day, transactions, ABV; busiest starred)
     // where the week has its seven days.
-    private static void AppendWeek(StringBuilder sb, MainViewModel vm, IReadOnlyList<AddOnItem>? tracked, string smileyImg)
+    private static void AppendWeek(StringBuilder sb, MainViewModel vm, IReadOnlyList<AddOnItem>? tracked, string smileyImg, decimal salesTarget)
     {
         var isWeek = vm.IsRangeMode;
         var period = isWeek ? "week" : "day";
@@ -91,7 +94,7 @@ internal static class TeamScorecard
         }
         var plColour = vm.TotalProfitLossState == "Good" ? "#1D8F4E" : vm.TotalProfitLossState == "Bad" ? "#C53D46" : "#004EA1";
         sb.Append("<div class='k2'>")
-          .Append(Box(isWeek ? "WEEK SALES" : "DAY SALES", M(vm.TotalSales), vm.TotalSales, vm.SalesTarget, vm.SalesTarget > 0m ? M(vm.SalesTarget) : string.Empty))
+          .Append(Box(isWeek ? "WEEK SALES" : "DAY SALES", M(vm.TotalSales), vm.TotalSales, salesTarget, salesTarget > 0m ? M(salesTarget) : string.Empty))
           .Append(Box("ABV", M(vm.ActualAbv), vm.ActualAbv, vm.AbvTarget, vm.AbvTarget > 0m ? M(vm.AbvTarget) : string.Empty))
           .Append(Box("AUB", vm.ActualAub.ToString("0.00", Uk), vm.ActualAub, vm.AubTarget, vm.AubTarget > 0m ? vm.AubTarget.ToString("0.00", Uk) : string.Empty))
           .Append($"<div class='c'><small>P&amp;L</small><b style='color:{plColour}'>{H(vm.TotalProfitLossState == "None" ? "—" : vm.TotalProfitLossText)}</b><div class='pb'></div><em><span>{vm.TotalTransactions.ToString("N0", Uk)} transactions</span><span></span></em></div>")
@@ -188,7 +191,7 @@ internal static class TeamScorecard
         }
         else if (isWeek)
         {
-            var share = vm.SalesTarget > 0m ? vm.SalesTarget / days.Count : 0m;
+            var share = salesTarget > 0m ? salesTarget / days.Count : 0m;
             var best = days.MaxBy(d => d.Sales);
             var tiles = new StringBuilder($"<div class='dt' style='grid-template-columns:repeat({days.Count},1fr)'>");
             foreach (var d in days)

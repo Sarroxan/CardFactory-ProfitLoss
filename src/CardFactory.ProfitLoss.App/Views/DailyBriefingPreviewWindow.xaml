@@ -133,6 +133,19 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock x:Name="TitleText" Text="Daily Briefing" Foreground="White"
                                FontFamily="{StaticResource CfTitleFont}" FontSize="24" VerticalAlignment="Center" />
+                    <!-- Owner, 3 Dec 2026 (concept T1): the week's sales target, on the week's Team Scorecard only
+                         (shares column 1 with the zoom bar, which a web page doesn't show). -->
+                    <Border x:Name="WeekTargetPanel" Grid.Column="1" Visibility="Collapsed" Background="White" CornerRadius="10"
+                            BorderBrush="{StaticResource CfYellow}" BorderThickness="2.5" Padding="12,3,3,3" Margin="0,0,12,0" VerticalAlignment="Center"
+                            ToolTip="The week's sales target: fills the Week Sales bar and the day tiles. Empty = no target.">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="WEEK TARGET £" VerticalAlignment="Center" Margin="0,0,8,0"
+                                       Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="10" FontWeight="Bold" />
+                            <TextBox x:Name="WeekTargetBox" Width="110" Height="28" FontSize="13" FontWeight="Bold" MaxLength="12"
+                                     Style="{StaticResource SignInFieldStyle}"
+                                     PreviewTextInput="WeekTargetBox_PreviewTextInput" TextChanged="WeekTargetBox_TextChanged" />
+                        </StackPanel>
+                    </Border>
                     <!-- D3: − / Fit page / 100% / +. Opens on Fit page, so it never starts zoomed in. -->
                     <Border x:Name="ZoomBar" Grid.Column="1" Background="#22FFFFFF" CornerRadius="9" Height="30" Margin="0,0,12,0" Padding="2">
                         <StackPanel Orientation="Horizontal">
