@@ -9,6 +9,12 @@ or released without the owner's say-so. A push to `main` starts a build.
 
 
 
+
+## On branch `next-features` (owner, 3 Dec 2026) - not built or released yet
+
+| Change | State |
+|---|---|
+| Flooid's page flashed for about a second after signing in (owner, 3 Dec): once signed in the card hid and revealed the browser until the 0.9 s auto-close. FlooidLoginWindow.UpdateCustomLoginPanel now hides the window at once when signed in (not for "Open Flooid back office"). | Written, not built |
 ## Released - v1.2.3 (3 Dec 2026, owner's say-so: "Release it so I'll update and test"), from branch `next-features`
 
 | Change | State |

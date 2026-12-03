@@ -602,6 +602,15 @@ public partial class FlooidLoginWindow : Window
         if (!onLoginPage || IsSignedIn)
         {
             LogSignInCardReason(IsSignedIn ? "hidden: already signed in" : "hidden: not the login page");
+            // Owner, 3 Dec 2026: signed in, the card used to drop and show Flooid's own page for the
+            // 0.9 s before the window hid itself (longer if Flooid moved on to another page). Hide the
+            // window first, so Flooid is never seen; the browser carries on hidden, as it does for
+            // every pull. Not when the back office was asked for - that is meant to be seen.
+            if (IsSignedIn && !_backOfficeOpen && !_closing && IsVisible)
+            {
+                _autoCloseTimer.Stop();
+                Hide();
+            }
             SetSignInCardVisible(false);
             BackToSimpleSignInLink.Visibility = Visibility.Collapsed;
             return;
