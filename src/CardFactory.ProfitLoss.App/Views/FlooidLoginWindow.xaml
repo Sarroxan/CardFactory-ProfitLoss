@@ -189,7 +189,8 @@
                                    RenderOptions.BitmapScalingMode="HighQuality" />
                             <!-- Title Y1: the app's name as in the header - small "Card Factory", Chewy title. -->
                             <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="Card Factory" FontFamily="{StaticResource CfLogoSmallFont}" FontSize="12" Foreground="White" />
+                                <!-- Owner, 3 Dec 2026 (concept H6). -->
+                                <Viewbox Height="27" HorizontalAlignment="Left" Margin="-2,-8,0,-2" xmlns:views="clr-namespace:CardFactory.ProfitLoss.App.Views"><views:CardFactoryMark /></Viewbox>
                                 <TextBlock Text="Profit &amp; Loss" FontFamily="{StaticResource CfTitleFont}" FontSize="28"
                                            Foreground="White" Margin="0,-2,0,0" />
                                 <TextBlock Text="Connect to carry on" FontFamily="Arial" FontSize="11"

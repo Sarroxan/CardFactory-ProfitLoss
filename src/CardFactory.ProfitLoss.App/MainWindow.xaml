@@ -367,10 +367,19 @@
                                              centred in the 84px slot. Tops worked out from the fonts' metrics (Chewy
                                              ascent 1003/1024, cap 758; Fredoka ascent 999/1000, "y" tail 223) so the
                                              tail of "Factory" clears the title by 5px. -->
-                                        <TextBlock Canvas.Left="90" Canvas.Top="5" Text="Card Factory" FontFamily="{StaticResource CfLogoSmallFont}"
-                                                   FontSize="14" Foreground="White" />
+                                        <!-- Owner, 3 Dec 2026 (concept H6): "Card" as a greeting card with confetti; "Factory"
+                                             stays where "Card Factory" was (top 5). -->
+                                        <views:CardFactoryMark Canvas.Left="88" Canvas.Top="-7" />
                                         <TextBlock Canvas.Left="90" Canvas.Top="17" Text="Profit &amp; Loss" FontFamily="{StaticResource CfTitleFont}"
                                                    FontSize="42" Foreground="White" />
+                                        <!-- H6: a few pieces of confetti that have landed on the title. -->
+                                        <Rectangle Canvas.Left="140" Canvas.Top="23" Width="4" Height="2.2" RadiusX="0.7" RadiusY="0.7" Fill="#FFC907">
+                                            <Rectangle.RenderTransform><RotateTransform Angle="25" /></Rectangle.RenderTransform>
+                                        </Rectangle>
+                                        <Ellipse Canvas.Left="213" Canvas.Top="22" Width="3" Height="3" Fill="White" />
+                                        <Rectangle Canvas.Left="297" Canvas.Top="33" Width="4" Height="2.2" RadiusX="0.7" RadiusY="0.7" Fill="#FFC907">
+                                            <Rectangle.RenderTransform><RotateTransform Angle="-20" /></Rectangle.RenderTransform>
+                                        </Rectangle>
                                         <Grid Canvas.Left="90" Canvas.Top="63" Width="214" Height="12">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
