@@ -361,9 +361,13 @@ public sealed class MainViewModel : ObservableObject
         _suspendAutoCalculate = true;
         try
         {
+            // Owner, 3 Dec 2026: on a week the Branch Performance figures are the whole week's
+            // (Flooid's PERIOD SUMMARY / period totals, which add up to the days - proven on page 18),
+            // not the last day's, so they agree with Team Performance. A single day is unchanged.
             var wanted = SelectedDate?.Date;
-            var day = report.Days.FirstOrDefault(d => wanted is not null && d.Date.Date == wanted.Value)
-                ?? report.Days.FirstOrDefault();
+            var day = report.Days.Count > 1
+                ? null
+                : report.Days.FirstOrDefault(d => wanted is not null && d.Date.Date == wanted.Value) ?? report.Days.FirstOrDefault();
 
             // A report with no per-day breakdown still has its period totals, which
             // for a single-day pull are that day's figures.
