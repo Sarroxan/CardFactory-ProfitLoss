@@ -8,6 +8,12 @@ or released without the owner's say-so. A push to `main` starts a build.
 
 
 
+
+## On branch `next-features` (owner, 3 Dec 2026) - not built or released yet
+
+| Change | State |
+|---|---|
+| PeopleHub / XD Roster Budget Sales → Sales target (concepts X1 + S1). Sign-in window gets a Flooid / PeopleHub switch; PeopleHub side "Sign in with Microsoft" opens PeopleHubWindow (WebView2, private in-memory profile "PeopleHub", https://go.accessacloud.com/o/carflp). The owner signs in (Microsoft + authenticator). The window watches requests to the workspace backend proxy (api.workspace.accessacloud.com/…/button/proxy/v1/backend) for XD Roster's Bearer token, then PeopleHubClient asks {proxy}/access.peoplexd.xdbff/roster/agentic/settings (teamArea), /roster/labourdash/template (gridCode, Budget Sales column) and /roster/labourdash/data (yyyyMMdd dates, periodTotals) - the same calls XD Roster's page makes. Every pull and every new date fills the Sales target (green "XD Roster" tab; typed over → gone). Header pill second line "PeopleHub ✓ / – sign in"; account menu "Sign in/out of PeopleHub". Token in memory only; window kept hidden to refresh it. XdRosterBudget + 6 tests (constructed JSON in the page script's shape). NOT proven: sign-in inside WebView2, token capture, the JSON shapes, the proxy accepting the app's calls. | Written, not built |
 ## Released - v1.2.2 (3 Dec 2026, owner's say-so: "Release"), from branch `next-features`
 
 | Change | State |

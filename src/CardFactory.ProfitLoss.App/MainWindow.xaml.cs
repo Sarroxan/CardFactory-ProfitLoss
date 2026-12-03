@@ -458,6 +458,7 @@ public partial class MainWindow : Window
 
         try { _secondSignIn.Shutdown(); } catch { }
         try { _flooidLoginWindow?.ShutdownAndClose(); } catch { }
+        try { _peopleHubWindow?.CloseForGood(); } catch { }   // PeopleHub sign-in is forgotten with the app
     }
 
     private void Window_Closed(object? sender, EventArgs e)
@@ -783,6 +784,7 @@ public partial class MainWindow : Window
         // Signed out or busy: as before, press the button when ready.
         var after = (viewModel.HistoricalTargetMode, viewModel.RangeStartDate?.Date, viewModel.SelectedDate?.Date);
         if (after == before) return;
+        _ = FillBudgetFromPeopleHubAsync();   // the new date's Budget Sales, even without a Flooid pull
         if (_flooidGrabBusy || _flooidLoginWindow is not { IsSignedIn: true }) return;
         AppFiles.AppendDiagnostic($"[{DateTime.Now:HH:mm:ss}] New date on the calendar - pulling its figures{Environment.NewLine}");
         await GrabFlooidReportsAsync(fresh: !_reportsActive);
@@ -1577,6 +1579,7 @@ public partial class MainWindow : Window
         AccountForgetButton.IsEnabled = CredentialStore.Exists || !string.IsNullOrWhiteSpace(user)
                                         || FlooidLoginWindow.RememberedStoreCode is not null;
         AccountChangeStoreButton.Visibility = FlooidLoginWindow.AccountHasSeveralStores ? Visibility.Visible : Visibility.Collapsed;
+        AccountPeopleHubButton.Content = _peopleHub.IsSignedIn ? "Sign out of PeopleHub" : "Sign in to PeopleHub";
         FlooidAccountMenu.IsOpen = true;
     }
 
@@ -1675,6 +1678,8 @@ public partial class MainWindow : Window
         if (_flooidLoginWindow is not null) return _flooidLoginWindow;
         var loginWindow = new FlooidLoginWindow { Owner = this };
         loginWindow.ConnectionStatusChanged += FlooidLoginWindow_ConnectionStatusChanged;
+        loginWindow.PeopleHubSignInRequested += (_, _) => _ = OpenPeopleHubAsync();
+        loginWindow.SetPeopleHubSignedIn(_peopleHub.IsSignedIn);
         loginWindow.SignInSubmitted += FlooidLoginWindow_SignInSubmitted;
         _flooidLoginWindow = loginWindow;
         return loginWindow;
@@ -1739,6 +1744,7 @@ public partial class MainWindow : Window
         await StopQuietFetchAsync(viewModel);
         if (_flooidGrabBusy || !loginWindow.IsSignedIn) return false;
         NotePullStarted();   // automatic refresh counts its hour from here
+        _ = FillBudgetFromPeopleHubAsync();   // PeopleHub (X1): XD Roster's Budget Sales alongside the pull
         _pullFresh = fresh;
         _oldestPullUsed = null;
 

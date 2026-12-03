@@ -206,7 +206,44 @@ public sealed class MainViewModel : ObservableObject
     public decimal SalesTarget
     {
         get => _salesTarget;
-        set { if (SetProperty(ref _salesTarget, Math.Max(0m, value))) CalculateIfReady(); }
+        set
+        {
+            if (!SetProperty(ref _salesTarget, Math.Max(0m, value))) return;
+            if (!_fillingSalesTargetFromXdRoster) SalesTargetFromXdRoster = false;   // typed over: no longer XD Roster's
+            CalculateIfReady();
+        }
+    }
+
+    // PeopleHub (owner, 3 Dec 2026, concepts X1 + S1): the Sales target filled from XD Roster's
+    // Budget Sales shows a green "XD Roster" tag until it is typed over; signed out, the tag offers
+    // to sign in.
+    private bool _fillingSalesTargetFromXdRoster;
+    private bool _salesTargetFromXdRoster;
+    private bool _peopleHubSignedIn;
+
+    public bool SalesTargetFromXdRoster
+    {
+        get => _salesTargetFromXdRoster;
+        private set => SetProperty(ref _salesTargetFromXdRoster, value);
+    }
+
+    public bool PeopleHubSignedIn
+    {
+        get => _peopleHubSignedIn;
+        set
+        {
+            if (SetProperty(ref _peopleHubSignedIn, value)) OnPropertyChanged(nameof(PeopleHubSignedOut));
+        }
+    }
+
+    public bool PeopleHubSignedOut => !_peopleHubSignedIn;
+
+    public void SetSalesTargetFromXdRoster(decimal budgetSales)
+    {
+        _fillingSalesTargetFromXdRoster = true;
+        try { SalesTarget = Math.Round(budgetSales, 2); }
+        finally { _fillingSalesTargetFromXdRoster = false; }
+        SalesTargetFromXdRoster = true;
     }
     public decimal AbvTarget
     {

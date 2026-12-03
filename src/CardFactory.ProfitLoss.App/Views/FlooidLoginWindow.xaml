@@ -197,7 +197,72 @@
                             </StackPanel>
                         </StackPanel>
                     </Border>
-                    <Grid Margin="26,22,26,22">
+                    <!-- PeopleHub (owner, 3 Dec 2026, concept S1): one sign-in window - pick Flooid or
+                         PeopleHub at the top; each side shows a green tick once signed in. -->
+                    <Border Margin="26,18,26,0" Background="#EEF3F9" CornerRadius="11" Padding="3">
+                        <UniformGrid Columns="2">
+                            <RadioButton x:Name="FlooidSideChoice" GroupName="SignInSide" IsChecked="True" Checked="SignInSide_Checked" Cursor="Hand">
+                                <RadioButton.Template>
+                                    <ControlTemplate TargetType="RadioButton">
+                                        <Border x:Name="B" CornerRadius="9" Padding="0,8" Background="Transparent">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <TextBlock x:Name="T" Text="Flooid" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" />
+                                                <TextBlock x:Name="FlooidTick" Text=" ✓" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="#1D8F4E"
+                                                           Visibility="{Binding FlooidTickVisibility, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="B" Property="Background" Value="{StaticResource CfDeepBlue}" />
+                                                <Setter TargetName="T" Property="Foreground" Value="White" />
+                                                <Setter TargetName="FlooidTick" Property="Foreground" Value="#9BE3B5" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </RadioButton.Template>
+                            </RadioButton>
+                            <RadioButton x:Name="PeopleHubSideChoice" GroupName="SignInSide" Checked="SignInSide_Checked" Cursor="Hand">
+                                <RadioButton.Template>
+                                    <ControlTemplate TargetType="RadioButton">
+                                        <Border x:Name="B" CornerRadius="9" Padding="0,8" Background="Transparent">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <TextBlock x:Name="T" Text="PeopleHub" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" />
+                                                <TextBlock x:Name="PeopleHubTick" Text=" ✓" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="#1D8F4E"
+                                                           Visibility="{Binding PeopleHubTickVisibility, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="B" Property="Background" Value="{StaticResource CfDeepBlue}" />
+                                                <Setter TargetName="T" Property="Foreground" Value="White" />
+                                                <Setter TargetName="PeopleHubTick" Property="Foreground" Value="#9BE3B5" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </RadioButton.Template>
+                            </RadioButton>
+                        </UniformGrid>
+                    </Border>
+
+                    <!-- PeopleHub side: Microsoft's own page opens in the PeopleHub window. -->
+                    <StackPanel x:Name="PeopleHubSidePanel" Margin="26,18,26,22" Visibility="Collapsed">
+                        <TextBlock TextWrapping="Wrap" FontFamily="Arial" FontSize="12.5" Foreground="{StaticResource CfInk}">
+                            <Run Text="Gets your" /><Run Text=" Budget Sales " FontWeight="Bold" /><Run Text="from XD Roster for the Sales target." />
+                        </TextBlock>
+                        <Button x:Name="PeopleHubSignInButton" Content="Sign in with Microsoft" Height="40" Margin="0,14,0,0"
+                                FontSize="13" Style="{StaticResource ModernSecondaryButtonStyle}" Click="PeopleHubSignIn_Click" />
+                        <TextBlock x:Name="PeopleHubSignedInText" Visibility="Collapsed" Margin="0,10,0,0" HorizontalAlignment="Center"
+                                   Text="✓ Signed in to PeopleHub" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="#1D8F4E" />
+                        <TextBlock Margin="4,12,0,0" FontFamily="Arial" FontSize="11.5" Foreground="{StaticResource CfMuted}" LineHeight="19">
+                            <Run Text="1.  Your work email" /><LineBreak />
+                            <Run Text="2.  Your password" /><LineBreak />
+                            <Run Text="3.  The code from your authenticator app" />
+                        </TextBlock>
+                        <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}"
+                                   Text="Microsoft's own page - the app doesn't keep your Microsoft password. Signed out when the app closes." />
+                    </StackPanel>
+
+                    <Grid x:Name="FlooidSidePanel" Margin="26,18,26,22">
                     <StackPanel x:Name="SignInForm">
                         <Border x:Name="LoginErrorBox"
                                 Background="#FDF2F2" BorderBrush="#F3C9C9" BorderThickness="1"

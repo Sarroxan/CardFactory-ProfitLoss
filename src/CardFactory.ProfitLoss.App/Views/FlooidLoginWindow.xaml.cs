@@ -57,6 +57,50 @@ public partial class FlooidLoginWindow : Window
 
     public event EventHandler<FlooidConnectionStatusChangedEventArgs>? ConnectionStatusChanged;
 
+    // ---- PeopleHub side (owner, 3 Dec 2026, concept S1) ----
+
+    /// <summary>"Sign in with Microsoft" pressed: the main window opens the PeopleHub window.</summary>
+    public event EventHandler? PeopleHubSignInRequested;
+
+    public static readonly DependencyProperty FlooidTickVisibilityProperty = DependencyProperty.Register(
+        nameof(FlooidTickVisibility), typeof(Visibility), typeof(FlooidLoginWindow), new PropertyMetadata(Visibility.Collapsed));
+    public static readonly DependencyProperty PeopleHubTickVisibilityProperty = DependencyProperty.Register(
+        nameof(PeopleHubTickVisibility), typeof(Visibility), typeof(FlooidLoginWindow), new PropertyMetadata(Visibility.Collapsed));
+
+    public Visibility FlooidTickVisibility
+    {
+        get => (Visibility)GetValue(FlooidTickVisibilityProperty);
+        set => SetValue(FlooidTickVisibilityProperty, value);
+    }
+
+    public Visibility PeopleHubTickVisibility
+    {
+        get => (Visibility)GetValue(PeopleHubTickVisibilityProperty);
+        set => SetValue(PeopleHubTickVisibilityProperty, value);
+    }
+
+    public void SetPeopleHubSignedIn(bool signedIn)
+    {
+        PeopleHubTickVisibility = signedIn ? Visibility.Visible : Visibility.Collapsed;
+        if (PeopleHubSignedInText is null) return;
+        PeopleHubSignedInText.Visibility = signedIn ? Visibility.Visible : Visibility.Collapsed;
+        PeopleHubSignInButton.Content = signedIn ? "Sign in again" : "Sign in with Microsoft";
+    }
+
+    /// <summary>Opens on the PeopleHub side (from the main window's "Sign in to PeopleHub").</summary>
+    public void ShowPeopleHubSide() => PeopleHubSideChoice.IsChecked = true;
+
+    private void SignInSide_Checked(object sender, RoutedEventArgs e)
+    {
+        if (FlooidSidePanel is null || PeopleHubSidePanel is null) return;
+        var peopleHub = PeopleHubSideChoice.IsChecked == true;
+        FlooidSidePanel.Visibility = peopleHub ? Visibility.Collapsed : Visibility.Visible;
+        PeopleHubSidePanel.Visibility = peopleHub ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void PeopleHubSignIn_Click(object sender, RoutedEventArgs e) =>
+        PeopleHubSignInRequested?.Invoke(this, EventArgs.Empty);
+
     public bool IsSignedIn { get; private set; }
 
     private void Window_SourceInitialized(object? sender, EventArgs e) => WindowAppearance.PreferRoundedCorners(this);
@@ -443,6 +487,7 @@ public partial class FlooidLoginWindow : Window
         if (_closing) return;
 
         IsSignedIn = e.Snapshot.State == FlooidConnectionState.SignedIn;
+        FlooidTickVisibility = IsSignedIn ? Visibility.Visible : Visibility.Collapsed;
         _lastKnownUri = e.Snapshot.CurrentUri;
         UpdateCustomLoginPanel(e.Snapshot.CurrentUri);
         StatusText.Text = e.Snapshot.StatusText;
