@@ -683,55 +683,11 @@
                                         </Button>
                                         <Button Grid.Column="2" Content="›" FontSize="15" Style="{StaticResource PanelDayButtonStyle}" Background="Transparent" Click="PanelNextDay_Click" ToolTip="The day after" />
                                     </Grid>
-                                    <UniformGrid Columns="3" Margin="0,8,0,0">
+                                    <UniformGrid Columns="2" Margin="0,8,0,0">
                                         <Button x:Name="PanelTodayButton" Content="Today" Margin="0,0,3,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelToday_Click" />
-                                        <Button x:Name="PanelYesterdayButton" Content="Yesterday" Margin="1.5,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelYesterday_Click" />
-                                        <Button x:Name="PanelWeekButton" Content="Week" Margin="3,0,0,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelWeek_Click"
-                                                ToolTip="Monday to today" />
+                                        <Button x:Name="PanelYesterdayButton" Content="Yesterday" Margin="3,0,0,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelYesterday_Click" />
                                     </UniformGrid>
 
-                                    <!-- The month opens in a card beside the panel (a month inside the panel would make it taller
-                                         than the page and shrink the whole window each time it opened). Picking a day pulls it. -->
-                                    <Button x:Name="PanelMonthToggle" Content="▸ show the month" FontSize="10" Height="20" Margin="0,6,0,0" Background="Transparent" Foreground="#D6E4F5"
-                                            Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthToggle_Click" />
-                                    <Popup x:Name="PanelMonthPopup" PlacementTarget="{Binding ElementName=PanelDayBox}" Placement="Right" HorizontalOffset="24"
-                                           StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Closed="PanelMonthPopup_Closed">
-                                        <Grid Margin="0,0,10,12">
-                                        <!-- Shadow on its own empty card so the month's text stays sharp (see the panel above). -->
-                                        <Border CornerRadius="16" Background="#00418F" IsHitTestVisible="False">
-                                            <Border.Effect>
-                                                <DropShadowEffect Color="#00285C" Opacity="0.3" BlurRadius="14" ShadowDepth="4" Direction="270" />
-                                            </Border.Effect>
-                                        </Border>
-                                        <Border Width="236" Padding="12" CornerRadius="16">
-                                            <Border.Background>
-                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#0A5BC0" Offset="0" />
-                                                    <GradientStop Color="#00418F" Offset="1" />
-                                                </LinearGradientBrush>
-                                            </Border.Background>
-                                    
-                                    <StackPanel x:Name="PanelMonth">
-                                                                                <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="24" />
-                                                <ColumnDefinition Width="24" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock x:Name="PanelMonthTitle" Foreground="White" FontFamily="Arial" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" />
-                                            <Button Grid.Column="1" Content="‹" FontSize="13" Background="Transparent" Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthBack_Click" />
-                                            <Button Grid.Column="2" Content="›" FontSize="13" Background="Transparent" Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthOn_Click" />
-                                        </Grid>
-                                        <UniformGrid Columns="7" Margin="0,4,0,2" TextBlock.Foreground="#D6E4F5" TextBlock.FontFamily="Arial" TextBlock.FontSize="9" TextBlock.FontWeight="Bold">
-                                            <TextBlock Text="M" HorizontalAlignment="Center" /><TextBlock Text="T" HorizontalAlignment="Center" /><TextBlock Text="W" HorizontalAlignment="Center" />
-                                            <TextBlock Text="T" HorizontalAlignment="Center" /><TextBlock Text="F" HorizontalAlignment="Center" /><TextBlock Text="S" HorizontalAlignment="Center" />
-                                            <TextBlock Text="S" HorizontalAlignment="Center" />
-                                        </UniformGrid>
-                                        <UniformGrid x:Name="PanelMonthDays" Columns="7" />
-                                    </StackPanel>
-                                        </Border>
-                                        </Grid>
-                                    </Popup>
                                     <Button x:Name="RefreshButton" Margin="0,6,0,0" Content="⟳ Refresh" Style="{StaticResource PanelRefreshButtonStyle}"
                                             Click="GrabFromFlooid_Click" ToolTip="Refresh Team and Branch Performance from Flooid" />
                                 </StackPanel>

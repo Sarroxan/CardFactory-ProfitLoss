@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using CardFactory.ProfitLoss.App.ViewModels;
@@ -6,15 +5,13 @@ using CardFactory.ProfitLoss.App.ViewModels;
 namespace CardFactory.ProfitLoss.App;
 
 /// <summary>
-/// The side panel's day box (owner, 4 Dec 2026, concept SDE4): ‹ date ›, Today / Yesterday /
-/// Week, and the month on request ("show the month" opens it in a card beside the panel). Each choice sets
-/// the period exactly as the calendar window does and then pulls it, like a new date there.
-/// Ranges other than this week are still chosen in the calendar (click the date).
+/// The side panel's day box (owner, 4 Dec 2026, concept SDE4): ‹ date ›, Today / Yesterday. Each
+/// choice sets the period exactly as the calendar window does and then pulls it, like a new date
+/// there. Week and "show the month" went with K1 (4 Dec 20:04): ranges are chosen in the calendar
+/// (click the date).
 /// </summary>
 public partial class MainWindow
 {
-    private DateTime _panelMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
-
     private (string, DateTime?, DateTime?) CurrentPeriod(MainViewModel viewModel) =>
         (viewModel.HistoricalTargetMode, viewModel.RangeStartDate?.Date, viewModel.SelectedDate?.Date);
 
@@ -44,45 +41,7 @@ public partial class MainWindow
 
     private async void PanelYesterday_Click(object sender, RoutedEventArgs e) => await UseDayAsync(DateTime.Today.AddDays(-1));
 
-    /// <summary>Monday to today, as the calendar's This week (on a Monday it is just today).</summary>
-    private async void PanelWeek_Click(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MainViewModel viewModel) return;
-        var today = DateTime.Today;
-        var monday = today.AddDays(-(((int)today.DayOfWeek + 6) % 7));
-        if (monday == today) { await UseDayAsync(today); return; }
-        var before = CurrentPeriod(viewModel);
-        viewModel.HistoricalTargetMode = "Date Range";
-        viewModel.RangeStartDate = monday;
-        viewModel.SelectedDate = today;
-        await PullNewPeriodAsync(before);
-    }
-
-    private void PanelMonthToggle_Click(object sender, RoutedEventArgs e)
-    {
-        if (PanelMonthPopup.IsOpen) { PanelMonthPopup.IsOpen = false; return; }
-        DrawPanelMonth();
-        PanelMonthPopup.IsOpen = true;
-        PanelMonthToggle.Content = "◂ hide the month";
-    }
-
-    private void PanelMonthPopup_Closed(object? sender, EventArgs e) => PanelMonthToggle.Content = "▸ show the month";
-
-    private void PanelMonthBack_Click(object sender, RoutedEventArgs e)
-    {
-        _panelMonth = _panelMonth.AddMonths(-1);
-        DrawPanelMonth();
-    }
-
-    private void PanelMonthOn_Click(object sender, RoutedEventArgs e)
-    {
-        var next = _panelMonth.AddMonths(1);
-        if (next > DateTime.Today) return;   // nothing to pull in the future
-        _panelMonth = next;
-        DrawPanelMonth();
-    }
-
-    /// <summary>Highlights Today / Yesterday / Week and the chosen day for the period in force.
+    /// <summary>Highlights Today / Yesterday for the period in force.
     /// Called when the view model's period changes and once at start-up.</summary>
     private void UpdatePanelDay()
     {
@@ -90,50 +49,7 @@ public partial class MainWindow
 
         var today = DateTime.Today;
         var day = (viewModel.SelectedDate ?? today).Date;
-        var monday = today.AddDays(-(((int)today.DayOfWeek + 6) % 7));
-        var isWeek = viewModel.IsRangeMode && viewModel.RangeStartDate?.Date == monday && day == today;
         PanelTodayButton.Tag = !viewModel.IsRangeMode && day == today ? "Active" : null;
         PanelYesterdayButton.Tag = !viewModel.IsRangeMode && day == today.AddDays(-1) ? "Active" : null;
-        PanelWeekButton.Tag = isWeek ? "Active" : null;
-
-        var month = new DateTime(day.Year, day.Month, 1);
-        if (month != _panelMonth) _panelMonth = month;
-        if (PanelMonthPopup.IsOpen) DrawPanelMonth();
-    }
-
-    /// <summary>The month as a grid of day buttons, Monday first. The chosen day (or the days of a
-    /// chosen range) yellow; days after today can't be picked.</summary>
-    private void DrawPanelMonth()
-    {
-        if (DataContext is not MainViewModel viewModel) return;
-        PanelMonthTitle.Text = _panelMonth.ToString("MMMM yyyy", CultureInfo.CurrentCulture);
-        PanelMonthDays.Children.Clear();
-
-        var end = (viewModel.SelectedDate ?? DateTime.Today).Date;
-        var start = viewModel.IsRangeMode && viewModel.RangeStartDate is { } s ? s.Date : end;
-        var style = (Style)FindResource("PanelDayButtonStyle");
-
-        var lead = ((int)_panelMonth.DayOfWeek + 6) % 7;
-        for (var i = 0; i < lead; i++)
-            PanelMonthDays.Children.Add(new Button { Style = style, Tag = "Blank", Height = 22, Margin = new Thickness(1) });
-
-        var days = DateTime.DaysInMonth(_panelMonth.Year, _panelMonth.Month);
-        for (var d = 1; d <= days; d++)
-        {
-            var date = new DateTime(_panelMonth.Year, _panelMonth.Month, d);
-            var button = new Button
-            {
-                Style = style,
-                Content = d.ToString(CultureInfo.InvariantCulture),
-                Height = 22,
-                Margin = new Thickness(1),
-                Background = System.Windows.Media.Brushes.Transparent,
-                Tag = date >= start && date <= end ? "Picked" : null,
-                IsEnabled = date <= DateTime.Today,
-                Opacity = date <= DateTime.Today ? 1.0 : 0.35,
-            };
-            button.Click += async (_, _) => { PanelMonthPopup.IsOpen = false; await UseDayAsync(date); };
-            PanelMonthDays.Children.Add(button);
-        }
     }
 }
