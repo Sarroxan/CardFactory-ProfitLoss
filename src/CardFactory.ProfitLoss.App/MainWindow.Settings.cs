@@ -31,8 +31,6 @@ public partial class MainWindow
         LoadLastYearTargetsHint();
         LoadLastYearChoices();
 
-        UpdatePeopleHubSettings();
-
         SettingsValueStore.Text = string.IsNullOrWhiteSpace(viewModel.StoreLocation) ? "Filled in from Flooid" : viewModel.StoreLocation;
         StoreNameBox.Text = viewModel.StoreLocation ?? string.Empty;
 
@@ -58,7 +56,6 @@ public partial class MainWindow
         {
             ("Flooid", SettingsNavFlooid, SettingsPaneFlooid),
             ("Targets", SettingsNavTargets, SettingsPaneTargets),
-            ("PeopleHub", SettingsNavPeopleHub, SettingsPanePeopleHub),
             ("Store", SettingsNavStore, SettingsPaneStore),
             ("Print", SettingsNavPrint, SettingsPanePrint),
             ("Lock", SettingsNavLock, SettingsPaneLock),
@@ -195,24 +192,6 @@ public partial class MainWindow
         LoadLastYearTargetsHint();
         LastYearSavedText.Text = "Saved ✓";
         viewModel.SetStatus("Targets from last year · " + LastYearTargetSettings.Summary);
-    }
-
-    // ---- PeopleHub ----
-
-    private void UpdatePeopleHubSettings()
-    {
-        var savedTo = _xdBudgets.LastDay;
-        SettingsValuePeopleHub.Text = savedTo is { } to ? $"Saved to {to:ddd d MMM}" : "Not connected";
-        PeopleHubSettingsNote.Text = savedTo is { } last
-            ? $"Budgets saved to {last:dddd d MMMM} ({Math.Max(0, (last.Date - DateTime.Today).Days)} days ahead)"
-            : "No budgets saved yet - connect to fill the Sales target from XD Roster.";
-        PeopleHubSettingsButton.Content = savedTo is null ? "Connect" : "Update now";
-    }
-
-    private async void PeopleHubSettings_Click(object sender, RoutedEventArgs e)
-    {
-        await OpenPeopleHubAsync();
-        UpdatePeopleHubSettings();
     }
 
     // ---- Store (was Store & defaults, PreferencesWindow) ----

@@ -1505,10 +1505,29 @@ public partial class MainWindow : Window
         AccountForgetButton.IsEnabled = CredentialStore.Exists || !string.IsNullOrWhiteSpace(user)
                                         || FlooidLoginWindow.RememberedStoreCode is not null;
         AccountChangeStoreButton.Visibility = FlooidLoginWindow.AccountHasSeveralStores ? Visibility.Visible : Visibility.Collapsed;
-        AccountPeopleHubButton.Content = _xdBudgets.LastDay is { } savedTo
-            ? $"Connect PeopleHub · budgets to {savedTo:d MMM}"
-            : "Connect PeopleHub";
+        // K1 (owner, 4 Dec 2026): the PeopleHub side of the switch.
+        var savedTo = _xdBudgets.LastDay;
+        AccountPeopleHubTick.Visibility = savedTo is null ? Visibility.Collapsed : Visibility.Visible;
+        AccountPeopleHubDot.Fill = new SolidColorBrush(savedTo is null
+            ? Color.FromRgb(0x8A, 0x99, 0xAD)
+            : Color.FromRgb(0x35, 0xC4, 0x6F));
+        AccountPeopleHubStatus.Text = savedTo is { } to
+            ? $"Saved to {to:ddd d MMM} ({Math.Max(0, (to.Date - DateTime.Today).Days)} days ahead)"
+            : "Not connected";
+        AccountPeopleHubButton.Content = savedTo is null ? "Connect with Microsoft" : "Update now";
+        AccountFlooidTab.IsChecked = true;
+        ShowAccountSide(peopleHub: false);
         FlooidAccountMenu.IsOpen = true;
+    }
+
+    private void AccountSide_Checked(object sender, RoutedEventArgs e) =>
+        ShowAccountSide(peopleHub: ReferenceEquals(sender, AccountPeopleHubTab));
+
+    private void ShowAccountSide(bool peopleHub)
+    {
+        if (AccountFlooidPane is null || AccountPeopleHubPane is null) return;
+        AccountFlooidPane.Visibility = peopleHub ? Visibility.Collapsed : Visibility.Visible;
+        AccountPeopleHubPane.Visibility = peopleHub ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // Stage 6B.50
