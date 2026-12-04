@@ -631,7 +631,17 @@ public partial class MainWindow : Window
         if (PerformanceSummarySection is not null)
             PerformanceSummarySection.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;
         if (CalculateSpacer is not null)
-            CalculateSpacer.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;   // Team-only spare space; Close the day is the footer on every tab (L1)
+            CalculateSpacer.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;
+
+        // Owner, 4 Dec 2026 21:26: Close the day only under Team Performance. On the other pages the white
+        // page card reaches the bottom instead (those pages are 52px taller to fill it), so the window
+        // stays exactly the same size whichever page is open.
+        if (CloseDayFooter is not null && PageCard is not null)
+        {
+            CloseDayFooter.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;
+            Grid.SetRowSpan(PageCard, otherThanTeam ? 2 : 1);
+            PageCard.CornerRadius = otherThanTeam ? new CornerRadius(22) : new CornerRadius(22, 22, 0, 0);
+        }
 
         // Generate reports (concept B): the same button, renamed on Reports, with a report
         // mark in place of the refresh arrows. It pulls only what Reports shows.

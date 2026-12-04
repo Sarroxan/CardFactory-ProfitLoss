@@ -895,7 +895,7 @@
                         </DockPanel>
                     </Border>
 
-                  <Border Grid.Column="2" Background="White" CornerRadius="22,22,0,0" Padding="0,2,0,12">
+                  <Border x:Name="PageCard" Grid.Column="2" Background="White" CornerRadius="22,22,0,0" Padding="0,2,0,12">
                     <StackPanel Width="984">
                         <!-- Stage 6A.30: the mode toggle stays left; adaptive Period is right-aligned with the target cards. -->
                         <!-- The date and Refresh moved into the side panel (SDE4, 4 Dec 2026). The row stays, empty and
@@ -1394,10 +1394,10 @@
                                      voids, returns and no sales, highest first; voids of £30 or more and refunds of £25 or more flagged.
                                      Same slot and height as Branch; the figures come from the Refunds, Voids &amp;
                                      No Sales report every Refresh already downloads. Staff discounts to follow. -->
-                                <Grid x:Name="ReportsModePanel" Height="504" Visibility="Collapsed">
+                                <Grid x:Name="ReportsModePanel" Height="556" Visibility="Collapsed">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="42"/>
-                                        <RowDefinition Height="462"/>
+                                        <RowDefinition Height="514"/>
                                     </Grid.RowDefinitions>
 
                                     <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
@@ -1410,7 +1410,7 @@
                                                Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="956" Height="462" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid>
@@ -1585,7 +1585,7 @@
                                      left (the box offers names from items Flooid has listed on this till); the right
                                      shows what each sold and a table by person. Filled in code (MainWindow.AddOns.cs),
                                      since the columns are whatever the store tracks. -->
-                                <Grid x:Name="AddOnsModePanel" Height="504" Visibility="Collapsed">
+                                <Grid x:Name="AddOnsModePanel" Height="556" Visibility="Collapsed">
                                     <!-- Top sellers (owner, 17 Nov 2026, concept T1): the switch and the group buttons.
                                          Which one is on is set from code (Background / Foreground). -->
                                     <Grid.Resources>
@@ -1629,7 +1629,7 @@
                                     </Grid.Resources>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="42"/>
-                                        <RowDefinition Height="462"/>
+                                        <RowDefinition Height="514"/>
                                     </Grid.RowDefinitions>
 
                                     <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
@@ -1642,7 +1642,7 @@
                                                Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="956" Height="462" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid Margin="14">
@@ -1955,10 +1955,10 @@
 
                                 <!-- Branch view overlays the Team slot and is intentionally the same one-person height.
                                      TeamModePanel remains Hidden (not Collapsed) while Branch is active, preserving the exact 6A.24 resize behaviour and all team data. -->
-                                <Grid x:Name="BranchModePanel" Height="504" Visibility="Collapsed">
+                                <Grid x:Name="BranchModePanel" Height="556" Visibility="Collapsed">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="42"/>
-                                        <RowDefinition Height="462"/>
+                                        <RowDefinition Height="514"/>
                                     </Grid.RowDefinitions>
 
                                     <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
@@ -1977,14 +1977,14 @@
                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="956" Height="462" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid Width="954">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="43"/>
                                                 <RowDefinition Height="0"/>
-                                                <RowDefinition Height="375"/>
+                                                <RowDefinition Height="427"/>
                                                 <RowDefinition Height="44"/>
                                             </Grid.RowDefinitions>
 
@@ -2067,7 +2067,7 @@
                                             <Grid x:Name="BranchHourlyPanel" Grid.Row="2" Margin="12,0,12,0">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="346"/>
+                                                    <RowDefinition Height="398"/>
                                                 </Grid.RowDefinitions>
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
@@ -2186,7 +2186,7 @@
                                             <Grid x:Name="BranchByHourPanel" Grid.Row="2" Margin="12,0,12,0" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="346"/>
+                                                    <RowDefinition Height="398"/>
                                                 </Grid.RowDefinitions>
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
@@ -2222,7 +2222,7 @@
                                             <Grid x:Name="BranchHeatPanel" Grid.Row="2" Margin="12,0,12,0" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="34"/>
-                                                    <RowDefinition Height="341"/>
+                                                    <RowDefinition Height="393"/>
                                                 </Grid.RowDefinitions>
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                     <TextBlock Text="Below target" Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="10.5" VerticalAlignment="Center"/>
@@ -2253,7 +2253,7 @@
                                             <Grid x:Name="BranchGiftCardsPanel" Grid.Row="2" Margin="12,0,12,0" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="346"/>
+                                                    <RowDefinition Height="398"/>
                                                 </Grid.RowDefinitions>
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
@@ -2338,10 +2338,10 @@
                                 <!-- Settings (owner, 4 Dec 2026): the fifth header tab (PB) opens this page in place of the
                                      old Menu pop-up - sections down the left, the chosen one's settings on the right (SD2).
                                      Same slot and height as Branch / Reports. Filled in by MainWindow.Settings.cs. -->
-                                <Grid x:Name="SettingsModePanel" Height="504" Visibility="Collapsed">
+                                <Grid x:Name="SettingsModePanel" Height="556" Visibility="Collapsed">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="42"/>
-                                        <RowDefinition Height="462"/>
+                                        <RowDefinition Height="514"/>
                                     </Grid.RowDefinitions>
 
                                     <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
@@ -2354,7 +2354,7 @@
                                                Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="956" Height="462" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid>
