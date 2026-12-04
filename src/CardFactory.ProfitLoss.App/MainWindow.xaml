@@ -514,8 +514,8 @@
                 <!-- SDE4 (owner, 4 Dec 2026): 248px wider - the floating panel (236) and its gap (12) on the left,
                      the pages at their old 1212 on the right on a white card, Close the day across the bottom. -->
                 <Border x:Name="CalculatorView"
-                        Width="1468"
-                        Padding="4,10,4,10"
+                        Width="1480"
+                        Padding="10"
                         Background="#EEF3FA"
                         BorderThickness="0"
                         CornerRadius="0">
@@ -2655,11 +2655,11 @@
                   </Border>
 
                         <!-- Close the day footer (owner, 4 Dec 2026, L1, then "side bar beside it"): under the pages only, on
-                             every page, reaching the window's right and bottom edges past CalculatorView's padding; the
-                             bottom-right corner follows the window's 20px rounding. Same contents as the Q1 bar. -->
-                        <Border x:Name="CloseDayFooter" Grid.Row="1" Grid.Column="2" Height="52" Margin="0,0,-4,-10"
+                             every page. R2 (owner 4 Dec 19:07): the rounded bottom of the white page card, inside the window's
+                             even 10px edge, lining up with the bottom of the side panel. Same contents as the Q1 bar. -->
+                        <Border x:Name="CloseDayFooter" Grid.Row="1" Grid.Column="2" Height="52" Margin="0"
                                 Background="{StaticResource CfDeepBlue}" BorderBrush="{StaticResource CfYellow}"
-                                BorderThickness="0,3,0,0" CornerRadius="0,0,20,0" Padding="20,0,14,0">
+                                BorderThickness="0,3,0,0" CornerRadius="0,0,22,22" Padding="20,0,14,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />

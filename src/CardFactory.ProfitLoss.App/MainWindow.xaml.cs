@@ -208,7 +208,7 @@ public partial class MainWindow : Window
         // page-level scrolling or non-uniform stretching.
         const double chromeHeight = 34.0;
         const double workAreaMargin = 12.0;
-        const double fallbackContentWidth = 1468.0;   // SDE4: side panel + pages
+        const double fallbackContentWidth = 1480.0;   // SDE4: side panel + pages
         const double fallbackContentHeight = 507.0;   // panel + Team page + Close the day footer
         const double maximumUpscale = 1.00;
         const double preferredScaleFactor = 0.97;
