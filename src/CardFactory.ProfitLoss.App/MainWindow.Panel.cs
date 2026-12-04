@@ -1,24 +1,19 @@
 using System.Globalization;
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using CardFactory.ProfitLoss.App.Infrastructure;
 using CardFactory.ProfitLoss.App.ViewModels;
 
 namespace CardFactory.ProfitLoss.App;
 
 /// <summary>
 /// The side panel's day box (owner, 4 Dec 2026, concept SDE4): ‹ date ›, Today / Yesterday /
-/// Week, and the month on request ("show the month", remembered between runs). Each choice sets
+/// Week, and the month on request ("show the month" opens it in a card beside the panel). Each choice sets
 /// the period exactly as the calendar window does and then pulls it, like a new date there.
 /// Ranges other than this week are still chosen in the calendar (click the date).
 /// </summary>
 public partial class MainWindow
 {
     private DateTime _panelMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
-    private bool _panelMonthReady;
-
-    private static string PanelMonthOpenPath => Path.Combine(AppFiles.Folder, "panel-month-open.txt");
 
     private (string, DateTime?, DateTime?) CurrentPeriod(MainViewModel viewModel) =>
         (viewModel.HistoricalTargetMode, viewModel.RangeStartDate?.Date, viewModel.SelectedDate?.Date);
@@ -65,25 +60,13 @@ public partial class MainWindow
 
     private void PanelMonthToggle_Click(object sender, RoutedEventArgs e)
     {
-        var open = PanelMonth.Visibility != Visibility.Visible;
-        ShowPanelMonth(open);
-        try
-        {
-            Directory.CreateDirectory(AppFiles.Folder);
-            File.WriteAllText(PanelMonthOpenPath, open ? "1" : "0");
-        }
-        catch
-        {
-            // Not remembered this time; the panel still opens and closes.
-        }
+        if (PanelMonthPopup.IsOpen) { PanelMonthPopup.IsOpen = false; return; }
+        DrawPanelMonth();
+        PanelMonthPopup.IsOpen = true;
+        PanelMonthToggle.Content = "◂ hide the month";
     }
 
-    private void ShowPanelMonth(bool open)
-    {
-        PanelMonth.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        PanelMonthToggle.Content = open ? "▴ hide the month" : "▾ show the month";
-        if (open) DrawPanelMonth();
-    }
+    private void PanelMonthPopup_Closed(object? sender, EventArgs e) => PanelMonthToggle.Content = "▸ show the month";
 
     private void PanelMonthBack_Click(object sender, RoutedEventArgs e)
     {
@@ -105,15 +88,6 @@ public partial class MainWindow
     {
         if (DataContext is not MainViewModel viewModel || PanelTodayButton is null) return;
 
-        if (!_panelMonthReady)
-        {
-            _panelMonthReady = true;
-            var open = false;
-            try { open = File.Exists(PanelMonthOpenPath) && File.ReadAllText(PanelMonthOpenPath).Trim() == "1"; }
-            catch { open = false; }
-            ShowPanelMonth(open);
-        }
-
         var today = DateTime.Today;
         var day = (viewModel.SelectedDate ?? today).Date;
         var monday = today.AddDays(-(((int)today.DayOfWeek + 6) % 7));
@@ -124,7 +98,7 @@ public partial class MainWindow
 
         var month = new DateTime(day.Year, day.Month, 1);
         if (month != _panelMonth) _panelMonth = month;
-        if (PanelMonth.Visibility == Visibility.Visible) DrawPanelMonth();
+        if (PanelMonthPopup.IsOpen) DrawPanelMonth();
     }
 
     /// <summary>The month as a grid of day buttons, Monday first. The chosen day (or the days of a
@@ -158,7 +132,7 @@ public partial class MainWindow
                 IsEnabled = date <= DateTime.Today,
                 Opacity = date <= DateTime.Today ? 1.0 : 0.35,
             };
-            button.Click += async (_, _) => await UseDayAsync(date);
+            button.Click += async (_, _) => { PanelMonthPopup.IsOpen = false; await UseDayAsync(date); };
             PanelMonthDays.Children.Add(button);
         }
     }

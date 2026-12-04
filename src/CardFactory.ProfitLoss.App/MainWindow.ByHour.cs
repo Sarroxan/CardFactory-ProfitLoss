@@ -152,7 +152,7 @@ public partial class MainWindow
         if (Math.Abs(difference) >= 0.01m)
         {
             table.RowDefinitions.Add(new RowDefinition { Height = new GridLength(26) });
-            var gap = Text($"The hours and the Reports tab differ by £{Math.Abs(difference):N2} · Flooid's hour report and till report don't quite match for this period.",
+            var gap = Text($"The hours and the Reports page differ by £{Math.Abs(difference):N2} · Flooid's hour report and till report don't quite match for this period.",
                            right: false, colour: Res("CfMuted"), size: 10.5);
             Grid.SetColumnSpan(gap, 6);
             Put(gap, 0);

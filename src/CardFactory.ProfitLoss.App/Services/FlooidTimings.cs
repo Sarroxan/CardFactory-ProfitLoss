@@ -177,7 +177,7 @@ public static class FlooidTimings
             {
                 "# Card Factory Profit & Loss - retrieval timing",
                 "#",
-                "# Written by the application. Settings menu, Retrieval speed.",
+                "# Written by the application. Settings, Flooid speed.",
                 "#   0    Fast - no fixed waits. About 4 seconds quicker per refresh.",
                 "#   1.0  Safe - the original proven timings.",
                 "#",

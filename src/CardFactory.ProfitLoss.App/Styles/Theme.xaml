@@ -382,61 +382,6 @@
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
-    <Style x:Key="ThemedPeriodDateButtonStyle" TargetType="Button">
-        <Setter Property="Height" Value="30" />
-        <Setter Property="Background" Value="White" />
-        <Setter Property="BorderBrush" Value="#CFDBEA" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="9,0,6,0" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="DateButtonBorder"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="9"
-                            Padding="{TemplateBinding Padding}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="24" />
-                            </Grid.ColumnDefinitions>
-                            <ContentPresenter VerticalAlignment="Center" />
-                            <Border Grid.Column="1"
-                                    Width="20" Height="20"
-                                    HorizontalAlignment="Right"
-                                    Background="#E3ECF7"
-                                    CornerRadius="6">
-                                <Grid Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="M2,3.5 L10,3.5 M3.5,1.5 L3.5,4.5 M8.5,1.5 L8.5,4.5 M2,3.5 L2,10 L10,10 L10,3.5 Z"
-                                          Stroke="{StaticResource CfDeepBlue}"
-                                          StrokeThickness="1.15"
-                                          StrokeLineJoin="Round"
-                                          Fill="Transparent" />
-                                </Grid>
-                            </Border>
-                        </Grid>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="DateButtonBorder" Property="BorderBrush" Value="{StaticResource CfYellow}" />
-                            <Setter TargetName="DateButtonBorder" Property="Background" Value="#FFFDF4" />
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="DateButtonBorder" Property="Background" Value="#FFF8D8" />
-                        </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="DateButtonBorder" Property="BorderBrush" Value="{StaticResource CfDeepBlue}" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
 
     <!-- Stage 6A.32: Branch Performance and compact themed navigation. -->
 
@@ -497,57 +442,6 @@
         </Setter>
     </Style>
 
-    <!-- Stage 6A.85: "Update from Flooid" is the one action on each section header, and
-         it was borrowing BranchTabButtonStyle - a white tab. On the Team header that put
-         a white box on the blue bar; on the Branch header it sat beside Performance and
-         Gift Cards looking like a third tab. It now uses the app's own accent: Card
-         Factory yellow with deep blue text, which reads correctly on both the CfBlue
-         section bar and the pale nav row, and matches the yellow already used on every
-         section border, the formula strip and the Branch Total footer.
-
-         The box is deliberately unchanged - same height, same padding, same 8px radius,
-         same font - so nothing on either header moves. Only the colours differ. -->
-    <!-- R1 (owner, 14 Oct): Refresh / Generate reports as the yellow end of the date card.
-         Square on the left where it meets the date, rounded on the right to the card's
-         corner (9 = the card's 10 less its 1px edge). Same glyphs as FlooidActionButtonStyle. -->
-    <Style x:Key="DateCardActionButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource CfYellow}" />
-        <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
-        <Setter Property="BorderBrush" Value="#E0AC00" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontSize" Value="11" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Padding" Value="13,0" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="1,0,0,0" CornerRadius="0,9,9,0" Padding="{TemplateBinding Padding}">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Path x:Name="Glyph"
-                                  Data="M20,11 A8.1,8.1 0 0 0 4.5,9 M4,5 V9 H8 M4,13 A8.1,8.1 0 0 0 19.5,15 M20,19 V15 H16"
-                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.6"
-                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                  Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center" />
-                            <ContentPresenter VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#FFD640" /></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="#EDB800" /></Trigger>
-                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Background" Value="#FFF6C9" /></Trigger>
-                        <Trigger Property="Tag" Value="Reports">
-                            <Setter TargetName="Glyph" Property="Data"
-                                    Value="M14,3 V7 A1,1 0 0 0 15,8 H19 M17,21 H7 A2,2 0 0 1 5,19 V5 A2,2 0 0 1 7,3 H14 L19,8 V19 A2,2 0 0 1 17,21 Z M9,17 V12 M12,17 V16 M15,17 V14" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
 
     <Style x:Key="FlooidActionButtonStyle" TargetType="Button">
         <Setter Property="Height" Value="24" />
@@ -721,32 +615,6 @@
         </Setter>
     </Style>
 
-    <Style x:Key="MenuRowButtonStyle" TargetType="Button">
-        <Setter Property="Height" Value="34" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="Row" Background="{TemplateBinding Background}" CornerRadius="7" Padding="12,0">
-                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="#EEF4FB" />
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="#B6C4D6" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
 
     <!-- Stage 6B.61: the × on a dialog's navy header band. The default button chrome
          turns pale on hover, which would hide a white ×. -->
@@ -770,49 +638,6 @@
         </Setter>
     </Style>
 
-    <!-- Stage 6B.60: the tabs sit on the navy header now. Inactive #9FB6D6 (light blue),
-         hover and active white; the active tab keeps its yellow rule, hover shows a faint
-         white one. Used only by the two header tabs. -->
-    <Style x:Key="SectionTabButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="#A9C4E6" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Grid Background="Transparent">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="3" />
-                        </Grid.RowDefinitions>
-                        <ContentPresenter Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0,10,5" />
-                        <!-- Always present, transparent when inactive, so the label never moves. -->
-                        <!-- Stage 6B.08: inset 22 rather than 4. With "Team Performance" the rule
-                             would otherwise be a ~160px yellow bar, which after 6B.06 reserved yellow
-                             for the controls you act on would make it the loudest thing in the header.
-                             Under the middle of the label it still reads as the active tab. -->
-                        <Border x:Name="Rule" Grid.Row="1" Background="Transparent" CornerRadius="2" Margin="22,0" />
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="White" />
-                            <Setter TargetName="Rule" Property="Background" Value="#335F8E" />
-                        </Trigger>
-                        <!-- After hover on purpose: the active tab keeps its yellow rule when
-                             the pointer crosses it. -->
-                        <Trigger Property="Tag" Value="Active">
-                            <Setter Property="Foreground" Value="White" />
-                            <Setter TargetName="Rule" Property="Background" Value="{StaticResource CfYellow}" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
 
     <!-- Stage 6B.49 (concept A): Team Performance's value size - 12 bold, as
          HtmlMetricTextStyle - in the Branch hourly and Gift Cards tables. Row heights are

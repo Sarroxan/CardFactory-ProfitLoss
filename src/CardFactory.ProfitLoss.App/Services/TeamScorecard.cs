@@ -234,7 +234,7 @@ internal static class TeamScorecard
         string addOnsSection;
         if (tracked is null || tracked.Count == 0)
         {
-            addOnsSection = Section($"Add-on Sales · {period}", "<div class='empty'>No add-ons tracked - add them in the Add-on Sales tab.</div>");
+            addOnsSection = Section($"Add-on Sales · {period}", "<div class='empty'>No add-ons tracked - add them on the Add-on Sales page.</div>");
         }
         else if (summary is null)
         {
