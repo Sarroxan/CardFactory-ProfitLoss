@@ -355,7 +355,7 @@
     </Window.Resources>
 
     <Border x:Name="WindowFrame"
-            Background="White"
+            Background="#EEF3FA"
             BorderBrush="{StaticResource CfLine}"
             BorderThickness="1"
             CornerRadius="20"
@@ -366,11 +366,12 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- Custom application chrome. This replaces the default square Windows title bar. -->
+            <!-- Custom application chrome. This replaces the default square Windows title bar.
+                 W1 (owner, 4 Dec 2026): it takes the window's pale background with no line under it, and a smaller
+                 grey name, so the window reads as one piece; the side panel carries the logo. -->
             <Border Grid.Row="0"
-                    Background="White"
-                    BorderBrush="{StaticResource CfLineSoft}"
-                    BorderThickness="0,0,0,1"
+                    Background="#EEF3FA"
+                    BorderThickness="0"
                     CornerRadius="20,20,0,0"
                     MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <Grid Margin="12,0,8,0">
@@ -385,8 +386,8 @@
                                Source="Assets/AppIcon.png"
                                Stretch="Uniform"
                                RenderOptions.BitmapScalingMode="HighQuality" />
-                        <TextBlock Text="Card Factory Profit &amp; Loss Calculator"
-                                   Foreground="{StaticResource CfDeepBlue}"
+                        <TextBlock Text="Card Factory Profit &amp; Loss"
+                                   Foreground="{StaticResource CfMuted}"
                                    FontFamily="Arial"
                                    FontSize="10.5"
                                    FontWeight="Bold"
@@ -483,7 +484,7 @@
                         </Button>
                         <!-- The Menu pill that stood here (D1) went on 4 Dec 2026: Settings is now a header tab (PB). -->
                         <Button Style="{StaticResource AppChromeButtonStyle}" ToolTip="Minimise" Click="MinimiseButton_Click">
-                            <Path Data="M3,9 L15,9" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="1.6" StrokeStartLineCap="Round" Width="16" Height="16" Stretch="Uniform" />
+                            <Path Data="M3,9 L15,9" Stroke="{StaticResource CfMuted}" StrokeThickness="1.6" StrokeStartLineCap="Round" Width="16" Height="16" Stretch="Uniform" />
                         </Button>
                         <!-- Stage 6A.83: no maximise button. The dashboard is a fixed
                              composition and stretching it to a full screen spreads
