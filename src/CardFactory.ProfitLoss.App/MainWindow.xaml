@@ -2302,6 +2302,68 @@
                                                 </Border>
                                             </Grid>
 
+                                            <!-- By hour on a single day (owner, 4 Dec 2026, concept D3 in BYHOUR4.png): each hour a heat tile coloured by its
+                                                 P&amp;L against the ABV target (gift cards in), nine hours across (opening to 5pm), later hours by scrolling;
+                                                 click an hour for its figures and what it would take to break even. Drawn in MainWindow.DayHeat.cs. A week
+                                                 keeps the day × hour heat map (or the table). Same figures as before; nothing worked out differently. -->
+                                            <Grid x:Name="BranchDayHeatPanel" Grid.Row="2" Margin="12,0,12,10" Visibility="Hidden">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="32" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="24" />
+                                                    <RowDefinition Height="*" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Text="P&amp;L hour by hour · click an hour" FontFamily="{StaticResource CfTitleFont}" FontSize="19" Foreground="{StaticResource CfDeepBlue}" VerticalAlignment="Center" />
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <Button x:Name="DayHeatEarlierButton" Content="‹ earlier" Style="{StaticResource BranchMetricButtonStyle}" Click="DayHeatEarlier_Click" Margin="0,0,6,0" />
+                                                    <Button x:Name="DayHeatLaterButton" Content="later ›" Style="{StaticResource BranchMetricButtonStyle}" Click="DayHeatLater_Click" />
+                                                </StackPanel>
+                                                <ScrollViewer x:Name="DayHeatScroller" Grid.Row="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                                              ScrollChanged="DayHeatScroller_ScrollChanged" PreviewMouseWheel="DayHeatScroller_PreviewMouseWheel" SizeChanged="DayHeatScroller_SizeChanged">
+                                                    <StackPanel x:Name="DayHeatTiles" Orientation="Horizontal" />
+                                                </ScrollViewer>
+                                                <!-- A thin bar showing which part of the day is in view; only there when there are more hours than fit. -->
+                                                <Border x:Name="DayHeatTrack" Grid.Row="2" Height="5" CornerRadius="3" Background="#EEF3FA" Margin="0,6,0,0" Visibility="Collapsed">
+                                                    <Canvas>
+                                                        <Border x:Name="DayHeatThumb" Height="5" CornerRadius="3" Background="{StaticResource CfLine}" />
+                                                    </Canvas>
+                                                </Border>
+                                                <Grid Grid.Row="3" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock Text="below target" FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}" VerticalAlignment="Center" />
+                                                        <Border Width="110" Height="8" CornerRadius="4" Margin="6,0">
+                                                            <Border.Background>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                                    <GradientStop Color="#F2E55A64" Offset="0" />
+                                                                    <GradientStop Color="#26E55A64" Offset="0.48" />
+                                                                    <GradientStop Color="#2635C46F" Offset="0.52" />
+                                                                    <GradientStop Color="#F235C46F" Offset="1" />
+                                                                </LinearGradientBrush>
+                                                            </Border.Background>
+                                                        </Border>
+                                                        <TextBlock Text="above target" FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="DayHeatRule" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}" />
+                                                </Grid>
+                                                <Grid Grid.Row="4" Margin="0,4,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="1.2*" />
+                                                        <ColumnDefinition Width="12" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,10" VerticalAlignment="Top">
+                                                        <StackPanel x:Name="DayHeatDetail" />
+                                                    </Border>
+                                                    <Border Grid.Column="2" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8" VerticalAlignment="Top">
+                                                        <StackPanel x:Name="DayHeatSummary" />
+                                                    </Border>
+                                                </Grid>
+                                                <Border x:Name="DayHeatNoteBox" Grid.RowSpan="5" Background="White" Visibility="Collapsed">
+                                                    <TextBlock x:Name="DayHeatNote" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Arial" FontSize="12" Foreground="{StaticResource CfMuted}" />
+                                                </Border>
+                                            </Grid>
+
                                             <!-- Week heat map (owner, 18 Nov 2026, K2): drawn in MainWindow.HeatMap.cs. -->
                                             <Grid x:Name="BranchHeatPanel" Grid.Row="2" Margin="12,0,12,10" Visibility="Hidden">
                                                 <Grid.RowDefinitions>

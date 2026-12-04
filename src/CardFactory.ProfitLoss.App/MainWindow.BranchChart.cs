@@ -59,7 +59,7 @@ public partial class MainWindow
     {
         if (_branchDrawQueued) return;
         _branchDrawQueued = true;
-        Dispatcher.BeginInvoke(() => { _branchDrawQueued = false; DrawBranchPerformance(); },
+        Dispatcher.BeginInvoke(new Action(() => { _branchDrawQueued = false; DrawBranchPerformance(); }),
             System.Windows.Threading.DispatcherPriority.Background);
     }
 

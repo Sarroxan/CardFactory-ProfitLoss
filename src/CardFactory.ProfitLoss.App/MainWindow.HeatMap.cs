@@ -53,11 +53,15 @@ public partial class MainWindow
         var weekHours = vm.IsRangeMode && vm.BranchDayHours.Count > 0;
         ByHourViewSwitch.Visibility = onByHour && weekHours ? Visibility.Visible : Visibility.Collapsed;
         var heat = onByHour && weekHours && _byHourHeat;
+        // A single day (owner, 4 Dec 2026, D3): heat tiles in place of the table. A week keeps the table / heat map.
+        var dayHeat = onByHour && !vm.IsRangeMode;
         BranchHeatPanel.Visibility = heat ? Visibility.Visible : Visibility.Hidden;
-        BranchByHourPanel.Visibility = onByHour && !heat ? Visibility.Visible : Visibility.Hidden;
+        BranchDayHeatPanel.Visibility = dayHeat ? Visibility.Visible : Visibility.Hidden;
+        BranchByHourPanel.Visibility = onByHour && !heat && !dayHeat ? Visibility.Visible : Visibility.Hidden;
         ByHourTableButton.Tag = _byHourHeat ? null : "Active";
         ByHourHeatButton.Tag = _byHourHeat ? "Active" : null;
         if (heat) DrawHeatMap();
+        else if (dayHeat) DrawDayHeat();
         else if (onByHour) DrawByHour();
     }
 
