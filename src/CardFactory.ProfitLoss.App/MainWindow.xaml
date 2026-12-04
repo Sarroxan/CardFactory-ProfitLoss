@@ -306,6 +306,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <converters:ShortHourConverter x:Key="ShortHourConverter" />
         <converters:TargetRingDashConverter x:Key="TargetRingDashConverter" />
         <converters:TargetPercentConverter x:Key="TargetPercentConverter" />
         <converters:ZeroBlankDecimalConverter x:Key="ZeroBlankDecimalConverter" />
@@ -2074,7 +2075,7 @@
                                                     <StackPanel>
                                                         <TextBlock Text="TRANSACTIONS" Style="{StaticResource HeroLabelStyle}" />
                                                         <TextBlock Text="{Binding BranchTotalTransactions, StringFormat={}{0:N0}}" Style="{StaticResource HeroValueStyle}" />
-                                                        <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="busiest " /><Run Text="{Binding BranchBestHourText, Mode=OneWay}" /></TextBlock>
+                                                        <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="busiest " /><Run Text="{Binding BranchBestHourText, Mode=OneWay, Converter={StaticResource ShortHourConverter}}" /></TextBlock>
                                                     </StackPanel>
                                                 </Border>
                                                 <Border Grid.Column="3" Style="{StaticResource HeroTileStyle}">

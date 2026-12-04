@@ -72,7 +72,7 @@ public partial class MainWindow
             : new List<BranchHourlyRowViewModel>();
 
     /// <summary>"09:00 - 10:00" → "9am"; anything else is shown as it is.</summary>
-    private static string ShortHour(string band)
+    internal static string ShortHour(string band)
     {
         var start = band.Split('-')[0].Trim();
         if (TimeSpan.TryParse(start, CultureInfo.InvariantCulture, out var t))
@@ -113,7 +113,7 @@ public partial class MainWindow
                 _ => ((double)(h.Sales / maxSales), "£" + h.Sales.ToString("N2", CultureInfo.CurrentCulture), Res("CfInk")),
             };
 
-            var grid = new Grid { Height = 37 };
+            var grid = new Grid { Height = 30 };   // about ten hours fit without scrolling
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(50) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(66) });
@@ -126,7 +126,7 @@ public partial class MainWindow
             grid.Children.Add(label);
 
             var middle = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 6, 0) };
-            var track = new Border { Height = 9, CornerRadius = new CornerRadius(4), Background = ChartTrack, ClipToBounds = true };
+            var track = new Border { Height = 8, CornerRadius = new CornerRadius(4), Background = ChartTrack, ClipToBounds = true };
             var fill = new Border
             {
                 CornerRadius = new CornerRadius(4), Background = best ? ChartYellow : ChartBlue, HorizontalAlignment = HorizontalAlignment.Left,
@@ -136,7 +136,7 @@ public partial class MainWindow
             middle.Children.Add(track);
 
             // The second line: the two figures the chart isn't showing in the main column.
-            var second = new TextBlock { FontFamily = new FontFamily("Arial"), FontSize = 10, Foreground = Res("CfMuted"), Margin = new Thickness(0, 3, 0, 0) };
+            var second = new TextBlock { FontFamily = new FontFamily("Arial"), FontSize = 9.5, Foreground = Res("CfMuted"), Margin = new Thickness(0, 1, 0, 0) };
             var sales = "£" + h.Sales.ToString("N2", CultureInfo.CurrentCulture);
             var trans = h.Transactions.ToString("N0", CultureInfo.CurrentCulture) + " trans";
             var abv = new System.Windows.Documents.Run("£" + h.Abv.ToString("N2", CultureInfo.CurrentCulture)) { FontWeight = FontWeights.Bold, Foreground = AbvBrush(h.Abv) };
