@@ -280,6 +280,32 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
+        <!-- Branch chart's Sales / Transactions / ABV switch (4 Dec 2026). -->
+        <Style x:Key="BranchMetricButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" Background="Transparent" CornerRadius="7" Padding="10,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="#E3ECF7" /></Trigger>
+                            <Trigger Property="Tag" Value="Active">
+                                <Setter TargetName="Face" Property="Background" Value="{StaticResource CfDeepBlue}" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <converters:TargetRingDashConverter x:Key="TargetRingDashConverter" />
         <converters:TargetPercentConverter x:Key="TargetPercentConverter" />
         <converters:ZeroBlankDecimalConverter x:Key="ZeroBlankDecimalConverter" />
@@ -1982,35 +2008,108 @@
                                      TeamModePanel remains Hidden (not Collapsed) while Branch is active, preserving the exact 6A.24 resize behaviour and all team data. -->
                                 <Grid x:Name="BranchModePanel" Height="556" Visibility="Collapsed">
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="42"/>
-                                        <RowDefinition Height="514"/>
+                                        <RowDefinition Height="48"/>
+                                        <RowDefinition Height="136"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
 
-                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
-                                                Background="{StaticResource CfBlue}"
-                                                BorderBrush="{StaticResource CfYellow}"
-                                                BorderThickness="3,3,3,0"
-                                                CornerRadius="16,16,0,0">
-                                            <!-- Stage 6B.47: the same title treatment as Team Performance - centred,
-                                                 in the same font (Chewy) at the same height, instead of left-aligned
-                                                 Arial and a FLOOID REPORT tag. Real text since v1.3.0 (SectionTitleTextStyle). -->
-                                            <TextBlock Text="Branch Performance" Style="{StaticResource SectionTitleTextStyle}" />
-                                        </Border>
-                                        <Image Canvas.Left="-4" Canvas.Top="-12" Width="66" Height="66"
-                                               Source="Assets/SectionSmiley.png" Stretch="Uniform"
-                                               RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    </Canvas>
+                                    <!-- Branch Performance (owner, 4 Dec 2026, concepts BRANCH5-7: M2 + N1 + O2 + O3 + P1 + P2): the dashboard's Chewy
+                                         title and navy band (the Sales target ring as on Team, branch sales with gift cards in, transactions, ABV, AUB,
+                                         gift cards), then on Performance the day as a chart (Sales / Transactions / ABV) beside the hours in time
+                                         order - pointing at an hour lights it in both. By hour and Gift Cards are unchanged. Display only. -->
+                                    <StackPanel Grid.Row="0" Margin="28,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Branch Performance" FontFamily="{StaticResource CfTitleFont}" FontSize="30" Foreground="{StaticResource CfDeepBlue}" />
+                                        <TextBlock FontFamily="Arial" FontSize="11.5" Foreground="{StaticResource CfMuted}" Margin="1,-2,0,0">
+                                            <Run Text="{Binding PeriodDisplayText, Mode=OneWay}" /><Run Text=" · gift cards included" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <Border Grid.Row="1" Margin="28,4,0,10" Width="956" HorizontalAlignment="Left" CornerRadius="16" Padding="12,8,10,8">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#0A5BC0" Offset="0" />
+                                                <GradientStop Color="#00418F" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="92" />
+                                                <ColumnDefinition Width="1.3*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <!-- The ring: the team's counted sales (gift cards out) against the Sales target, as on Team Performance. -->
+                                            <Grid Width="84" Height="84" VerticalAlignment="Center" HorizontalAlignment="Left" ToolTip="How much of the Sales target the team has reached (counted sales, as on Team Performance)">
+                                                <Ellipse Stroke="#33FFFFFF" StrokeThickness="9" />
+                                                <Ellipse Stroke="{StaticResource CfYellow}" StrokeThickness="9" StrokeDashCap="Flat" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.RenderTransform><RotateTransform Angle="-90" /></Ellipse.RenderTransform>
+                                                    <Ellipse.StrokeDashArray>
+                                                        <MultiBinding Converter="{StaticResource TargetRingDashConverter}" ConverterParameter="26.18">
+                                                            <Binding Path="TotalSales" />
+                                                            <Binding Path="SalesTarget" />
+                                                        </MultiBinding>
+                                                    </Ellipse.StrokeDashArray>
+                                                </Ellipse>
+                                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                    <TextBlock Foreground="White" FontFamily="Arial" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource TargetPercentConverter}">
+                                                                <Binding Path="TotalSales" />
+                                                                <Binding Path="SalesTarget" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                    <TextBlock Text="of target" Foreground="#D6E4F5" FontFamily="Arial" FontSize="9.5" HorizontalAlignment="Center" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <StackPanel Grid.Column="1" Margin="8,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="BRANCH SALES" Style="{StaticResource HeroLabelStyle}" />
+                                                <TextBlock Text="{Binding BranchTotalSales, StringFormat=£{0:N2}}" FontFamily="{StaticResource CfTitleFont}" FontSize="32" Foreground="White" Margin="0,-2,0,-2" />
+                                                <TextBlock FontFamily="Arial" FontSize="11" Foreground="#D6E4F5">
+                                                    <Run Text="team counted " /><Run Text="{Binding TotalSales, Mode=OneWay, StringFormat=£{0:N2}}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                                <Border Grid.Column="2" Style="{StaticResource HeroTileStyle}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="TRANSACTIONS" Style="{StaticResource HeroLabelStyle}" />
+                                                        <TextBlock Text="{Binding BranchTotalTransactions, StringFormat={}{0:N0}}" Style="{StaticResource HeroValueStyle}" />
+                                                        <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="busiest " /><Run Text="{Binding BranchBestHourText, Mode=OneWay}" /></TextBlock>
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Column="3" Style="{StaticResource HeroTileStyle}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="ABV" Style="{StaticResource HeroLabelStyle}" />
+                                                        <TextBlock Text="{Binding BranchActualAbv, StringFormat=£{0:N2}}" Style="{StaticResource HeroValueStyle}" />
+                                                        <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="target " /><Run Text="{Binding AbvTarget, Mode=OneWay, StringFormat=£{0:N2}}" /></TextBlock>
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Column="4" Style="{StaticResource HeroTileStyle}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="AUB" Style="{StaticResource HeroLabelStyle}" />
+                                                        <TextBlock Text="{Binding BranchActualAub, StringFormat={}{0:N2}}" Style="{StaticResource HeroValueStyle}" />
+                                                        <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="target " /><Run Text="{Binding AubTarget, Mode=OneWay, StringFormat={}{0:N2}}" /></TextBlock>
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Column="5" Style="{StaticResource HeroTileStyle}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="GIFT CARDS" Style="{StaticResource HeroLabelStyle}" />
+                                                        <TextBlock Text="{Binding BranchGiftCardQuantity}" Style="{StaticResource HeroValueStyle}" />
+                                                        <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="{Binding BranchGiftCardSales, Mode=OneWay, StringFormat=£{0:N2}}" /><Run Text=" in the sales" /></TextBlock>
+                                                    </StackPanel>
+                                                </Border>
+                                        </Grid>
+                                    </Border>
 
-                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
-                                            Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
-                                            CornerRadius="0,0,13,13" ClipToBounds="True">
+                                    <Border Grid.Row="2" Width="956" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                            Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1"
+                                            CornerRadius="16" ClipToBounds="True">
                                         <Grid Width="954">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="43"/>
                                                 <RowDefinition Height="0"/>
-                                                <RowDefinition Height="427"/>
-                                                <RowDefinition Height="44"/>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="0"/>
                                             </Grid.RowDefinitions>
 
                                             <!-- One uncluttered navigation/status line. -->
@@ -2088,94 +2187,53 @@
                                                  the Branch Total bar. Row 1 is kept at 0 so row numbers are unchanged;
                                                  its 52px went to the Branch Total bar (row 3). -->
 
-                                            <!-- Large Performance table: about eight rows visible before scrolling. -->
-                                            <Grid x:Name="BranchHourlyPanel" Grid.Row="2" Margin="12,0,12,0">
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="398"/>
-                                                </Grid.RowDefinitions>
-                                                <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="120"/><ColumnDefinition Width="136"/><ColumnDefinition Width="144"/>
-                                                            <ColumnDefinition Width="120"/><ColumnDefinition Width="128"/><ColumnDefinition Width="128"/>
-                                                            <ColumnDefinition Width="156"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <TextBlock Grid.Column="0" Text="TIME" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="1" Text="SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="2" Text="TRANSACTIONS" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="3" Text="UNITS" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="4" Text="AUB" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="5" Text="ABV" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="6" Text="% SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                    </Grid>
+                                            <!-- Performance (owner, 4 Dec 2026, P1 + P2): the day as a chart beside the hours in time order. Both are drawn
+                                                 in MainWindow.BranchChart.cs from BranchHours; pointing at an hour in either lights it in both. -->
+                                            <Grid x:Name="BranchHourlyPanel" Grid.Row="2" Margin="12,0,12,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="12" />
+                                                    <ColumnDefinition Width="280" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="12,6,12,6">
+                                                    <DockPanel>
+                                                        <Grid DockPanel.Dock="Top" Height="30">
+                                                            <TextBlock Text="The day" FontFamily="{StaticResource CfTitleFont}" FontSize="19" Foreground="{StaticResource CfDeepBlue}" VerticalAlignment="Center" />
+                                                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#F4F7FB" CornerRadius="9" Padding="2">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button x:Name="BranchChartSalesButton" Content="Sales" Tag="Active" Style="{StaticResource BranchMetricButtonStyle}" Click="BranchChartMetric_Click" />
+                                                                    <Button x:Name="BranchChartTransactionsButton" Content="Transactions" Style="{StaticResource BranchMetricButtonStyle}" Click="BranchChartMetric_Click" />
+                                                                    <Button x:Name="BranchChartAbvButton" Content="ABV" Style="{StaticResource BranchMetricButtonStyle}" Click="BranchChartMetric_Click" />
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </Grid>
+                                                        <TextBlock x:Name="BranchChartNote" DockPanel.Dock="Bottom" HorizontalAlignment="Right" FontFamily="Arial" FontSize="9.5" Foreground="{StaticResource CfMuted}" Margin="0,2,0,0"
+                                                                   Text="Point at an hour for its sales, transactions and ABV" />
+                                                        <Canvas x:Name="BranchChartCanvas" ClipToBounds="False" Background="Transparent" SizeChanged="BranchChartCanvas_SizeChanged" />
+                                                    </DockPanel>
                                                 </Border>
-                                                <Border Grid.Row="1" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1" CornerRadius="0,0,8,8" ClipToBounds="True">
-                                                    <Grid>
-                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
+                                                <Border Grid.Column="2" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="10,6,10,6">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Top" Text="Hour by hour" FontFamily="{StaticResource CfTitleFont}" FontSize="19" Foreground="{StaticResource CfDeepBlue}" Height="30" />
+                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                                             <ScrollViewer.Resources>
-                                                                <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}"/>
+                                                                <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}" />
                                                             </ScrollViewer.Resources>
-                                                            <ItemsControl ItemsSource="{Binding BranchHours}">
-                                                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                                                                <ItemsControl.ItemTemplate>
-                                                                    <DataTemplate>
-                                                                        <Border Height="34" BorderBrush="{StaticResource CfLineSoft}" BorderThickness="0,0,0,1">
-                                                                            <Border.Style>
-                                                                                <Style TargetType="Border">
-                                                                                    <Setter Property="Background" Value="White"/>
-                                                                                    <Style.Triggers>
-                                                                                        <DataTrigger Binding="{Binding IsStrongestHour}" Value="True">
-                                                                                            <Setter Property="Background" Value="#FFF6C7"/>
-                                                                                        </DataTrigger>
-                                                                                    </Style.Triggers>
-                                                                                </Style>
-                                                                            </Border.Style>
-                                                                            <Grid>
-                                                                                <Grid.ColumnDefinitions>
-                                                                                    <ColumnDefinition Width="120"/><ColumnDefinition Width="136"/><ColumnDefinition Width="144"/>
-                                                                                    <ColumnDefinition Width="120"/><ColumnDefinition Width="128"/><ColumnDefinition Width="128"/>
-                                                                                    <ColumnDefinition Width="156"/>
-                                                                                </Grid.ColumnDefinitions>
-                                                                                <TextBlock Grid.Column="0" Text="{Binding TimeBand}" Style="{StaticResource BranchMetricTextStyle}" FontWeight="Bold"/>
-                                                                                <TextBlock Grid.Column="1" Text="{Binding Sales, StringFormat=£{0:N2}}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                                <TextBlock Grid.Column="2" Text="{Binding Transactions}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                                <TextBlock Grid.Column="3" Text="{Binding Units}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                                <TextBlock Grid.Column="4" Text="{Binding Aub, StringFormat={}{0:N2}}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                                <TextBlock Grid.Column="5" Text="{Binding Abv, StringFormat=£{0:N2}}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                                <!-- % Sales with a bar (design 5A): blue, the busiest hour yellow. -->
-                                                                                <Grid Grid.Column="6" Margin="14,0,10,0">
-                                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions>
-                                                                                    <Border Height="8" CornerRadius="4" Background="#EEF3FA" VerticalAlignment="Center">
-                                                                                        <Border CornerRadius="4" HorizontalAlignment="Stretch" RenderTransformOrigin="0,0.5">
-                                                                                            <Border.RenderTransform><ScaleTransform ScaleX="{Binding BarFraction}" /></Border.RenderTransform>
-                                                                                            <Border.Style>
-                                                                                                <Style TargetType="Border">
-                                                                                                    <Setter Property="Background" Value="#7FA6DD"/>
-                                                                                                    <Style.Triggers>
-                                                                                                        <DataTrigger Binding="{Binding IsStrongestHour}" Value="True"><Setter Property="Background" Value="{StaticResource CfYellow}"/></DataTrigger>
-                                                                                                    </Style.Triggers>
-                                                                                                </Style>
-                                                                                            </Border.Style>
-                                                                                        </Border>
-                                                                                    </Border>
-                                                                                    <TextBlock Grid.Column="1" Text="{Binding PercentOfSales, StringFormat={}{0:N1}%}" Style="{StaticResource BranchMetricTextStyle}" HorizontalAlignment="Right"/>
-                                                                                </Grid>
-                                                                            </Grid>
-                                                                        </Border>
-                                                                    </DataTemplate>
-                                                                </ItemsControl.ItemTemplate>
-                                                            </ItemsControl>
+                                                            <StackPanel x:Name="BranchHourList" />
                                                         </ScrollViewer>
-                                                        <TextBlock Text="{Binding BranchDataMessage}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                                   Foreground="#B33A46" FontFamily="Arial" FontSize="10" FontWeight="Bold" IsHitTestVisible="False">
-                                                            <TextBlock.Style>
-                                                                <Style TargetType="TextBlock">
-                                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                                    <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
-                                                                </Style>
-                                                            </TextBlock.Style>
-                                                        </TextBlock>
+                                                    </DockPanel>
+                                                </Border>
+                                                <Border Grid.ColumnSpan="3" Background="White">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding BranchHours.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding BranchDataMessage}" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Arial" FontSize="12" Foreground="{StaticResource CfMuted}" />
                                                         <!-- Polish 4: before the first Refresh (no hours, no error message). -->
                                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <StackPanel.Style>
@@ -2208,10 +2266,10 @@
                                             </Grid>
 
                                             <!-- By hour (owner, 17 Nov 2026, H2 + G3): drawn in MainWindow.ByHour.cs. -->
-                                            <Grid x:Name="BranchByHourPanel" Grid.Row="2" Margin="12,0,12,0" Visibility="Hidden">
+                                            <Grid x:Name="BranchByHourPanel" Grid.Row="2" Margin="12,0,12,10" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="398"/>
+                                                    <RowDefinition Height="*"/>
                                                 </Grid.RowDefinitions>
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
@@ -2244,10 +2302,10 @@
                                             </Grid>
 
                                             <!-- Week heat map (owner, 18 Nov 2026, K2): drawn in MainWindow.HeatMap.cs. -->
-                                            <Grid x:Name="BranchHeatPanel" Grid.Row="2" Margin="12,0,12,0" Visibility="Hidden">
+                                            <Grid x:Name="BranchHeatPanel" Grid.Row="2" Margin="12,0,12,10" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="34"/>
-                                                    <RowDefinition Height="393"/>
+                                                    <RowDefinition Height="*"/>
                                                 </Grid.RowDefinitions>
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                     <TextBlock Text="Below target" Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="10.5" VerticalAlignment="Center"/>
@@ -2275,10 +2333,10 @@
                                             </Grid>
 
                                             <!-- Gift Cards use the same large table area. -->
-                                            <Grid x:Name="BranchGiftCardsPanel" Grid.Row="2" Margin="12,0,12,0" Visibility="Hidden">
+                                            <Grid x:Name="BranchGiftCardsPanel" Grid.Row="2" Margin="12,0,12,10" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="398"/>
+                                                    <RowDefinition Height="*"/>
                                                 </Grid.RowDefinitions>
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
@@ -2327,7 +2385,7 @@
                                                  accent. It is inset 12px each side like the totals strip above it,
                                                  so the rounded corners are visible instead of being clipped flat
                                                  against the panel edge. -->
-                                            <Border Grid.Row="3" Margin="12,0,12,6"
+                                            <Border Grid.Row="3" Margin="12,0,12,6" Visibility="Collapsed"
                                                     Background="{StaticResource CfBlueSoft}"
                                                     BorderBrush="{StaticResource CfLine}"
                                                     BorderThickness="1"

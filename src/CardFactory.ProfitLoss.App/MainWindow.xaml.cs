@@ -111,6 +111,7 @@ public partial class MainWindow : Window
     {
         if (e.PropertyName == nameof(MainViewModel.HasTopPerformers)) UpdateTeamSpacer();
         ByHour_ViewModelChanged(e.PropertyName);
+        BranchChart_ViewModelChanged(e.PropertyName);
         if (e.PropertyName is nameof(MainViewModel.SelectedDate) or nameof(MainViewModel.RangeStartDate)
             or nameof(MainViewModel.HistoricalTargetMode))
             UpdatePanelDay();
@@ -683,6 +684,7 @@ public partial class MainWindow : Window
         if (BranchGiftCardsTabButton is not null) BranchGiftCardsTabButton.Tag = detail == BranchDetail.GiftCards ? "Active" : null;
         if (BranchHeatPanel is not null) BranchHeatPanel.Visibility = Visibility.Hidden;
         UpdateByHourView();   // K2: on a week, Table or Heat map (draws whichever shows)
+        if (detail == BranchDetail.Performance) QueueBranchDraw();
     }
 
     // K1: one date button. Single day or date range is chosen inside the calendar, so the
