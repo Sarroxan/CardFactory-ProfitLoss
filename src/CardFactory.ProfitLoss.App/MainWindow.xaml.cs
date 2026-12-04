@@ -209,7 +209,7 @@ public partial class MainWindow : Window
         const double chromeHeight = 34.0;
         const double workAreaMargin = 12.0;
         const double fallbackContentWidth = 1468.0;   // SDE4: side panel + pages
-        const double fallbackContentHeight = 765.0;
+        const double fallbackContentHeight = 567.0;   // panel + Team page + Close the day footer
         const double maximumUpscale = 1.00;
         const double preferredScaleFactor = 0.97;
 
@@ -229,6 +229,10 @@ public partial class MainWindow : Window
         // force the dashboard to overflow on laptop displays with higher Windows scaling.
         Width = Math.Min(availableWidth, contentWidth * scale + 2);
         Height = Math.Min(work.Height - (workAreaMargin * 2), contentHeight * scale + chromeHeight + 2);
+
+        // Owner, 4 Dec 2026: the window was taller than the dashboard, leaving pale bands above the panel
+        // and below the footer. The old MinHeight (600) was the cause on smaller screens - the dashboard is
+        // only about 570px tall since the side panel came in - so it is now low enough never to pad it out.
 
         Left = work.Left + Math.Max(0, (work.Width - Width) / 2);
         Top = work.Top + Math.Max(0, (work.Height - Height) / 2);

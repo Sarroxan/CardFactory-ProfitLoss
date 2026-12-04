@@ -9,8 +9,8 @@
         Icon="Assets/CardFactory.ProfitLoss.ico"
         Width="1230"
         Height="770"
-        MinWidth="900"
-        MinHeight="600"
+        MinWidth="700"
+        MinHeight="400"
         WindowStartupLocation="CenterScreen"
         WindowState="Normal"
         WindowStyle="None"
@@ -537,6 +537,14 @@
                          that opens the account box. It replaces the header and the date row; the pages sit on the right
                          exactly as before. Names kept (TeamSectionSegment, RefreshButton, FlooidConnectButton, …) so the
                          code that drives them is unchanged. -->
+                    <!-- The panel's shadow sits on its own empty card behind it (owner, 4 Dec 2026: the panel looked
+                         low-res). A shadow effect on the panel itself turns everything inside it into a picture,
+                         which blurs the text; on an empty card behind, only the shadow is drawn that way. -->
+                    <Border Grid.Column="0" Grid.RowSpan="2" CornerRadius="22" Background="#00418F" IsHitTestVisible="False">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#00285C" Opacity="0.22" BlurRadius="18" ShadowDepth="5" Direction="270" />
+                        </Border.Effect>
+                    </Border>
                     <Border x:Name="SidePanel" Grid.Column="0" Grid.RowSpan="2" CornerRadius="22" Padding="12,10,12,12">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -544,9 +552,6 @@
                                 <GradientStop Color="#00418F" Offset="1" />
                             </LinearGradientBrush>
                         </Border.Background>
-                        <Border.Effect>
-                            <DropShadowEffect Color="#00285C" Opacity="0.22" BlurRadius="18" ShadowDepth="5" Direction="270" />
-                        </Border.Effect>
                         <DockPanel LastChildFill="False">
                             <!-- Title -->
                             <Grid DockPanel.Dock="Top" Height="58">
@@ -642,16 +647,20 @@
                                             Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthToggle_Click" />
                                     <Popup x:Name="PanelMonthPopup" PlacementTarget="{Binding ElementName=PanelDayBox}" Placement="Right" HorizontalOffset="24"
                                            StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Closed="PanelMonthPopup_Closed">
-                                        <Border Width="236" Margin="0,0,10,12" Padding="12" CornerRadius="16">
+                                        <Grid Margin="0,0,10,12">
+                                        <!-- Shadow on its own empty card so the month's text stays sharp (see the panel above). -->
+                                        <Border CornerRadius="16" Background="#00418F" IsHitTestVisible="False">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="#00285C" Opacity="0.3" BlurRadius="14" ShadowDepth="4" Direction="270" />
+                                            </Border.Effect>
+                                        </Border>
+                                        <Border Width="236" Padding="12" CornerRadius="16">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                     <GradientStop Color="#0A5BC0" Offset="0" />
                                                     <GradientStop Color="#00418F" Offset="1" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <Border.Effect>
-                                                <DropShadowEffect Color="#00285C" Opacity="0.3" BlurRadius="14" ShadowDepth="4" Direction="270" />
-                                            </Border.Effect>
                                     
                                     <StackPanel x:Name="PanelMonth">
                                                                                 <Grid>
@@ -672,6 +681,7 @@
                                         <UniformGrid x:Name="PanelMonthDays" Columns="7" />
                                     </StackPanel>
                                         </Border>
+                                        </Grid>
                                     </Popup>
                                     <Button x:Name="RefreshButton" Margin="0,6,0,0" Content="⟳ Refresh" Style="{StaticResource PanelRefreshButtonStyle}"
                                             Click="GrabFromFlooid_Click" ToolTip="Refresh Team and Branch Performance from Flooid" />
