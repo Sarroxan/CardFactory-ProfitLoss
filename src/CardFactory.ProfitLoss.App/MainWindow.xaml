@@ -2671,23 +2671,28 @@
 
                         <!-- Stage 6A.28: preserve the pre-6A.27 window/dashboard height without restoring the Calculate button.
                              Hidden reserves the exact old 40px control slot and its margins while remaining non-interactive. -->
-                        <!-- Owner, 4 Dec 2026 (concept Q1): the Team view's spare space at the bottom now holds
-                             "Close the day" - the day's totals in one line and the Daily Briefing in one press
-                             (printed with the saved print settings), Team Scorecard and PDF. The slot keeps its
-                             old height (UpdateTeamSpacer), so nothing else moves; the bar is 40px tall at the top. -->
+                        <!-- Team-only spare space at the bottom, so the Team view stays the same height as the
+                             474px panels (UpdateTeamSpacer). Close the day lived here for a day (Q1) and is now
+                             the footer below, on every tab (L1, owner 4 Dec 2026). -->
                         <Grid x:Name="CalculateSpacer"
                               Height="96"
                               Margin="28,12,0,0"
                               HorizontalAlignment="Stretch"
-                              Visibility="Visible">
-                            <Border Height="40" VerticalAlignment="Top" Margin="0,0,28,0" Background="{StaticResource CfDeepBlue}" CornerRadius="12" Padding="14,0,6,0">
+                              Visibility="Visible" />
+
+                        <!-- Close the day footer (owner, 4 Dec 2026, concept L1): edge to edge along the bottom of the
+                             window on every tab - the negative margins reach past CalculatorView's padding, and the
+                             bottom corners follow the window's 20px rounding. Same contents as the Q1 bar. -->
+                        <Border x:Name="CloseDayFooter" Height="52" Margin="-4,12,-4,-10"
+                                Background="{StaticResource CfDeepBlue}" BorderBrush="{StaticResource CfYellow}"
+                                BorderThickness="0,3,0,0" CornerRadius="0,0,20,20" Padding="20,0,14,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="🌙 Close the day" Foreground="White" FontFamily="{StaticResource CfTitleFont}" FontSize="19" VerticalAlignment="Center" />
+                                    <TextBlock Text="🌙 Close the day" Foreground="White" FontFamily="{StaticResource CfTitleFont}" FontSize="20" VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1" Margin="14,0,10,0" VerticalAlignment="Center" Foreground="#D6E4F5" FontFamily="Arial" FontSize="11.5" TextTrimming="CharacterEllipsis">
                                         <Run Text="{Binding SelectedDate, StringFormat={}{0:ddd d MMM}, Mode=OneWay}" />
                                         <Run Text=" · Sales " /><Run Text="{Binding TotalSales, StringFormat=£{0:N2}, Mode=OneWay}" Foreground="White" FontWeight="Bold" />
@@ -2707,8 +2712,7 @@
                                                 Style="{StaticResource CloseDayGhostButtonStyle}" ToolTip="Team, Branch and Reports on paper" />
                                     </StackPanel>
                                 </Grid>
-                            </Border>
-                        </Grid>
+                        </Border>
 
                         <!-- Stage 6A.27: calculations update automatically as values are edited. -->
 

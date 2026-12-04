@@ -692,7 +692,7 @@ public partial class MainWindow : Window
         if (PerformanceSummarySection is not null)
             PerformanceSummarySection.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;
         if (CalculateSpacer is not null)
-            CalculateSpacer.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;   // holds Close the day (Q1)
+            CalculateSpacer.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;   // Team-only spare space; Close the day is the footer on every tab (L1)
 
         // Generate reports (concept B): the same button, renamed on Reports, with a report
         // mark in place of the refresh arrows. It pulls only what Reports shows.
