@@ -213,6 +213,12 @@ public partial class MainWindow : Window
         const double maximumUpscale = 1.00;
         const double preferredScaleFactor = 0.97;
 
+        // Owner, 4 Dec 2026 (till photos): the window kept coming out ~100px taller than the dashboard. The
+        // changes made just before this (the Team spacer going from 96 to 0, the pages chosen) only queue a new
+        // layout; Measure on its own then hands back the size from the first layout, spacer and all. Running
+        // the queued layout first gives the dashboard's real height.
+        UpdateLayout();
+        CalculatorView.InvalidateMeasure();
         CalculatorView.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var desired = CalculatorView.DesiredSize;
         var contentWidth = desired.Width > 1 ? desired.Width : fallbackContentWidth;

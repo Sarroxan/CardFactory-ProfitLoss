@@ -2646,8 +2646,8 @@
                              474px panels (UpdateTeamSpacer). Close the day lived here for a day (Q1) and is now
                              the footer below, on every tab (L1, owner 4 Dec 2026). -->
                         <Grid x:Name="CalculateSpacer"
-                              Height="96"
-                              Margin="28,12,0,0"
+                              Height="0"
+                              Margin="0"
                               HorizontalAlignment="Stretch"
                               Visibility="Visible" />
 
