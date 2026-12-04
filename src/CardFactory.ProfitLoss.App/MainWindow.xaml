@@ -1203,7 +1203,7 @@
                                 </Button.Template>
                             </Button>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <TextBlock Text="Everyone" FontFamily="Arial" FontSize="13" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" />
+                                                        <TextBlock Text="Team" FontFamily="Arial" FontSize="13" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" />
                                                         <TextBlock Text="click a figure to change it · hover the i for how it is worked out" Margin="10,1,0,0" FontFamily="Arial" FontSize="10.5" Foreground="{StaticResource CfMuted}" />
                                                     </StackPanel>
                                                 </DockPanel>
@@ -1211,7 +1211,7 @@
                                             <StackPanel DockPanel.Dock="Top">
                                     <Border Height="34.5" Background="{StaticResource CfBlueSoft}">
                                         <Grid Width="954">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="190" /><ColumnDefinition Width="82" /><ColumnDefinition Width="62" /><ColumnDefinition Width="74" /><ColumnDefinition Width="72" /><ColumnDefinition Width="66" /><ColumnDefinition Width="100" /><ColumnDefinition Width="78" /><ColumnDefinition Width="66" /><ColumnDefinition Width="84" /><ColumnDefinition Width="80" /></Grid.ColumnDefinitions>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="236" /><ColumnDefinition Width="86" /><ColumnDefinition Width="56" /><ColumnDefinition Width="66" /><ColumnDefinition Width="62" /><ColumnDefinition Width="62" /><ColumnDefinition Width="100" /><ColumnDefinition Width="74" /><ColumnDefinition Width="62" /><ColumnDefinition Width="84" /><ColumnDefinition Width="66" /></Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="NAME" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="1" Text="TOTAL SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="2" Text="GIFT QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -1287,17 +1287,17 @@
                                                                 <!-- Stage 6A.68: NAME widened so full names are visible. The width came
                                                                      from ABV, AUB and P&amp;L, which held ~87dip of empty space each. Total
                                                                      stays 1182 and the three baked label images were re-centred to match. -->
-                                                                <ColumnDefinition Width="190" />
-                                                                <ColumnDefinition Width="82" />
+                                                                <ColumnDefinition Width="236" />
+                                                                <ColumnDefinition Width="86" />
+                                                                <ColumnDefinition Width="56" />
+                                                                <ColumnDefinition Width="66" />
                                                                 <ColumnDefinition Width="62" />
-                                                                <ColumnDefinition Width="74" />
-                                                                <ColumnDefinition Width="72" />
-                                                                <ColumnDefinition Width="66" />
+                                                                <ColumnDefinition Width="62" />
                                                                 <ColumnDefinition Width="100" />
-                                                                <ColumnDefinition Width="78" />
-                                                                <ColumnDefinition Width="66" />
+                                                                <ColumnDefinition Width="74" />
+                                                                <ColumnDefinition Width="62" />
                                                                 <ColumnDefinition Width="84" />
-                                                                <ColumnDefinition Width="80" />
+                                                                <ColumnDefinition Width="66" />
                                                             </Grid.ColumnDefinitions>
 
                                                             <!-- T3 (owner, 4 Dec 2026): initials, the name, and badges for the day's best P&amp;L / ABV / AUB. -->
@@ -1314,7 +1314,7 @@
                                                                     <TextBlock Text="{Binding Initials}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                                 </Border>
                                                                 <StackPanel Margin="4,0,0,0" VerticalAlignment="Center">
-                                                                    <TextBox Width="144" Height="24" HorizontalAlignment="Left" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" FontWeight="Bold" />
+                                                                    <TextBox Width="192" Height="24" HorizontalAlignment="Left" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" FontWeight="Bold" />
                                                                     <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
                                                                         <Border Style="{StaticResource BestBadgeStyle}" Background="{StaticResource CfYellow}" ToolTip="Best P&amp;L today"
                                                                                 Visibility="{Binding IsBestProfitLoss, Converter={StaticResource LastYearChipVisibility}}">
@@ -1331,11 +1331,11 @@
                                                                     </StackPanel>
                                                                 </StackPanel>
                                                             </StackPanel>
-                                                            <TextBox Grid.Column="1" Width="72" Text="{Binding SalesEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
-                                                            <TextBox Grid.Column="2" Width="52" MaxLength="2" Text="{Binding GiftCardQuantityEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
-                                                            <TextBox Grid.Column="3" Width="64" Text="{Binding GiftCardValueEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
-                                                            <Grid Grid.Column="4" Width="72" Height="43.5">
-                                                                <TextBox Width="62" Text="{Binding TransactionsEntry, UpdateSourceTrigger=PropertyChanged}"
+                                                            <TextBox Grid.Column="1" Width="80" Text="{Binding SalesEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="2" Width="48" MaxLength="2" Text="{Binding GiftCardQuantityEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="3" Width="58" Text="{Binding GiftCardValueEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <Grid Grid.Column="4" Width="62" Height="43.5">
+                                                                <TextBox Width="54" Text="{Binding TransactionsEntry, UpdateSourceTrigger=PropertyChanged}"
                                                                          GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus">
                                                                     <TextBox.Style>
                                                                         <!-- VerticalAlignment must live in the style, not as an attribute:
@@ -1362,7 +1362,7 @@
                                                                            ToolTip="Enter transactions to calculate ABV and AUB"
                                                                            Foreground="#C53D46" FontFamily="Arial" FontSize="9.5" FontWeight="Bold"
                                                                            TextAlignment="Center" TextWrapping="NoWrap"
-                                                                           Width="72" Margin="0,0,0,1" VerticalAlignment="Bottom" Visibility="Collapsed">
+                                                                           Width="62" Margin="0,0,0,1" VerticalAlignment="Bottom" Visibility="Collapsed">
                                                                     <TextBlock.Style>
                                                                         <Style TargetType="TextBlock">
                                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1373,7 +1373,7 @@
                                                                     </TextBlock.Style>
                                                                 </TextBlock>
                                                             </Grid>
-                                                            <TextBox Grid.Column="5" Width="58" Text="{Binding UnitsEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="5" Width="54" Text="{Binding UnitsEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
                                                             <TextBlock Grid.Column="6" Text="{Binding CountedSales, StringFormat=£{0:N2}}" Style="{StaticResource HtmlMetricTextStyle}" />
                                                             <TextBlock Grid.Column="7" Text="{Binding Abv, StringFormat=£{0:N2}}" Tag="{Binding AbvState}" Style="{StaticResource HtmlMetricTextStyle}" />
                                                             <TextBlock Grid.Column="8" Text="{Binding Aub, StringFormat={}{0:N2}}" Tag="{Binding AubState}" Style="{StaticResource HtmlMetricTextStyle}" />
