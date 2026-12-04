@@ -570,15 +570,11 @@
                                             Canvas.Top="67"
                                             Width="600">
                                   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding HeaderStoreText}"
-                                               VerticalAlignment="Center"
-                                               FontFamily="Arial" FontSize="11" FontWeight="Bold"
-                                               Foreground="White"
-                                               MaxWidth="300"
-                                               TextTrimming="CharacterEllipsis" />
+                                    <!-- Owner, 4 Dec 2026 (U1 + C4): the store name moved into the pill, so this
+                                         line is just the date and "updated" - short enough to clear the Settings tab. -->
                                     <!-- Freshness (design 1A): green dot and "updated 12 min ago"; after an hour
                                          the dot and the words turn amber. -->
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <Ellipse Width="7" Height="7" Margin="0,0,5,0" VerticalAlignment="Center">
                                             <Ellipse.Style>
                                                 <Style TargetType="Ellipse">
@@ -614,7 +610,7 @@
                                      of reopening the Flooid window, which was not useful once connected.
                                      A Popup is its own window, so WebView2 airspace cannot affect it. -->
                                 <Popup x:Name="FlooidAccountMenu"
-                                       PlacementTarget="{Binding ElementName=FlooidConnectButton}"
+                                       PlacementTarget="{Binding ElementName=FlooidAccountMenuAnchor}"
                                        Placement="Bottom"
                                        HorizontalOffset="-48"
                                        VerticalOffset="6"
@@ -681,10 +677,17 @@
                                      196x48, which read as bulky next to the text tabs and the store
                                      line. Right edge held at 1206 and vertical centre held at 45, so
                                      it shrinks in place and nothing else in the header moves. -->
+                                <!-- The account box opens from where the pill always used to be, so it stays put
+                                     now that the pill's width follows the store name. -->
+                                <Border x:Name="FlooidAccountMenuAnchor" Canvas.Left="1034" Canvas.Top="27" Width="172" Height="36"
+                                        IsHitTestVisible="False" />
+                                <!-- C4 (owner, 4 Dec 2026): right edge fixed at 1206, width follows the text -
+                                     at least the old 172, at most 200 so it never reaches the Settings tab. -->
                                 <Button x:Name="FlooidConnectButton"
-                                        Canvas.Left="1034"
+                                        Canvas.Right="6"
                                         Canvas.Top="27"
-                                        Width="172"
+                                        MinWidth="172"
+                                        MaxWidth="200"
                                         Height="36"
                                         Padding="0"
                                         Background="Transparent"
@@ -715,7 +718,7 @@
                                                 <Grid Margin="13,0,11,0">
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
                                                     <Ellipse x:Name="FlooidTemplateVersionDot" Grid.Column="0" Width="9" Height="9" Fill="#8A99AD" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                                    <TextBlock x:Name="FlooidConnectText" Grid.Column="1" Text="CONNECT" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="FlooidConnectText" Grid.Column="1" Text="CONNECT" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                     <Path x:Name="FlooidConnectArrow" Grid.Column="2" Data="M2,8 L16,8 M11,3 L16,8 L11,13" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="16" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Grid>
                                             </Border>
@@ -728,8 +731,11 @@
                                                      timed the session out. -->
                                                 <Trigger Property="Tag" Value="Good">
                                                     <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="#35C46F"/>
-                                                    <Setter TargetName="FlooidConnectText" Property="Text" Value="CONNECTED"/>
-                                                    <Setter TargetName="FlooidConnectArrow" Property="Visibility" Value="Collapsed"/>
+                                                    <!-- C4: the store's name, and a small ▾ for the account box. -->
+                                                    <Setter TargetName="FlooidConnectText" Property="Text" Value="{Binding HeaderPillText}"/>
+                                                    <Setter TargetName="FlooidConnectText" Property="FontSize" Value="11.5"/>
+                                                    <Setter TargetName="FlooidConnectArrow" Property="Data" Value="M3,6 L8,11 L13,6"/>
+                                                    <Setter TargetName="FlooidConnectArrow" Property="Width" Value="10"/>
                                                 </Trigger>
                                                 <Trigger Property="Tag" Value="Working">
                                                     <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="{StaticResource CfYellow}"/>

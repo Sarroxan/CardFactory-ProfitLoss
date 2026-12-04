@@ -91,12 +91,16 @@ public sealed class MainViewModel : ObservableObject
     public string StoreLocation
     {
         get => _storeLocation;
-        set { if (SetProperty(ref _storeLocation, value)) OnPropertyChanged(nameof(HeaderStoreText)); }
+        set { if (SetProperty(ref _storeLocation, value)) { OnPropertyChanged(nameof(HeaderStoreText)); OnPropertyChanged(nameof(HeaderPillText)); } }
     }
 
     // Stage 6B.21: what the header shows for the store. Blank until Flooid says, rather
     // than a placeholder that could be mistaken for a real outlet.
     public string HeaderStoreText => string.IsNullOrWhiteSpace(_storeLocation) ? string.Empty : _storeLocation;
+
+    // Owner, 4 Dec 2026 (concept C4): once connected the header pill shows the store itself (the green dot
+    // says it is connected); "CONNECTED" only until the first report has given the store's name.
+    public string HeaderPillText => string.IsNullOrWhiteSpace(_storeLocation) ? "CONNECTED" : _storeLocation;
 
     private string _headerUpdatedText = string.Empty;
 
