@@ -29,11 +29,7 @@ public partial class MainWindow : Window
 {
     private bool _loadedAutoState;
     private bool _isClosing;
-    private bool _teamWindowResizeReady;
     private int _visibleTeamRows = 1;
-    private double _oneRowWindowHeight;
-    private double _teamRowWindowGrowth = 43.5;
-    private bool _threeRowCompact;
     private bool _branchPerformanceActive;
     private bool _reportsActive;
     // Targets from last year: last year's Team ABV/AUB per last-year period, so each day or
@@ -170,28 +166,13 @@ public partial class MainWindow : Window
     }
 
 
+    // The window used to grow by one row for a second person; the Team dashboard (4 Dec 2026) keeps
+    // a fixed height, so this only notes how many rows show.
     private void CaptureOneRowWindowGeometry()
     {
         if (WindowState == WindowState.Maximized) return;
-
-        CalculatorView.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        var contentWidth = CalculatorView.DesiredSize.Width > 1 ? CalculatorView.DesiredSize.Width : 1468.0;
-        var scale = Math.Max(0.1, (Width - 2) / contentWidth);
-
-        _oneRowWindowHeight = Height;
-        _teamRowWindowGrowth = 43.5 * scale;
-
-        if (DataContext is MainViewModel viewModel)
-        {
-            _visibleTeamRows = Math.Clamp(viewModel.Operators.Count, 1, 3);
-        }
-        else
-        {
-            _visibleTeamRows = 1;
-        }
-
-        _teamWindowResizeReady = true;
-        ResizeWindowForVisibleTeamRows(Math.Min(_visibleTeamRows, 2));
+        var rows = DataContext is MainViewModel viewModel ? Math.Clamp(viewModel.Operators.Count, 1, 3) : 1;
+        ResizeWindowForVisibleTeamRows(Math.Min(rows, 2));
     }
 
     private void Operators_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -199,76 +180,23 @@ public partial class MainWindow : Window
         if (DataContext is not MainViewModel viewModel) return;
 
         ApplyTeamLayout(viewModel.Operators.Count);
-
-        if (!_teamWindowResizeReady || WindowState == WindowState.Maximized) return;
-        ResizeWindowForVisibleTeamRows(Math.Clamp(viewModel.Operators.Count, 1, 2));
     }
 
-    // L3: Team-only space at the bottom. The footnote (25.5px) and formula strip (54.5px)
-    // are gone and the hint line under Targets takes 24px, so the spacer grows by 56px to
-    // keep the Team view the same height as Branch and Reports (474px panels).
-    private const double TeamSpacerHeight = 96.0;
-    private const double TopPerformersStripHeight = 36.0;
-
-    private void UpdateTeamSpacer()
-    {
-        var height = TeamSpacerHeight;
-        if (_threeRowCompact) height -= 18.5;                       // what the formula strip and target row used to give up
-        if (DataContext is MainViewModel { HasTopPerformers: true }) height -= TopPerformersStripHeight;
-        CalculateSpacer.Height = Math.Max(0, height);
-    }
+    // Team dashboard (4 Dec 2026): the Team page is a fixed 474px like the other pages, so the spare
+    // space at the bottom is gone and the rows simply scroll once there are more than fit (about five).
+    private void UpdateTeamSpacer() => CalculateSpacer.Height = 0;
 
     private void ApplyTeamLayout(int operatorCount)
     {
-        var visibleRows = Math.Clamp(operatorCount, 1, 3);
-        TeamScrollViewer.Height = visibleRows * 43.5;
-        TeamScrollViewer.VerticalScrollBarVisibility = operatorCount > 3
+        TeamScrollViewer.VerticalScrollBarVisibility = operatorCount > 4
             ? ScrollBarVisibility.Auto
             : ScrollBarVisibility.Hidden;
-
-        var compact = operatorCount >= 3;
-        if (_threeRowCompact == compact) { UpdateTeamSpacer(); return; }
-        _threeRowCompact = compact;
-
-        if (compact)
-        {
-            // Recover exactly 43.5px (one full team row) without making any operator row smaller.
-            HistoricalTargetRow.Margin = new Thickness(18, 2, 18, 0);    // still saves 4px after the 6A.32 control enlargement
-            TargetsRow.Margin = new Thickness(18, 2, 18, 0);             // 3px
-            TeamPerformanceSection.Margin = new Thickness(0, 5, 0, 0);  // 6px
-            AddPersonButton.Margin = new Thickness(28, 4, 0, 0);         // 3px
-            PerformanceSummarySection.Margin = new Thickness(0, 6, 0, 0);// 6px
-            CalculateSpacer.Margin = new Thickness(28, 6, 0, 0);          // 6px
-        }
-        else
-        {
-            HistoricalTargetRow.Margin = new Thickness(18, 6, 18, 0);
-            TargetsRow.Margin = new Thickness(18, 5, 18, 0);
-            TeamPerformanceSection.Margin = new Thickness(0, 11, 0, 0);
-            AddPersonButton.Margin = new Thickness(28, 7, 0, 0);
-            PerformanceSummarySection.Margin = new Thickness(0, 12, 0, 0);
-            CalculateSpacer.Margin = new Thickness(28, 12, 0, 0);
-        }
-
         UpdateTeamSpacer();
     }
 
-    private void ResizeWindowForVisibleTeamRows(int rows)
-    {
-        rows = Math.Clamp(rows, 1, 2);
-        if (!_teamWindowResizeReady || WindowState == WindowState.Maximized) return;
-
-        var targetHeight = _oneRowWindowHeight + ((rows - 1) * _teamRowWindowGrowth);
-        var currentBottom = Top + Height;
-
-        // Keep the bottom edge steady so Team Performance gains room without making
-        // the dashboard smaller. If the window reaches the top of the work area,
-        // any remaining growth continues downward instead of changing the Viewbox scale.
-        Height = targetHeight;
-        var work = SystemParameters.WorkArea;
-        Top = Math.Max(work.Top, currentBottom - targetHeight);
-        _visibleTeamRows = rows;
-    }
+    // Team dashboard (4 Dec 2026): the window keeps its size whatever the number of rows (it used to
+    // grow by a row's height for a second person); the rows scroll inside the fixed Team page instead.
+    private void ResizeWindowForVisibleTeamRows(int rows) => _visibleTeamRows = Math.Clamp(rows, 1, 2);
 
     private void FitToWorkArea()
     {
@@ -319,11 +247,8 @@ public partial class MainWindow : Window
         }
 
         UpdateWindowChromeVisuals();
-        if (WindowState == WindowState.Normal && _teamWindowResizeReady && DataContext is MainViewModel viewModel)
-        {
+        if (WindowState == WindowState.Normal && DataContext is MainViewModel viewModel)
             ApplyTeamLayout(viewModel.Operators.Count);
-            ResizeWindowForVisibleTeamRows(Math.Clamp(viewModel.Operators.Count, 1, 2));
-        }
     }
 
     private void UpdateWindowChromeVisuals()

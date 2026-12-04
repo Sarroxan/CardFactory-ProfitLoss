@@ -153,12 +153,13 @@
         </Setter>
     </Style>
 
+    <!-- Team dashboard (4 Dec 2026): the row figures read as plain text; the box shows on hover and while typing. -->
     <Style x:Key="HtmlGridInputStyle" TargetType="TextBox">
         <Setter Property="Height" Value="28" />
         <Setter Property="Padding" Value="7,3" />
-        <Setter Property="Background" Value="White" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
-        <Setter Property="BorderBrush" Value="#CFDAE8" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontFamily" Value="Arial" />
         <Setter Property="FontSize" Value="12" />
@@ -175,8 +176,8 @@
                         <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#AFC4DE" /></Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource CfBlue}" /></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#AFC4DE" /><Setter TargetName="B" Property="Background" Value="White" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource CfBlue}" /><Setter TargetName="B" Property="Background" Value="White" /></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
