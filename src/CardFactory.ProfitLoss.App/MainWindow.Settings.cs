@@ -8,15 +8,13 @@ using CardFactory.ProfitLoss.Core.Services;
 namespace CardFactory.ProfitLoss.App;
 
 /// <summary>
-/// The Settings page (owner, 4 Dec 2026): the fifth header tab (concept PB) in place of the Menu
-/// pop-up, laid out as SD2 - the sections down the left, each showing what it is set to, and the
-/// open section's settings on the right. Targets and Store, which had their own windows, are
-/// changed on the page; the lock's PIN and Start fresh still ask in their own small windows.
+/// The Settings page (owner, 4 Dec 2026): opened from the side panel. Laid out as S5 - every section
+/// on its own card, all on one page, each showing what it is set to beside its title. Targets and
+/// Store are changed on the page; the lock's PIN and Start fresh still ask in their own small windows.
 /// </summary>
 public partial class MainWindow
 {
     private bool _settingsActive;
-    private string _settingsSection = "Flooid";
     private bool _loadingLastYearChoices;
 
     /// <summary>Reads every setting afresh (as the Menu did each time it opened), so the page
@@ -39,37 +37,6 @@ public partial class MainWindow
         UpdateCheckForUpdatesDetail();
         UpdateMenuVersionPill();
         SettingsValueUpdates.Text = "v" + UpdateService.Display(UpdateService.CurrentVersion);
-
-        ShowSettingsSection(_settingsSection);
-    }
-
-    private void SettingsNav_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is FrameworkElement { Name: { } name } && name.StartsWith("SettingsNav", StringComparison.Ordinal))
-            ShowSettingsSection(name["SettingsNav".Length..]);
-    }
-
-    /// <summary>Opens one section: its button turns navy and its pane shows on the right.</summary>
-    private void ShowSettingsSection(string section)
-    {
-        var sections = new (string Name, FrameworkElement Nav, FrameworkElement Pane)[]
-        {
-            ("Flooid", SettingsNavFlooid, SettingsPaneFlooid),
-            ("Targets", SettingsNavTargets, SettingsPaneTargets),
-            ("Store", SettingsNavStore, SettingsPaneStore),
-            ("Print", SettingsNavPrint, SettingsPanePrint),
-            ("Lock", SettingsNavLock, SettingsPaneLock),
-            ("Updates", SettingsNavUpdates, SettingsPaneUpdates),
-            ("StartFresh", SettingsNavStartFresh, SettingsPaneStartFresh),
-        };
-        if (!sections.Any(s => s.Name == section)) section = "Flooid";
-        _settingsSection = section;
-        foreach (var (name, nav, pane) in sections)
-        {
-            var open = name == section;
-            nav.Tag = open ? "Active" : null;
-            pane.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        }
     }
 
     // ---- Flooid: the Fast / Safe switch keeps its own handler (RetrievalSpeed_Changed). ----

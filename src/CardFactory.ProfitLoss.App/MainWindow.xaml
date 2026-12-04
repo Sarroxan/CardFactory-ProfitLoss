@@ -63,68 +63,9 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <!-- Settings page (owner, 4 Dec 2026, SD2): a section on the left - yellow while open, like the open
-             page in the side panel - and the rows of the open section on the right. -->
-        <Style x:Key="SettingsNavButtonStyle" TargetType="Button">
-            <Setter Property="Foreground" Value="{StaticResource CfInk}" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Height" Value="46" />
-            <Setter Property="Margin" Value="0,0,0,4" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,0,10,0">
-                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#E8F0FA" /></Trigger>
-                            <Trigger Property="Tag" Value="Active">
-                                <Setter TargetName="B" Property="Background" Value="{StaticResource CfYellow}" />
-                                <Setter Property="Foreground" Value="#002F6C" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="SettingsNavIconBoxStyle" TargetType="Border">
-            <Setter Property="Width" Value="30" />
-            <Setter Property="Height" Value="30" />
-            <Setter Property="CornerRadius" Value="9" />
-            <Setter Property="Background" Value="#265B8FD0" />
-            <Setter Property="Margin" Value="0,0,10,0" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-        <Style x:Key="SettingsNavIconStyle" TargetType="Path">
-            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-            <Setter Property="StrokeThickness" Value="1.6" />
-            <Setter Property="StrokeLineJoin" Value="Round" />
-            <Setter Property="StrokeStartLineCap" Value="Round" />
-            <Setter Property="StrokeEndLineCap" Value="Round" />
-            <Setter Property="Width" Value="15" />
-            <Setter Property="Height" Value="15" />
-            <Setter Property="Stretch" Value="Uniform" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-        <Style x:Key="SettingsNavNameStyle" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Arial" />
-            <Setter Property="FontSize" Value="12.5" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-        <Style x:Key="SettingsNavValueStyle" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Arial" />
-            <Setter Property="FontSize" Value="10" />
-            <Setter Property="Opacity" Value="0.72" />
-            <Setter Property="Margin" Value="0,2,0,0" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        </Style>
         <Style x:Key="SettingsPaneTitleStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource CfTitleFont}" />
-            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontSize" Value="21" />
             <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
         </Style>
         <Style x:Key="SettingsPaneSubtitleStyle" TargetType="TextBlock">
@@ -2338,348 +2279,269 @@
                                 <!-- Settings (owner, 4 Dec 2026): the fifth header tab (PB) opens this page in place of the
                                      old Menu pop-up - sections down the left, the chosen one's settings on the right (SD2).
                                      Same slot and height as Branch / Reports. Filled in by MainWindow.Settings.cs. -->
+                                <!-- Settings (owner, 4 Dec 2026, concept S5 in SET2.png): everything on one page, each section its own card - no
+                                     list to click through. Same controls, names and handlers as before; each card shows what it is set to beside
+                                     its title. Start fresh in a pink card. Scrolls if the cards are taller than the page. -->
                                 <Grid x:Name="SettingsModePanel" Height="556" Visibility="Collapsed">
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="42"/>
-                                        <RowDefinition Height="514"/>
+                                        <RowDefinition Height="48" />
+                                        <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
-
-                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
-                                                Background="{StaticResource CfBlue}" BorderBrush="{StaticResource CfYellow}"
-                                                BorderThickness="3,3,3,0" CornerRadius="16,16,0,0">
-                                            <TextBlock Text="Settings" Style="{StaticResource SectionTitleTextStyle}" />
-                                        </Border>
-                                        <Image Canvas.Left="-4" Canvas.Top="-12" Width="66" Height="66"
-                                               Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    </Canvas>
-
-                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
-                                            Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
-                                            CornerRadius="0,0,13,13" ClipToBounds="True">
-                                        <Grid>
+                                    <StackPanel Grid.Row="0" Margin="28,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Settings" FontFamily="{StaticResource CfTitleFont}" FontSize="30" Foreground="{StaticResource CfDeepBlue}" />
+                                        <TextBlock Text="How the app works on this till" FontFamily="Arial" FontSize="11.5" Foreground="{StaticResource CfMuted}" Margin="1,-2,0,0" />
+                                    </StackPanel>
+                                    <ScrollViewer Grid.Row="1" Width="956" Margin="28,6,0,0" HorizontalAlignment="Left" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <ScrollViewer.Resources>
+                                            <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}" />
+                                        </ScrollViewer.Resources>
+                                        <Grid Margin="0,0,4,0">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="272"/>
-                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="12" />
+                                                <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-
-                                            <!-- The sections. Each shows what it is set to now; the open one is navy. -->
-                                            <Border Background="#F4F7FB" BorderBrush="#E3ECF7" BorderThickness="0,0,1,0" CornerRadius="0,0,0,12">
-                                                <StackPanel Margin="10,10,10,0">
-                                                    <Button x:Name="SettingsNavFlooid" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M3,15 A7,7 0 1 1 17,15 M10,15 L13,9" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Flooid" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <TextBlock x:Name="SettingsValueFlooid" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                    <Button x:Name="SettingsNavTargets" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M2,4 L16,4 L16,16 L2,16 Z M2,7.5 L16,7.5 M5.5,2 L5.5,5.5 M12.5,2 L12.5,5.5 M9,14 L9,9.5 M7,11.5 L9,9.5 L11,11.5" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Targets" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <!-- Set in code: "On · ABV +10% · AUB +0%" or "Off · targets typed by hand". -->
-                                                                <TextBlock x:Name="LastYearTargetsHint" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                    <Button x:Name="SettingsNavStore" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M3,9 L10,3 L17,9 L17,17 L3,17 Z M8,17 L8,12 L12,12 L12,17" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Store" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <TextBlock x:Name="SettingsValueStore" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                    <Button x:Name="SettingsNavPrint" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M6,8 L6,3 L14,3 L14,8 M4,8 L16,8 L16,14 L4,14 Z M6,12 L14,12 L14,17 L6,17 Z" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Print &amp; share" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <TextBlock Text="Daily Briefing · Scorecard · Summary" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                    <Button x:Name="SettingsNavLock" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M5,9 L15,9 L15,18 L5,18 Z M7,9 L7,6 C7,2 13,2 13,6 L13,9 M10,12 L10,15" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Lock" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <TextBlock x:Name="SettingsValueLock" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                    <Button x:Name="SettingsNavUpdates" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M20,11 A8.1,8.1 0 0 0 4.5,9 M4,5 V9 H8 M4,13 A8.1,8.1 0 0 0 19.5,15 M20,19 V15 H16" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Updates &amp; help" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <TextBlock x:Name="SettingsValueUpdates" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                    <Button x:Name="SettingsNavStartFresh" Style="{StaticResource SettingsNavButtonStyle}" Click="SettingsNav_Click">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                            <Border Style="{StaticResource SettingsNavIconBoxStyle}"><Path Data="M4,6 L16,6 M8,6 L8,4 L12,4 L12,6 M6,6 L7,17 L13,17 L14,6" Style="{StaticResource SettingsNavIconStyle}"/></Border>
-                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                                <TextBlock Text="Start fresh" Style="{StaticResource SettingsNavNameStyle}"/>
-                                                                <TextBlock Text="Clear the figures, or erase everything" Style="{StaticResource SettingsNavValueStyle}"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <!-- The open section. One pane shows at a time (ShowSettingsSection). -->
-                                            <Grid Grid.Column="1" Margin="26,16,26,14">
-
-                                                <!-- Flooid -->
-                                                <StackPanel x:Name="SettingsPaneFlooid">
-                                                    <TextBlock Text="Flooid" Style="{StaticResource SettingsPaneTitleStyle}"/>
-                                                    <TextBlock Text="How the app pulls the reports from Flooid." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Flooid speed" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <!-- Set in code from the speed in force. -->
-                                                                <TextBlock x:Name="RetrievalSpeedHint" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Border Grid.Column="1" Width="128" Height="30" Background="White" BorderBrush="{StaticResource CfLine}"
-                                                                    BorderThickness="1" CornerRadius="9" VerticalAlignment="Center">
+                                            <StackPanel Grid.Column="0">
+                                                    <Border Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPaneTargets">
+                                                            <Grid><TextBlock Text="Targets" Style="{StaticResource SettingsPaneTitleStyle}"/><TextBlock x:Name="LastYearTargetsHint" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfMuted}"/></Grid>
+                                                            <TextBlock Text="ABV and AUB targets from the same days last year, filled in on every Refresh." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
                                                                 <Grid>
-                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                                    <RadioButton x:Name="SpeedFastOption" Grid.Column="0" Content="Fast" GroupName="RetrievalSpeed" FontSize="11"
-                                                                                 Style="{StaticResource ModeCardSegmentStyle}" Checked="RetrievalSpeed_Changed">
-                                                                        <RadioButton.Tag><CornerRadius>8,0,0,8</CornerRadius></RadioButton.Tag>
-                                                                    </RadioButton>
-                                                                    <Border Grid.Column="1" Background="{StaticResource CfLine}"/>
-                                                                    <RadioButton x:Name="SpeedSafeOption" Grid.Column="2" Content="Safe" GroupName="RetrievalSpeed" FontSize="11"
-                                                                                 Style="{StaticResource ModeCardSegmentStyle}" Checked="RetrievalSpeed_Changed">
-                                                                        <RadioButton.Tag><CornerRadius>0,8,8,0</CornerRadius></RadioButton.Tag>
-                                                                    </RadioButton>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Targets from last year" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock Text="Same weekdays 52 weeks back, gift cards taken out. The Sales target comes from XD Roster or is typed by you." Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Border Grid.Column="1" Width="104" Height="30" Background="White" BorderBrush="{StaticResource CfLine}"
+                                                                            BorderThickness="1" CornerRadius="9" VerticalAlignment="Center">
+                                                                        <Grid>
+                                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                                            <RadioButton x:Name="LastYearOnOption" Grid.Column="0" Content="On" GroupName="LastYearOnOff" FontSize="11"
+                                                                                         Style="{StaticResource ModeCardSegmentStyle}" Checked="LastYearChoice_Changed">
+                                                                                <RadioButton.Tag><CornerRadius>8,0,0,8</CornerRadius></RadioButton.Tag>
+                                                                            </RadioButton>
+                                                                            <Border Grid.Column="1" Background="{StaticResource CfLine}"/>
+                                                                            <RadioButton x:Name="LastYearOffOption" Grid.Column="2" Content="Off" GroupName="LastYearOnOff" FontSize="11"
+                                                                                         Style="{StaticResource ModeCardSegmentStyle}" Checked="LastYearChoice_Changed">
+                                                                                <RadioButton.Tag><CornerRadius>0,8,8,0</CornerRadius></RadioButton.Tag>
+                                                                            </RadioButton>
+                                                                        </Grid>
+                                                                    </Border>
                                                                 </Grid>
                                                             </Border>
-                                                        </Grid>
-                                                    </Border>
-                                                    <TextBlock Text="Safe waits a little longer at each step - use it if a slow till keeps failing to pull. Signing out, changing store and PeopleHub are on the store card at the bottom of the side panel."
-                                                               Style="{StaticResource SettingsRowNoteStyle}" Margin="0,12,0,0"/>
-                                                </StackPanel>
-
-                                                <!-- Targets (was its own window, concept T2 16 Oct 2026; now on the page). -->
-                                                <StackPanel x:Name="SettingsPaneTargets" Visibility="Collapsed">
-                                                    <TextBlock Text="Targets" Style="{StaticResource SettingsPaneTitleStyle}"/>
-                                                    <TextBlock Text="ABV and AUB targets from the same days last year, filled in on every Refresh." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Targets from last year" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock Text="Same weekdays 52 weeks back, gift cards taken out. The Sales target comes from XD Roster or is typed by you." Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                            <StackPanel x:Name="LastYearPercentPanel">
+                                                                <Border Style="{StaticResource SettingsRowStyle}">
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                        <StackPanel VerticalAlignment="Center">
+                                                                            <TextBlock Text="ABV change" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                            <TextBlock Text="Added to last year's ABV, e.g. +10" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                        </StackPanel>
+                                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <TextBox x:Name="LastYearAbvBox" Width="72" Height="30" Tag="+10"
+                                                                                     Style="{StaticResource HtmlWatermarkTextBoxStyle}" TextChanged="LastYearPercent_TextChanged"/>
+                                                                            <TextBlock Text="%" Style="{StaticResource SettingsRowNameStyle}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Border>
+                                                                <Border Style="{StaticResource SettingsRowStyle}">
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                        <StackPanel VerticalAlignment="Center">
+                                                                            <TextBlock Text="AUB change" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                            <TextBlock Text="Added to last year's AUB, e.g. +0" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                        </StackPanel>
+                                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <TextBox x:Name="LastYearAubBox" Width="72" Height="30" Tag="+0"
+                                                                                     Style="{StaticResource HtmlWatermarkTextBoxStyle}" TextChanged="LastYearPercent_TextChanged"/>
+                                                                            <TextBlock Text="%" Style="{StaticResource SettingsRowNameStyle}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Border>
+                                                                <TextBlock x:Name="LastYearPercentError" Foreground="{StaticResource CfBad}" FontFamily="Arial" FontSize="10.5"
+                                                                           TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                                                                <Border Margin="0,10,0,0" Padding="12,8" Background="#E3ECF7" CornerRadius="10">
+                                                                    <TextBlock x:Name="LastYearWorkingText" Foreground="{StaticResource CfInk}" FontFamily="Arial" FontSize="11.5"
+                                                                               LineHeight="18" TextWrapping="Wrap"/>
+                                                                </Border>
                                                             </StackPanel>
-                                                            <Border Grid.Column="1" Width="104" Height="30" Background="White" BorderBrush="{StaticResource CfLine}"
-                                                                    BorderThickness="1" CornerRadius="9" VerticalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                                <TextBlock x:Name="LastYearSavedText" Style="{StaticResource SettingsRowNoteStyle}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                                <Button x:Name="LastYearSaveButton" Content="Save targets" Height="32" Padding="16,0"
+                                                                        Style="{StaticResource ModernPrimaryButtonStyle}" Click="LastYearSave_Click"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPaneFlooid">
+                                                            <Grid><TextBlock Text="Flooid" Style="{StaticResource SettingsPaneTitleStyle}"/><TextBlock x:Name="SettingsValueFlooid" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfMuted}"/></Grid>
+                                                            <TextBlock Text="How the app pulls the reports from Flooid." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
                                                                 <Grid>
-                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                                    <RadioButton x:Name="LastYearOnOption" Grid.Column="0" Content="On" GroupName="LastYearOnOff" FontSize="11"
-                                                                                 Style="{StaticResource ModeCardSegmentStyle}" Checked="LastYearChoice_Changed">
-                                                                        <RadioButton.Tag><CornerRadius>8,0,0,8</CornerRadius></RadioButton.Tag>
-                                                                    </RadioButton>
-                                                                    <Border Grid.Column="1" Background="{StaticResource CfLine}"/>
-                                                                    <RadioButton x:Name="LastYearOffOption" Grid.Column="2" Content="Off" GroupName="LastYearOnOff" FontSize="11"
-                                                                                 Style="{StaticResource ModeCardSegmentStyle}" Checked="LastYearChoice_Changed">
-                                                                        <RadioButton.Tag><CornerRadius>0,8,8,0</CornerRadius></RadioButton.Tag>
-                                                                    </RadioButton>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Flooid speed" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <!-- Set in code from the speed in force. -->
+                                                                        <TextBlock x:Name="RetrievalSpeedHint" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Border Grid.Column="1" Width="128" Height="30" Background="White" BorderBrush="{StaticResource CfLine}"
+                                                                            BorderThickness="1" CornerRadius="9" VerticalAlignment="Center">
+                                                                        <Grid>
+                                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                                            <RadioButton x:Name="SpeedFastOption" Grid.Column="0" Content="Fast" GroupName="RetrievalSpeed" FontSize="11"
+                                                                                         Style="{StaticResource ModeCardSegmentStyle}" Checked="RetrievalSpeed_Changed">
+                                                                                <RadioButton.Tag><CornerRadius>8,0,0,8</CornerRadius></RadioButton.Tag>
+                                                                            </RadioButton>
+                                                                            <Border Grid.Column="1" Background="{StaticResource CfLine}"/>
+                                                                            <RadioButton x:Name="SpeedSafeOption" Grid.Column="2" Content="Safe" GroupName="RetrievalSpeed" FontSize="11"
+                                                                                         Style="{StaticResource ModeCardSegmentStyle}" Checked="RetrievalSpeed_Changed">
+                                                                                <RadioButton.Tag><CornerRadius>0,8,8,0</CornerRadius></RadioButton.Tag>
+                                                                            </RadioButton>
+                                                                        </Grid>
+                                                                    </Border>
                                                                 </Grid>
                                                             </Border>
-                                                        </Grid>
+                                                            <TextBlock Text="Safe waits a little longer at each step - use it if a slow till keeps failing to pull. Signing out, changing store and PeopleHub are on the store card at the bottom of the side panel."
+                                                                       Style="{StaticResource SettingsRowNoteStyle}" Margin="0,12,0,0"/>
+                                                        </StackPanel>
                                                     </Border>
-                                                    <StackPanel x:Name="LastYearPercentPanel">
-                                                        <Border Style="{StaticResource SettingsRowStyle}">
-                                                            <Grid>
-                                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                                <StackPanel VerticalAlignment="Center">
-                                                                    <TextBlock Text="ABV change" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                    <TextBlock Text="Added to last year's ABV, e.g. +10" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                                </StackPanel>
-                                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                                    <TextBox x:Name="LastYearAbvBox" Width="72" Height="30" Tag="+10"
-                                                                             Style="{StaticResource HtmlWatermarkTextBoxStyle}" TextChanged="LastYearPercent_TextChanged"/>
-                                                                    <TextBlock Text="%" Style="{StaticResource SettingsRowNameStyle}" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                                                                </StackPanel>
-                                                            </Grid>
-                                                        </Border>
-                                                        <Border Style="{StaticResource SettingsRowStyle}">
-                                                            <Grid>
-                                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                                <StackPanel VerticalAlignment="Center">
-                                                                    <TextBlock Text="AUB change" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                    <TextBlock Text="Added to last year's AUB, e.g. +0" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                                </StackPanel>
-                                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                                    <TextBox x:Name="LastYearAubBox" Width="72" Height="30" Tag="+0"
-                                                                             Style="{StaticResource HtmlWatermarkTextBoxStyle}" TextChanged="LastYearPercent_TextChanged"/>
-                                                                    <TextBlock Text="%" Style="{StaticResource SettingsRowNameStyle}" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                                                                </StackPanel>
-                                                            </Grid>
-                                                        </Border>
-                                                        <TextBlock x:Name="LastYearPercentError" Foreground="{StaticResource CfBad}" FontFamily="Arial" FontSize="10.5"
-                                                                   TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
-                                                        <Border Margin="0,10,0,0" Padding="12,8" Background="#E3ECF7" CornerRadius="10">
-                                                            <TextBlock x:Name="LastYearWorkingText" Foreground="{StaticResource CfInk}" FontFamily="Arial" FontSize="11.5"
-                                                                       LineHeight="18" TextWrapping="Wrap"/>
-                                                        </Border>
-                                                    </StackPanel>
-                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                                                        <TextBlock x:Name="LastYearSavedText" Style="{StaticResource SettingsRowNoteStyle}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                                        <Button x:Name="LastYearSaveButton" Content="Save targets" Height="32" Padding="16,0"
-                                                                Style="{StaticResource ModernPrimaryButtonStyle}" Click="LastYearSave_Click"/>
-                                                    </StackPanel>
-                                                </StackPanel>
-
-                                                <!-- Store (was Store & defaults, its own window). -->
-                                                <StackPanel x:Name="SettingsPaneStore" Visibility="Collapsed">
-                                                    <TextBlock Text="Store" Style="{StaticResource SettingsPaneTitleStyle}"/>
-                                                    <TextBlock Text="The store name shown on saved files." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Store name" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock Text="Read from each Flooid report's Outlet, so it fills in by itself on the first pull." Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                                <TextBox x:Name="StoreNameBox" Width="230" Height="30" Tag="Store name"
-                                                                         Style="{StaticResource HtmlWatermarkTextBoxStyle}"/>
-                                                                <Button Content="Save" Height="32" Padding="16,0" Margin="8,0,0,0"
-                                                                        Style="{StaticResource ModernPrimaryButtonStyle}" Click="StoreSave_Click"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Border>
-                                                </StackPanel>
-
-                                                <!-- Print & share (was the Menu's Print & Share tab). Print settings live in each preview. -->
-                                                <StackPanel x:Name="SettingsPanePrint" Visibility="Collapsed">
-                                                    <TextBlock Text="Print &amp; share" Style="{StaticResource SettingsPaneTitleStyle}"/>
-                                                    <TextBlock Text="The store's sheets and the day's figures. Close the day, along the bottom of every page, does the Daily Briefing in one press." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Daily Briefing" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock x:Name="DailyBriefingNote" Text="The store's sheet" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Button x:Name="DailyBriefingExportButton" Grid.Column="1" Content="Open" Height="32" Padding="18,0"
-                                                                    FontSize="11.5" Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="ExportDailyBriefing_Click"
-                                                                    ToolTip="Pull every report for the day and fill in the Daily Briefing"/>
-                                                        </Grid>
-                                                    </Border>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Team Scorecard" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock x:Name="TeamScorecardNote" Text="The team on one page" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Button Grid.Column="1" Content="Open" Height="32" Padding="18,0"
-                                                                    FontSize="11.5" Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="ExportReport_Click"
-                                                                    ToolTip="How the team did, on one page, to print or pin up"/>
-                                                        </Grid>
-                                                    </Border>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Print summary" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock Text="Team, Branch and Reports on paper" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Button Grid.Column="1" Content="Open" Height="32" Padding="18,0"
-                                                                    FontSize="11.5" Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="PrintReport_Click"/>
-                                                        </Grid>
-                                                    </Border>
-                                                    <TextBlock Text="Printer, paper and both sides are chosen in each preview, under Print settings, and kept for next time."
-                                                               Style="{StaticResource SettingsRowNoteStyle}" Margin="0,12,0,0"/>
-                                                </StackPanel>
-
-                                                <!-- Lock (owner, 26 Nov 2026, concept P1). The PIN is typed in its own small window. -->
-                                                <StackPanel x:Name="SettingsPaneLock" Visibility="Collapsed">
-                                                    <TextBlock Text="Lock" Style="{StaticResource SettingsPaneTitleStyle}"/>
-                                                    <TextBlock Text="Covers the figures with a 4-digit PIN when the app is left unused." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Lock with a PIN" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock x:Name="LockMenuNote" Text="A 4-digit PIN after a while unused" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Button Grid.Column="1" Content="Change…" Height="32" Padding="16,0"
-                                                                    Style="{StaticResource ModernSecondaryButtonStyle}" Click="LockMenu_Click"
-                                                                    ToolTip="Turn the lock on or off, choose after how long, set or change the PIN"/>
-                                                        </Grid>
-                                                    </Border>
-                                                </StackPanel>
-
-                                                <!-- Updates & help -->
-                                                <StackPanel x:Name="SettingsPaneUpdates" Visibility="Collapsed">
-                                                    <TextBlock Text="Updates &amp; help" Style="{StaticResource SettingsPaneTitleStyle}"/>
-                                                    <TextBlock Text="The app checks for a new version by itself; you can check now too." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Check for updates" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock x:Name="CheckForUpdatesDetail" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Border x:Name="MenuVersionPill" Grid.Column="1" CornerRadius="9" Padding="8,3" Margin="0,0,10,0" Background="#EAF7EF" VerticalAlignment="Center">
-                                                                <TextBlock x:Name="MenuVersionText" FontFamily="Arial" FontSize="10" FontWeight="Bold" Foreground="#0B7A35"/>
+                                                    <Border Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPaneStore">
+                                                            <Grid><TextBlock Text="Store" Style="{StaticResource SettingsPaneTitleStyle}"/><TextBlock x:Name="SettingsValueStore" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfMuted}"/></Grid>
+                                                            <TextBlock Text="The store name shown on saved files." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Store name" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock Text="Read from each Flooid report's Outlet, so it fills in by itself on the first pull." Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                        <TextBox x:Name="StoreNameBox" Width="230" Height="30" Tag="Store name"
+                                                                                 Style="{StaticResource HtmlWatermarkTextBoxStyle}"/>
+                                                                        <Button Content="Save" Height="32" Padding="16,0" Margin="8,0,0,0"
+                                                                                Style="{StaticResource ModernPrimaryButtonStyle}" Click="StoreSave_Click"/>
+                                                                    </StackPanel>
+                                                                </Grid>
                                                             </Border>
-                                                            <Button Grid.Column="2" Content="Check now" Height="32" Padding="16,0"
-                                                                    Style="{StaticResource ModernSecondaryButtonStyle}" Click="CheckForUpdatesMenu_Click"/>
-                                                        </Grid>
+                                                        </StackPanel>
                                                     </Border>
-                                                    <Border Style="{StaticResource SettingsRowStyle}">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Diagnostic log" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock Text="A readable copy to send when something goes wrong" Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Button Grid.Column="1" Content="Save a copy" Height="32" Padding="16,0"
-                                                                    Style="{StaticResource ModernSecondaryButtonStyle}" Click="SaveDiagnosticLog_Click"/>
-                                                        </Grid>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                    <Border Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPanePrint">
+                                                            <Grid><TextBlock Text="Print &amp; share" Style="{StaticResource SettingsPaneTitleStyle}"/></Grid>
+                                                            <TextBlock Text="The store's sheets and the day's figures. Close the day, under Team Performance, opens the Daily Briefing in one press." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Daily Briefing" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock x:Name="DailyBriefingNote" Text="The store's sheet" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Button x:Name="DailyBriefingExportButton" Grid.Column="1" Content="Open" Height="32" Padding="18,0"
+                                                                            FontSize="11.5" Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="ExportDailyBriefing_Click"
+                                                                            ToolTip="Pull every report for the day and fill in the Daily Briefing"/>
+                                                                </Grid>
+                                                            </Border>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Team Scorecard" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock x:Name="TeamScorecardNote" Text="The team on one page" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Button Grid.Column="1" Content="Open" Height="32" Padding="18,0"
+                                                                            FontSize="11.5" Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="ExportReport_Click"
+                                                                            ToolTip="How the team did, on one page, to print or pin up"/>
+                                                                </Grid>
+                                                            </Border>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Print summary" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock Text="Team, Branch and Reports on paper" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Button Grid.Column="1" Content="Open" Height="32" Padding="18,0"
+                                                                            FontSize="11.5" Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="PrintReport_Click"/>
+                                                                </Grid>
+                                                            </Border>
+                                                            <TextBlock Text="Printer, paper and both sides are chosen in each preview, under Print settings, and kept for next time."
+                                                                       Style="{StaticResource SettingsRowNoteStyle}" Margin="0,12,0,0"/>
+                                                        </StackPanel>
                                                     </Border>
-                                                </StackPanel>
-
-                                                <!-- Start fresh (owner, 18 Nov 2026, concept F1): still asks first, in its own window. -->
-                                                <StackPanel x:Name="SettingsPaneStartFresh" Visibility="Collapsed">
-                                                    <TextBlock Text="Start fresh" Style="{StaticResource SettingsPaneTitleStyle}" Foreground="#B03A3A"/>
-                                                    <TextBlock Text="Asks first, then either clears the figures or erases everything the app keeps on this PC." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
-                                                    <Border Padding="14,12" Background="#FFF7F7" BorderBrush="#E3A6A6" BorderThickness="1" CornerRadius="10">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                                <TextBlock Text="Clear the figures, or erase everything" Style="{StaticResource SettingsRowNameStyle}"/>
-                                                                <TextBlock Text="Clear empties every section, the date, the targets and the store name. Erase everything also removes the saved sign-in and settings, signs out and closes the app."
-                                                                           Style="{StaticResource SettingsRowNoteStyle}"/>
-                                                            </StackPanel>
-                                                            <Button Grid.Column="1" Content="Start fresh…" Height="32" Padding="16,0" FontSize="11"
-                                                                    Style="{StaticResource DangerOutlineButtonStyle}" Click="ClearFigures_Click"/>
-                                                        </Grid>
+                                                    <Border Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPaneLock">
+                                                            <Grid><TextBlock Text="Lock" Style="{StaticResource SettingsPaneTitleStyle}"/><TextBlock x:Name="SettingsValueLock" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfMuted}"/></Grid>
+                                                            <TextBlock Text="Covers the figures with a 4-digit PIN when the app is left unused." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Lock with a PIN" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock x:Name="LockMenuNote" Text="A 4-digit PIN after a while unused" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Button Grid.Column="1" Content="Change…" Height="32" Padding="16,0"
+                                                                            Style="{StaticResource ModernSecondaryButtonStyle}" Click="LockMenu_Click"
+                                                                            ToolTip="Turn the lock on or off, choose after how long, set or change the PIN"/>
+                                                                </Grid>
+                                                            </Border>
+                                                        </StackPanel>
                                                     </Border>
-                                                </StackPanel>
-                                            </Grid>
+                                                    <Border Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPaneUpdates">
+                                                            <Grid><TextBlock Text="Updates &amp; help" Style="{StaticResource SettingsPaneTitleStyle}"/><TextBlock x:Name="SettingsValueUpdates" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfMuted}"/></Grid>
+                                                            <TextBlock Text="The app checks for a new version by itself; you can check now too." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Check for updates" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock x:Name="CheckForUpdatesDetail" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Border x:Name="MenuVersionPill" Grid.Column="1" CornerRadius="9" Padding="8,3" Margin="0,0,10,0" Background="#EAF7EF" VerticalAlignment="Center">
+                                                                        <TextBlock x:Name="MenuVersionText" FontFamily="Arial" FontSize="10" FontWeight="Bold" Foreground="#0B7A35"/>
+                                                                    </Border>
+                                                                    <Button Grid.Column="2" Content="Check now" Height="32" Padding="16,0"
+                                                                            Style="{StaticResource ModernSecondaryButtonStyle}" Click="CheckForUpdatesMenu_Click"/>
+                                                                </Grid>
+                                                            </Border>
+                                                            <Border Style="{StaticResource SettingsRowStyle}">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Diagnostic log" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock Text="A readable copy to send when something goes wrong" Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Button Grid.Column="1" Content="Save a copy" Height="32" Padding="16,0"
+                                                                            Style="{StaticResource ModernSecondaryButtonStyle}" Click="SaveDiagnosticLog_Click"/>
+                                                                </Grid>
+                                                            </Border>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Background="#FDECEF" BorderBrush="#F2B8BD" BorderThickness="1" CornerRadius="14" Padding="16,8,16,12" Margin="0,0,0,12">
+                                                        <StackPanel x:Name="SettingsPaneStartFresh">
+                                                            <Grid><TextBlock Text="Start fresh" Style="{StaticResource SettingsPaneTitleStyle}" Foreground="#B03A3A"/></Grid>
+                                                            <TextBlock Text="Asks first, then either clears the figures or erases everything the app keeps on this PC." Style="{StaticResource SettingsPaneSubtitleStyle}"/>
+                                                            <Border Padding="14,12" Background="#FFF7F7" BorderBrush="#E3A6A6" BorderThickness="1" CornerRadius="10">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                                        <TextBlock Text="Clear the figures, or erase everything" Style="{StaticResource SettingsRowNameStyle}"/>
+                                                                        <TextBlock Text="Clear empties every section, the date, the targets and the store name. Erase everything also removes the saved sign-in and settings, signs out and closes the app."
+                                                                                   Style="{StaticResource SettingsRowNoteStyle}"/>
+                                                                    </StackPanel>
+                                                                    <Button Grid.Column="1" Content="Start fresh…" Height="32" Padding="16,0" FontSize="11"
+                                                                            Style="{StaticResource DangerOutlineButtonStyle}" Click="ClearFigures_Click"/>
+                                                                </Grid>
+                                                            </Border>
+                                                        </StackPanel>
+                                                    </Border>
+                                            </StackPanel>
                                         </Grid>
-                                    </Border>
+                                    </ScrollViewer>
                                 </Grid>
                             </Grid>
                         </StackPanel>
