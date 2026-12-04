@@ -182,13 +182,13 @@ public partial class MainWindow : Window
         ApplyTeamLayout(viewModel.Operators.Count);
     }
 
-    // Team dashboard (4 Dec 2026): the Team page is a fixed 474px like the other pages, so the spare
-    // space at the bottom is gone and the rows simply scroll once there are more than fit (about five).
+    // Team dashboard (4 Dec 2026): the Team page is a fixed 414px like the other pages (474 until F1, 4 Dec 16:52), so the spare
+    // space at the bottom is gone and the rows simply scroll once there are more than fit (about three).
     private void UpdateTeamSpacer() => CalculateSpacer.Height = 0;
 
     private void ApplyTeamLayout(int operatorCount)
     {
-        TeamScrollViewer.VerticalScrollBarVisibility = operatorCount > 4
+        TeamScrollViewer.VerticalScrollBarVisibility = operatorCount > 3
             ? ScrollBarVisibility.Auto
             : ScrollBarVisibility.Hidden;
         UpdateTeamSpacer();
@@ -209,7 +209,7 @@ public partial class MainWindow : Window
         const double chromeHeight = 34.0;
         const double workAreaMargin = 12.0;
         const double fallbackContentWidth = 1468.0;   // SDE4: side panel + pages
-        const double fallbackContentHeight = 567.0;   // panel + Team page + Close the day footer
+        const double fallbackContentHeight = 507.0;   // panel + Team page + Close the day footer
         const double maximumUpscale = 1.00;
         const double preferredScaleFactor = 0.97;
 

@@ -116,7 +116,7 @@ public partial class MainWindow
         var row = 1;
         foreach (var day in days)
         {
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(38) });
+            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(32) });   // 7 days fit the shorter page (4 Dec 2026)
             Put(Label(day.Date.ToString("ddd d", CultureInfo.GetCultureInfo("en-GB")), 12, true, Res("CfInk"), HorizontalAlignment.Left), row, 0);
             decimal dayTotal = 0m;
             for (var i = 0; i < bands.Count; i++)
