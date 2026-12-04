@@ -1177,7 +1177,7 @@
                                             <StackPanel DockPanel.Dock="Top">
                                     <Border Height="34.5" Background="{StaticResource CfBlueSoft}">
                                         <Grid Width="954">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="236" /><ColumnDefinition Width="86" /><ColumnDefinition Width="56" /><ColumnDefinition Width="66" /><ColumnDefinition Width="62" /><ColumnDefinition Width="62" /><ColumnDefinition Width="100" /><ColumnDefinition Width="74" /><ColumnDefinition Width="62" /><ColumnDefinition Width="84" /><ColumnDefinition Width="66" /></Grid.ColumnDefinitions>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="236" /><ColumnDefinition Width="86" /><ColumnDefinition Width="56" /><ColumnDefinition Width="66" /><ColumnDefinition Width="62" /><ColumnDefinition Width="70" /><ColumnDefinition Width="96" /><ColumnDefinition Width="74" /><ColumnDefinition Width="62" /><ColumnDefinition Width="80" /><ColumnDefinition Width="66" /></Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="NAME" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="1" Text="TOTAL SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="2" Text="GIFT QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -1258,11 +1258,11 @@
                                                                 <ColumnDefinition Width="56" />
                                                                 <ColumnDefinition Width="66" />
                                                                 <ColumnDefinition Width="62" />
-                                                                <ColumnDefinition Width="62" />
-                                                                <ColumnDefinition Width="100" />
+                                                                <ColumnDefinition Width="70" />
+                                                                <ColumnDefinition Width="96" />
                                                                 <ColumnDefinition Width="74" />
                                                                 <ColumnDefinition Width="62" />
-                                                                <ColumnDefinition Width="84" />
+                                                                <ColumnDefinition Width="80" />
                                                                 <ColumnDefinition Width="66" />
                                                             </Grid.ColumnDefinitions>
 
@@ -1280,7 +1280,7 @@
                                                                     <TextBlock Text="{Binding Initials}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                                 </Border>
                                                                 <StackPanel Margin="4,0,0,0" VerticalAlignment="Center">
-                                                                    <TextBox Width="192" Height="24" HorizontalAlignment="Left" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" FontWeight="Bold" />
+                                                                    <TextBox Width="192" Height="26" Padding="7,1" HorizontalAlignment="Left" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" FontWeight="Bold" />
                                                                     <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
                                                                         <Border Style="{StaticResource BestBadgeStyle}" Background="{StaticResource CfYellow}" ToolTip="Best P&amp;L today"
                                                                                 Visibility="{Binding IsBestProfitLoss, Converter={StaticResource LastYearChipVisibility}}">
@@ -1339,7 +1339,7 @@
                                                                     </TextBlock.Style>
                                                                 </TextBlock>
                                                             </Grid>
-                                                            <TextBox Grid.Column="5" Width="54" Text="{Binding UnitsEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="5" Width="64" Text="{Binding UnitsEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
                                                             <TextBlock Grid.Column="6" Text="{Binding CountedSales, StringFormat=£{0:N2}}" Style="{StaticResource HtmlMetricTextStyle}" />
                                                             <TextBlock Grid.Column="7" Text="{Binding Abv, StringFormat=£{0:N2}}" Tag="{Binding AbvState}" Style="{StaticResource HtmlMetricTextStyle}" />
                                                             <TextBlock Grid.Column="8" Text="{Binding Aub, StringFormat={}{0:N2}}" Tag="{Binding AubState}" Style="{StaticResource HtmlMetricTextStyle}" />
