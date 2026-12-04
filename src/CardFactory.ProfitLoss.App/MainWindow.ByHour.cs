@@ -24,7 +24,7 @@ public partial class MainWindow
 
     private static readonly Brush ByHourRed = new SolidColorBrush(Color.FromRgb(0xB3, 0x3A, 0x46));
     private static readonly Brush ByHourRedBar = new SolidColorBrush(Color.FromRgb(0xC8, 0x45, 0x4F));
-    private const double ByHourHalfBar = 200;
+    private const double ByHourHalfBar = 160;   // narrower pages (4 Dec 2026)
 
     private void BranchByHourTab_Click(object sender, RoutedEventArgs e) => SetBranchDetailView(BranchDetail.ByHour);
 

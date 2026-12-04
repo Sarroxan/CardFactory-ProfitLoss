@@ -794,7 +794,17 @@ public sealed class MainViewModel : ObservableObject
 
         // Top performers strip (design C1): best ABV, AUB and P&L among people with enough
         // transactions to count. Rules in Core/Services/TopPerformers.
-        TopPerformerChips = TopPerformers.Find(team.Operators, targets.AbvTarget > 0m)
+        var tops = TopPerformers.Find(team.Operators, targets.AbvTarget > 0m);
+        bool Best(OperatorRowViewModel row, string measure) =>
+            !string.IsNullOrWhiteSpace(row.Name)
+            && tops.Any(t => t.Measure == measure && t.Names.Contains(row.Name.Trim()));
+        foreach (var row in Operators)
+        {
+            row.IsBestProfitLoss = Best(row, "P&L");
+            row.IsBestAbv = Best(row, "ABV");
+            row.IsBestAub = Best(row, "AUB");
+        }
+        TopPerformerChips = tops
             .Select(t => new TopPerformerChip(
                 "BEST " + t.Measure,
                 string.Join(" & ", t.Names),

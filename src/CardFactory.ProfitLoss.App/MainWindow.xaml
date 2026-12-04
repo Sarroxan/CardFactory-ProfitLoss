@@ -281,6 +281,55 @@
                 <Trigger Property="Tag" Value="Bad"><Setter Property="Foreground" Value="{StaticResource CfBad}" /></Trigger>
             </Style.Triggers>
         </Style>
+        <!-- L2 hero band (4 Dec 2026): labels, values and the above / below-target lines on navy. -->
+        <Style x:Key="HeroLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#D6E4F5" />
+        </Style>
+        <Style x:Key="HeroValueStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style x:Key="HeroDeltaStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#D6E4F5" />
+            <Style.Triggers>
+                <Trigger Property="Tag" Value="Good"><Setter Property="Foreground" Value="#7CE3A4" /></Trigger>
+                <Trigger Property="Tag" Value="Bad"><Setter Property="Foreground" Value="#FFA3AA" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HeroTileStyle" TargetType="Border">
+            <Setter Property="Background" Value="#17FFFFFF" />
+            <Setter Property="BorderBrush" Value="#2BFFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="10,5,8,6" />
+            <Setter Property="Margin" Value="6,0,0,0" />
+        </Style>
+        <!-- T3 badges under a name (4 Dec 2026). -->
+        <Style x:Key="BestBadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="#E3ECF7" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="Height" Value="13" />
+            <Setter Property="Margin" Value="0,1,4,0" />
+            <Setter Property="Cursor" Value="Help" />
+        </Style>
+        <Style x:Key="BestBadgeTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="8.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <converters:TargetRingDashConverter x:Key="TargetRingDashConverter" />
+        <converters:TargetPercentConverter x:Key="TargetPercentConverter" />
         <converters:ZeroBlankDecimalConverter x:Key="ZeroBlankDecimalConverter" />
 
         <!-- Stage 6B.48 (concept B): Day / Range as one card split in two, the same size,
@@ -514,18 +563,18 @@
                 <!-- SDE4 (owner, 4 Dec 2026): 248px wider - the floating panel (236) and its gap (12) on the left,
                      the pages at their old 1212 on the right on a white card, Close the day across the bottom. -->
                 <Border x:Name="CalculatorView"
-                        Width="1480"
+                        Width="1252"
                         Padding="10"
                         Background="#EEF3FA"
                         BorderThickness="0"
                         CornerRadius="0">
 
-                  <StackPanel Width="1460">
+                  <StackPanel Width="1232">
                   <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="236" />
                         <ColumnDefinition Width="12" />
-                        <ColumnDefinition Width="1212" />
+                        <ColumnDefinition Width="984" />
                     </Grid.ColumnDefinitions>
                     <!-- Owner, 4 Dec 2026: the side panel runs the full height; Close the day sits under the pages only. -->
                     <Grid.RowDefinitions>
@@ -880,7 +929,7 @@
                     </Border>
 
                   <Border Grid.Column="2" Background="White" CornerRadius="22,22,0,0" Padding="0,2,0,12">
-                    <StackPanel Width="1212">
+                    <StackPanel Width="984">
                         <!-- Stage 6A.30: the mode toggle stays left; adaptive Period is right-aligned with the target cards. -->
                         <!-- The date and Refresh moved into the side panel (SDE4, 4 Dec 2026). The row stays, empty and
                              0px tall, because the team-row compaction in code still sets its margin. -->
@@ -913,7 +962,7 @@
                                 <Grid x:Name="TeamModePanel" Height="414">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="48" />
-                                        <RowDefinition Height="146" />
+                                        <RowDefinition Height="136" />
                                         <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
 
@@ -924,15 +973,56 @@
                                         </TextBlock>
                                     </StackPanel>
 
-                                    <UniformGrid Grid.Row="1" Rows="1" Margin="28,6,0,8" Width="1184" HorizontalAlignment="Left">
-
-                                        <Border Style="{StaticResource TeamCardStyle}">
-                                            <StackPanel>
-                                                <TextBlock Text="TEAM SALES" Style="{StaticResource TeamCardLabelStyle}" />
-                                                <TextBlock Text="{Binding TotalSales, StringFormat=£{0:N2}}"  Style="{StaticResource TeamCardValueStyle}" />
-                                                <TextBlock Text="{Binding SalesSummaryText}" Tag="{Binding SalesVarianceState}" Style="{StaticResource HtmlMetricTextStyle}" HorizontalAlignment="Left" FontSize="11.5" Margin="0,1,0,0" />
-                                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                                    <TextBlock Text="TARGET" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <!-- L2 (owner, 4 Dec 2026, concepts LAYOUT.png): one navy band like the side panel - a ring of how much of the
+                                         Sales target is reached, Team Sales big, ABV and AUB on glassy tiles and P&amp;L on a white card. The target
+                                         boxes, XD Roster / LY tabs and best-performer lines are the same elements and bindings as before. -->
+                                    <Border Grid.Row="1" Margin="28,4,0,10" Width="956" HorizontalAlignment="Left" CornerRadius="16" Padding="12,8,10,8">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#0A5BC0" Offset="0" />
+                                                <GradientStop Color="#00418F" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="92" />
+                                                <ColumnDefinition Width="1.35*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="1.1*" />
+                                            </Grid.ColumnDefinitions>
+                                            <!-- The ring: share of the Sales target reached (full at 100%), the percentage in the middle. -->
+                                            <Grid Width="84" Height="84" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                                  ToolTip="How much of the Sales target the team has reached">
+                                                <Ellipse Stroke="#33FFFFFF" StrokeThickness="9" />
+                                                <Ellipse Stroke="{StaticResource CfYellow}" StrokeThickness="9" StrokeDashCap="Flat" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.RenderTransform><RotateTransform Angle="-90" /></Ellipse.RenderTransform>
+                                                    <Ellipse.StrokeDashArray>
+                                                        <MultiBinding Converter="{StaticResource TargetRingDashConverter}" ConverterParameter="26.18">
+                                                            <Binding Path="TotalSales" />
+                                                            <Binding Path="SalesTarget" />
+                                                        </MultiBinding>
+                                                    </Ellipse.StrokeDashArray>
+                                                </Ellipse>
+                                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                    <TextBlock Foreground="White" FontFamily="Arial" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource TargetPercentConverter}">
+                                                                <Binding Path="TotalSales" />
+                                                                <Binding Path="SalesTarget" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                    <TextBlock Text="of target" Foreground="#D6E4F5" FontFamily="Arial" FontSize="9.5" HorizontalAlignment="Center" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <!-- Team Sales -->
+                                            <StackPanel Grid.Column="1" Margin="8,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="TEAM SALES" Style="{StaticResource HeroLabelStyle}" />
+                                                <TextBlock Text="{Binding TotalSales, StringFormat=£{0:N2}}" FontFamily="{StaticResource CfTitleFont}" FontSize="32" Foreground="White" Margin="0,-2,0,-2" />
+                                                <TextBlock Text="{Binding SalesSummaryText}" Tag="{Binding SalesVarianceState}" Style="{StaticResource HeroDeltaStyle}" />
+                                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                    <TextBlock Text="TARGET" Foreground="#D6E4F5" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,7,0" />
                                                     <Grid>
                                         <Border Width="122" Height="30" Background="White" BorderBrush="#CFDAE8" BorderThickness="1" CornerRadius="10">
                                             <TextBox Height="26" Margin="1,0" VerticalAlignment="Center"
@@ -990,31 +1080,17 @@
                                             </Border>
                                         </Grid>
                                                 </StackPanel>
-                                                <Border Height="6" CornerRadius="3" Background="#E3ECF7" Margin="0,12,0,0" ClipToBounds="True">
-                                                    <Border CornerRadius="3" Background="{StaticResource CfYellow}" RenderTransformOrigin="0,0.5">
-                                                        <Border.RenderTransform>
-                                                            <ScaleTransform>
-                                                                <ScaleTransform.ScaleX>
-                                                                    <MultiBinding Converter="{StaticResource ProgressRatioConverter}">
-                                                                        <Binding Path="TotalSales" />
-                                                                        <Binding Path="SalesTarget" />
-                                                                    </MultiBinding>
-                                                                </ScaleTransform.ScaleX>
-                                                            </ScaleTransform>
-                                                        </Border.RenderTransform>
-                                                    </Border>
-                                                </Border>
                                             </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource TeamCardStyle}">
-                                            <StackPanel>
-                                                <TextBlock Text="ABV" Style="{StaticResource TeamCardLabelStyle}" />
-                                                <TextBlock Text="{Binding ActualAbv, StringFormat=£{0:N2}}" Tag="{Binding AbvSummaryState}" Style="{StaticResource TeamCardValueStyle}" />
-                                                <TextBlock Text="{Binding AbvSummaryText}" Tag="{Binding AbvSummaryState}" Style="{StaticResource HtmlMetricTextStyle}" HorizontalAlignment="Left" FontSize="11.5" Margin="0,1,0,0" />
-                                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                                    <TextBlock Text="TARGET" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <!-- ABV -->
+                                            <Border Grid.Column="2" Style="{StaticResource HeroTileStyle}">
+                                                <StackPanel>
+                                                    <TextBlock Text="ABV" Style="{StaticResource HeroLabelStyle}" />
+                                                    <TextBlock Text="{Binding ActualAbv, StringFormat=£{0:N2}}" Style="{StaticResource HeroValueStyle}" />
+                                                    <TextBlock Text="{Binding AbvSummaryText}" Tag="{Binding AbvSummaryState}" Style="{StaticResource HeroDeltaStyle}" />
+                                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                        <TextBlock Text="TARGET" Foreground="#D6E4F5" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,7,0" />
                                                     <Grid>
-                                            <Border Width="122" Height="30" Background="White" BorderBrush="#CFDAE8" BorderThickness="1" CornerRadius="10">
+                                            <Border Width="100" Height="30" Background="White" BorderBrush="#CFDAE8" BorderThickness="1" CornerRadius="10">
                                             <TextBox Height="26" Margin="1,0" VerticalAlignment="Center"
                                                      Text="{Binding AbvTarget, Converter={StaticResource ZeroBlankDecimalConverter}, UpdateSourceTrigger=PropertyChanged}"
                                                      Tag="Enter target"
@@ -1033,32 +1109,19 @@
                                                 <TextBlock Text="{Binding AbvLastYearChipText}" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" />
                                             </Border>
                                         </Grid>
+                                                    </StackPanel>
                                                 </StackPanel>
-                                                <Border Height="6" CornerRadius="3" Background="#E3ECF7" Margin="0,12,0,0" ClipToBounds="True">
-                                                    <Border CornerRadius="3" Background="{StaticResource CfYellow}" RenderTransformOrigin="0,0.5">
-                                                        <Border.RenderTransform>
-                                                            <ScaleTransform>
-                                                                <ScaleTransform.ScaleX>
-                                                                    <MultiBinding Converter="{StaticResource ProgressRatioConverter}">
-                                                                        <Binding Path="ActualAbv" />
-                                                                        <Binding Path="AbvTarget" />
-                                                                    </MultiBinding>
-                                                                </ScaleTransform.ScaleX>
-                                                            </ScaleTransform>
-                                                        </Border.RenderTransform>
-                                                    </Border>
-                                                </Border>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource TeamCardStyle}">
-                                            <StackPanel>
-                                                <TextBlock Text="AUB" Style="{StaticResource TeamCardLabelStyle}" />
-                                                <TextBlock Text="{Binding ActualAub, StringFormat={}{0:N2}}" Tag="{Binding AubSummaryState}" Style="{StaticResource TeamCardValueStyle}" />
-                                                <TextBlock Text="{Binding AubSummaryText}" Tag="{Binding AubSummaryState}" Style="{StaticResource HtmlMetricTextStyle}" HorizontalAlignment="Left" FontSize="11.5" Margin="0,1,0,0" />
-                                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                                    <TextBlock Text="TARGET" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            </Border>
+                                            <!-- AUB -->
+                                            <Border Grid.Column="3" Style="{StaticResource HeroTileStyle}">
+                                                <StackPanel>
+                                                    <TextBlock Text="AUB" Style="{StaticResource HeroLabelStyle}" />
+                                                    <TextBlock Text="{Binding ActualAub, StringFormat={}{0:N2}}" Style="{StaticResource HeroValueStyle}" />
+                                                    <TextBlock Text="{Binding AubSummaryText}" Tag="{Binding AubSummaryState}" Style="{StaticResource HeroDeltaStyle}" />
+                                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                        <TextBlock Text="TARGET" Foreground="#D6E4F5" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,7,0" />
                                                     <Grid>
-                                            <Border Width="122" Height="30" Background="White" BorderBrush="#CFDAE8" BorderThickness="1" CornerRadius="10">
+                                            <Border Width="100" Height="30" Background="White" BorderBrush="#CFDAE8" BorderThickness="1" CornerRadius="10">
                                             <TextBox Height="26" Margin="1,0" VerticalAlignment="Center"
                                                      Text="{Binding AubTarget, Converter={StaticResource ZeroBlankDecimalConverter}, UpdateSourceTrigger=PropertyChanged}"
                                                      Tag="Enter target"
@@ -1077,34 +1140,19 @@
                                                 <TextBlock Text="{Binding AubLastYearChipText}" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" />
                                             </Border>
                                         </Grid>
+                                                    </StackPanel>
                                                 </StackPanel>
-                                                <Border Height="6" CornerRadius="3" Background="#E3ECF7" Margin="0,12,0,0" ClipToBounds="True">
-                                                    <Border CornerRadius="3" Background="{StaticResource CfYellow}" RenderTransformOrigin="0,0.5">
-                                                        <Border.RenderTransform>
-                                                            <ScaleTransform>
-                                                                <ScaleTransform.ScaleX>
-                                                                    <MultiBinding Converter="{StaticResource ProgressRatioConverter}">
-                                                                        <Binding Path="ActualAub" />
-                                                                        <Binding Path="AubTarget" />
-                                                                    </MultiBinding>
-                                                                </ScaleTransform.ScaleX>
-                                                            </ScaleTransform>
-                                                        </Border.RenderTransform>
-                                                    </Border>
-                                                </Border>
-                                            </StackPanel>
-                                        </Border>
-
-                                        <Border Style="{StaticResource TeamCardStyle}" Margin="0">
-                                            <Grid>
-                                                <Rectangle Width="10" Height="4" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource CfYellow}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,18,0">
-                                                    <Rectangle.RenderTransform><RotateTransform Angle="-25" /></Rectangle.RenderTransform>
-                                                </Rectangle>
-                                                <Ellipse Width="4" Height="4" Fill="#5B9BE6" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,4,0" />
-                                                <StackPanel>
-                                                    <TextBlock Text="P&amp;L" Style="{StaticResource TeamCardLabelStyle}" />
-                                                    <TextBlock Text="{Binding TotalProfitLossText}" Tag="{Binding TotalProfitLossState}" Style="{StaticResource TeamCardValueStyle}" />
-                                                    <!-- Best ABV, AUB and P&L (10+ transactions), as the old top-performers strip. -->
+                                            </Border>
+                                            <!-- P&amp;L on a white card, with the best performers. -->
+                                            <Border Grid.Column="4" Background="White" CornerRadius="12" Padding="12,7,10,7" Margin="6,0,0,0">
+                                                <Grid>
+                                                    <Rectangle Width="10" Height="4" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource CfYellow}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,18,0">
+                                                        <Rectangle.RenderTransform><RotateTransform Angle="-25" /></Rectangle.RenderTransform>
+                                                    </Rectangle>
+                                                    <Ellipse Width="4" Height="4" Fill="#5B9BE6" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,4,0" />
+                                                    <StackPanel>
+                                                        <TextBlock Text="P&amp;L" Style="{StaticResource TeamCardLabelStyle}" />
+                                                        <TextBlock Text="{Binding TotalProfitLossText}" Tag="{Binding TotalProfitLossState}" Style="{StaticResource TeamCardValueStyle}" FontSize="21" />
                                                     <ItemsControl ItemsSource="{Binding TopPerformerChips}" Margin="0,4,0,0">
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate>
@@ -1117,12 +1165,13 @@
                                                             </DataTemplate>
                                                         </ItemsControl.ItemTemplate>
                                                     </ItemsControl>
-                                                </StackPanel>
-                                            </Grid>
-                                        </Border>
-                                    </UniformGrid>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
 
-                                    <Border Grid.Row="2" Width="1184" Margin="28,0,0,0" HorizontalAlignment="Left" Background="White"
+                                    <Border Grid.Row="2" Width="956" Margin="28,0,0,0" HorizontalAlignment="Left" Background="White"
                                             BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="16" ClipToBounds="True">
                                         <DockPanel>
                                             <Border DockPanel.Dock="Top" Height="38" Background="#F4F7FB" CornerRadius="15,15,0,0" Padding="16,0,12,0">
@@ -1161,14 +1210,14 @@
                                             </Border>
                                             <StackPanel DockPanel.Dock="Top">
                                     <Border Height="34.5" Background="{StaticResource CfBlueSoft}">
-                                        <Grid Width="1182">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="200" /><ColumnDefinition Width="98" /><ColumnDefinition Width="98" /><ColumnDefinition Width="94" /><ColumnDefinition Width="104" /><ColumnDefinition Width="108" /><ColumnDefinition Width="112" /><ColumnDefinition Width="92" /><ColumnDefinition Width="92" /><ColumnDefinition Width="88" /><ColumnDefinition Width="96" /></Grid.ColumnDefinitions>
+                                        <Grid Width="954">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="190" /><ColumnDefinition Width="82" /><ColumnDefinition Width="62" /><ColumnDefinition Width="74" /><ColumnDefinition Width="72" /><ColumnDefinition Width="66" /><ColumnDefinition Width="100" /><ColumnDefinition Width="78" /><ColumnDefinition Width="66" /><ColumnDefinition Width="84" /><ColumnDefinition Width="80" /></Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="NAME" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="1" Text="TOTAL SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="2" Text="GIFT CARD QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="GIFT QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="3" Text="GIFT CARDS" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="4" Text="TRANSACTIONS" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="5" Text="UNITS SOLD" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="4" Text="TRANS" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="5" Text="UNITS" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <StackPanel Grid.Column="6" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Background="Transparent"
                                                         ToolTipService.InitialShowDelay="150" ToolTipService.ShowDuration="20000" ToolTip="Total sales minus gift cards. Gift Cards are excluded from Counted Sales; Gift Card Qty is excluded from Units Sold only. Transactions remain unchanged for final ABV and AUB.">
                                                 <TextBlock Text="COUNTED SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" />
@@ -1214,31 +1263,79 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border Height="43.5" BorderBrush="{StaticResource CfLineSoft}" BorderThickness="0,0,0,1" Background="White">
-                                                        <Grid Width="1182" Height="43.5">
+                                                    <Border Height="43.5" BorderBrush="{StaticResource CfLineSoft}" BorderThickness="0,0,0,1">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Background" Value="White" />
+                                                                    <Style.Triggers>
+                                                                        <!-- T3: the day's best P&amp;L glows yellow along its row. -->
+                                                                        <DataTrigger Binding="{Binding IsBestProfitLoss}" Value="True">
+                                                                            <Setter Property="Background">
+                                                                                <Setter.Value>
+                                                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                                                        <GradientStop Color="#FFF6D6" Offset="0" />
+                                                                                        <GradientStop Color="#FFFFFF" Offset="0.6" />
+                                                                                    </LinearGradientBrush>
+                                                                                </Setter.Value>
+                                                                            </Setter>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                        <Grid Width="954" Height="43.5">
                                                             <Grid.ColumnDefinitions>
                                                                 <!-- Stage 6A.68: NAME widened so full names are visible. The width came
                                                                      from ABV, AUB and P&amp;L, which held ~87dip of empty space each. Total
                                                                      stays 1182 and the three baked label images were re-centred to match. -->
-                                                                <ColumnDefinition Width="200" />
-                                                                <ColumnDefinition Width="98" />
-                                                                <ColumnDefinition Width="98" />
-                                                                <ColumnDefinition Width="94" />
-                                                                <ColumnDefinition Width="104" />
-                                                                <ColumnDefinition Width="108" />
-                                                                <ColumnDefinition Width="112" />
-                                                                <ColumnDefinition Width="92" />
-                                                                <ColumnDefinition Width="92" />
-                                                                <ColumnDefinition Width="88" />
-                                                                <ColumnDefinition Width="96" />
+                                                                <ColumnDefinition Width="190" />
+                                                                <ColumnDefinition Width="82" />
+                                                                <ColumnDefinition Width="62" />
+                                                                <ColumnDefinition Width="74" />
+                                                                <ColumnDefinition Width="72" />
+                                                                <ColumnDefinition Width="66" />
+                                                                <ColumnDefinition Width="100" />
+                                                                <ColumnDefinition Width="78" />
+                                                                <ColumnDefinition Width="66" />
+                                                                <ColumnDefinition Width="84" />
+                                                                <ColumnDefinition Width="80" />
                                                             </Grid.ColumnDefinitions>
 
-                                                            <TextBox Grid.Column="0" Width="178" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" FontWeight="Bold" />
-                                                            <TextBox Grid.Column="1" Width="84" Text="{Binding SalesEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
-                                                            <TextBox Grid.Column="2" Width="66" MaxLength="2" Text="{Binding GiftCardQuantityEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
-                                                            <TextBox Grid.Column="3" Width="80" Text="{Binding GiftCardValueEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
-                                                            <Grid Grid.Column="4" Width="100" Height="43.5">
-                                                                <TextBox Width="88" Text="{Binding TransactionsEntry, UpdateSourceTrigger=PropertyChanged}"
+                                                            <!-- T3 (owner, 4 Dec 2026): initials, the name, and badges for the day's best P&amp;L / ABV / AUB. -->
+                                                            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                                <Border Width="26" Height="26" CornerRadius="13" VerticalAlignment="Center">
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Setter Property="Background" Value="#D9E6F7" />
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsBestProfitLoss}" Value="True"><Setter Property="Background" Value="{StaticResource CfYellow}" /></DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
+                                                                    <TextBlock Text="{Binding Initials}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                </Border>
+                                                                <StackPanel Margin="4,0,0,0" VerticalAlignment="Center">
+                                                                    <TextBox Width="144" Height="24" HorizontalAlignment="Left" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" FontWeight="Bold" />
+                                                                    <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                                                                        <Border Style="{StaticResource BestBadgeStyle}" Background="{StaticResource CfYellow}" ToolTip="Best P&amp;L today"
+                                                                                Visibility="{Binding IsBestProfitLoss, Converter={StaticResource LastYearChipVisibility}}">
+                                                                            <TextBlock Text="🏆 TOP" Style="{StaticResource BestBadgeTextStyle}" />
+                                                                        </Border>
+                                                                        <Border Style="{StaticResource BestBadgeStyle}" ToolTip="Best ABV today"
+                                                                                Visibility="{Binding IsBestAbv, Converter={StaticResource LastYearChipVisibility}}">
+                                                                            <TextBlock Text="🧾 ABV" Style="{StaticResource BestBadgeTextStyle}" />
+                                                                        </Border>
+                                                                        <Border Style="{StaticResource BestBadgeStyle}" ToolTip="Best AUB today"
+                                                                                Visibility="{Binding IsBestAub, Converter={StaticResource LastYearChipVisibility}}">
+                                                                            <TextBlock Text="🛍 AUB" Style="{StaticResource BestBadgeTextStyle}" />
+                                                                        </Border>
+                                                                    </StackPanel>
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                            <TextBox Grid.Column="1" Width="72" Text="{Binding SalesEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="2" Width="52" MaxLength="2" Text="{Binding GiftCardQuantityEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="3" Width="64" Text="{Binding GiftCardValueEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <Grid Grid.Column="4" Width="72" Height="43.5">
+                                                                <TextBox Width="62" Text="{Binding TransactionsEntry, UpdateSourceTrigger=PropertyChanged}"
                                                                          GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus">
                                                                     <TextBox.Style>
                                                                         <!-- VerticalAlignment must live in the style, not as an attribute:
@@ -1261,11 +1358,11 @@
                                                                 <!-- Deep check 6: was the full sentence at 5.7px, too small to read. Now a short
                                                                      line at 9.5px that fits the 13px under the box; the whole
                                                                      sentence is in its tooltip. -->
-                                                                <TextBlock Text="Needed for ABV/AUB"
+                                                                <TextBlock Text="Needed"
                                                                            ToolTip="Enter transactions to calculate ABV and AUB"
                                                                            Foreground="#C53D46" FontFamily="Arial" FontSize="9.5" FontWeight="Bold"
                                                                            TextAlignment="Center" TextWrapping="NoWrap"
-                                                                           Width="100" Margin="0,0,0,1" VerticalAlignment="Bottom" Visibility="Collapsed">
+                                                                           Width="72" Margin="0,0,0,1" VerticalAlignment="Bottom" Visibility="Collapsed">
                                                                     <TextBlock.Style>
                                                                         <Style TargetType="TextBlock">
                                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1276,7 +1373,7 @@
                                                                     </TextBlock.Style>
                                                                 </TextBlock>
                                                             </Grid>
-                                                            <TextBox Grid.Column="5" Width="88" Text="{Binding UnitsEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
+                                                            <TextBox Grid.Column="5" Width="58" Text="{Binding UnitsEntry, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource HtmlGridInputStyle}" GotKeyboardFocus="NumericTextBox_GotKeyboardFocus" PreviewMouseLeftButtonDown="NumericTextBox_PreviewMouseLeftButtonDown" TextChanged="NumericTextBox_TextChanged" LostKeyboardFocus="NumericTextBox_LostKeyboardFocus" />
                                                             <TextBlock Grid.Column="6" Text="{Binding CountedSales, StringFormat=£{0:N2}}" Style="{StaticResource HtmlMetricTextStyle}" />
                                                             <TextBlock Grid.Column="7" Text="{Binding Abv, StringFormat=£{0:N2}}" Tag="{Binding AbvState}" Style="{StaticResource HtmlMetricTextStyle}" />
                                                             <TextBlock Grid.Column="8" Text="{Binding Aub, StringFormat={}{0:N2}}" Tag="{Binding AubState}" Style="{StaticResource HtmlMetricTextStyle}" />
@@ -1351,8 +1448,8 @@
                                         <RowDefinition Height="372"/>
                                     </Grid.RowDefinitions>
 
-                                    <Canvas Grid.Row="0" Height="42" Width="1212" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="1184" Height="42"
+                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
+                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
                                                 Background="{StaticResource CfBlue}" BorderBrush="{StaticResource CfYellow}"
                                                 BorderThickness="3,3,3,0" CornerRadius="16,16,0,0">
                                             <TextBlock Text="Reports" Style="{StaticResource SectionTitleTextStyle}" />
@@ -1361,7 +1458,7 @@
                                                Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="1184" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid>
@@ -1583,8 +1680,8 @@
                                         <RowDefinition Height="372"/>
                                     </Grid.RowDefinitions>
 
-                                    <Canvas Grid.Row="0" Height="42" Width="1212" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="1184" Height="42"
+                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
+                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
                                                 Background="{StaticResource CfBlue}" BorderBrush="{StaticResource CfYellow}"
                                                 BorderThickness="3,3,3,0" CornerRadius="16,16,0,0">
                                             <TextBlock Text="Add-on Sales" Style="{StaticResource SectionTitleTextStyle}" />
@@ -1593,7 +1690,7 @@
                                                Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="1184" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid Margin="14">
@@ -1912,8 +2009,8 @@
                                         <RowDefinition Height="372"/>
                                     </Grid.RowDefinitions>
 
-                                    <Canvas Grid.Row="0" Height="42" Width="1212" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="1184" Height="42"
+                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
+                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
                                                 Background="{StaticResource CfBlue}"
                                                 BorderBrush="{StaticResource CfYellow}"
                                                 BorderThickness="3,3,3,0"
@@ -1928,10 +2025,10 @@
                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="1184" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
-                                        <Grid Width="1182">
+                                        <Grid Width="954">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="43"/>
                                                 <RowDefinition Height="0"/>
@@ -2023,9 +2120,9 @@
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="150"/><ColumnDefinition Width="170"/><ColumnDefinition Width="180"/>
-                                                            <ColumnDefinition Width="150"/><ColumnDefinition Width="160"/><ColumnDefinition Width="160"/>
-                                                            <ColumnDefinition Width="196"/>
+                                                            <ColumnDefinition Width="120"/><ColumnDefinition Width="136"/><ColumnDefinition Width="144"/>
+                                                            <ColumnDefinition Width="120"/><ColumnDefinition Width="128"/><ColumnDefinition Width="128"/>
+                                                            <ColumnDefinition Width="156"/>
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Grid.Column="0" Text="TIME" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         <TextBlock Grid.Column="1" Text="SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -2059,9 +2156,9 @@
                                                                             </Border.Style>
                                                                             <Grid>
                                                                                 <Grid.ColumnDefinitions>
-                                                                                    <ColumnDefinition Width="150"/><ColumnDefinition Width="170"/><ColumnDefinition Width="180"/>
-                                                                                    <ColumnDefinition Width="150"/><ColumnDefinition Width="160"/><ColumnDefinition Width="160"/>
-                                                                                    <ColumnDefinition Width="196"/>
+                                                                                    <ColumnDefinition Width="120"/><ColumnDefinition Width="136"/><ColumnDefinition Width="144"/>
+                                                                                    <ColumnDefinition Width="120"/><ColumnDefinition Width="128"/><ColumnDefinition Width="128"/>
+                                                                                    <ColumnDefinition Width="156"/>
                                                                                 </Grid.ColumnDefinitions>
                                                                                 <TextBlock Grid.Column="0" Text="{Binding TimeBand}" Style="{StaticResource BranchMetricTextStyle}" FontWeight="Bold"/>
                                                                                 <TextBlock Grid.Column="1" Text="{Binding Sales, StringFormat=£{0:N2}}" Style="{StaticResource BranchMetricTextStyle}"/>
@@ -2209,8 +2306,8 @@
                                                 <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="170"/><ColumnDefinition Width="210"/><ColumnDefinition Width="440"/>
-                                                            <ColumnDefinition Width="250"/><ColumnDefinition Width="96"/>
+                                                            <ColumnDefinition Width="136"/><ColumnDefinition Width="168"/><ColumnDefinition Width="352"/>
+                                                            <ColumnDefinition Width="200"/><ColumnDefinition Width="76"/>
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Grid.Column="0" Text="GIFT CARD QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         <TextBlock Grid.Column="1" Text="GIFT CARD SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -2231,8 +2328,8 @@
                                                                     <Border Height="38" Background="White" BorderBrush="{StaticResource CfLineSoft}" BorderThickness="0,0,0,1">
                                                                         <Grid>
                                                                             <Grid.ColumnDefinitions>
-                                                                                <ColumnDefinition Width="170"/><ColumnDefinition Width="210"/><ColumnDefinition Width="440"/>
-                                                                                <ColumnDefinition Width="250"/><ColumnDefinition Width="96"/>
+                                                                                <ColumnDefinition Width="136"/><ColumnDefinition Width="168"/><ColumnDefinition Width="352"/>
+                                                                                <ColumnDefinition Width="200"/><ColumnDefinition Width="76"/>
                                                                             </Grid.ColumnDefinitions>
                                                                             <TextBlock Grid.Column="0" Text="{Binding Quantity}" Style="{StaticResource BranchMetricTextStyle}"/>
                                                                             <TextBlock Grid.Column="1" Text="{Binding Sales, StringFormat=£{0:N2}}" Style="{StaticResource BranchMetricTextStyle}"/>
@@ -2263,9 +2360,9 @@
                                                      value - in a 38px bar; values 14 / labels 8.5, gift cards 12 / 8. -->
                                                 <Grid Margin="0,0,13,0">
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="140"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="120"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
                                                         <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="1"/><ColumnDefinition Width="230"/>
+                                                        <ColumnDefinition Width="1"/><ColumnDefinition Width="200"/>
                                                     </Grid.ColumnDefinitions>
                                                     <Border Grid.Column="0" Width="4" Background="{StaticResource CfDeepBlue}" CornerRadius="12,0,0,12" HorizontalAlignment="Left" />
                                                     <TextBlock Grid.Column="0" Text="BRANCH TOTAL" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="22,0,0,0"/>
@@ -2295,8 +2392,8 @@
                                         <RowDefinition Height="372"/>
                                     </Grid.RowDefinitions>
 
-                                    <Canvas Grid.Row="0" Height="42" Width="1212" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="1184" Height="42"
+                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
+                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
                                                 Background="{StaticResource CfBlue}" BorderBrush="{StaticResource CfYellow}"
                                                 BorderThickness="3,3,3,0" CornerRadius="16,16,0,0">
                                             <TextBlock Text="Settings" Style="{StaticResource SectionTitleTextStyle}" />
@@ -2305,7 +2402,7 @@
                                                Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Canvas>
 
-                                    <Border Grid.Row="1" Width="1184" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                    <Border Grid.Row="1" Width="956" Height="372" Margin="28,0,0,0" HorizontalAlignment="Left"
                                             Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
                                             CornerRadius="0,0,13,13" ClipToBounds="True">
                                         <Grid>

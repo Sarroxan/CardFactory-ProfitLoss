@@ -31,9 +31,31 @@ public sealed class OperatorRowViewModel : ObservableObject
         get => _name;
         set
         {
-            if (SetProperty(ref _name, value)) OnPropertyChanged(nameof(WhatItTakesTitle));
+            if (SetProperty(ref _name, value))
+            {
+                OnPropertyChanged(nameof(WhatItTakesTitle));
+                OnPropertyChanged(nameof(Initials));
+            }
         }
     }
+
+    // Team dashboard T3 (owner, 4 Dec 2026): the initials circle and the best-of-the-day badges beside
+    // the name. Set from Core's TopPerformers by MainViewModel - display only.
+    public string Initials
+    {
+        get
+        {
+            var parts = (Name ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return string.Concat(parts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
+        }
+    }
+
+    private bool _isBestProfitLoss;
+    private bool _isBestAbv;
+    private bool _isBestAub;
+    public bool IsBestProfitLoss { get => _isBestProfitLoss; set => SetProperty(ref _isBestProfitLoss, value); }
+    public bool IsBestAbv { get => _isBestAbv; set => SetProperty(ref _isBestAbv, value); }
+    public bool IsBestAub { get => _isBestAub; set => SetProperty(ref _isBestAub, value); }
 
     // "What it takes" on hovering P&L (owner, 17 Nov 2026, concept W2): the gap between this
     // person's ABV and the ABV target, in plain words. Wording only - the figures are the ABV,
