@@ -1099,29 +1099,39 @@
                                                     </StackPanel>
                                                 </StackPanel>
                                             </Border>
-                                            <!-- P&amp;L on a white card, with the best performers. -->
-                                            <Border Grid.Column="4" Background="White" CornerRadius="12" Padding="12,7,10,7" Margin="6,0,0,0">
-                                                <Grid>
-                                                    <Rectangle Width="10" Height="4" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource CfYellow}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,18,0">
-                                                        <Rectangle.RenderTransform><RotateTransform Angle="-25" /></Rectangle.RenderTransform>
-                                                    </Rectangle>
-                                                    <Ellipse Width="4" Height="4" Fill="#5B9BE6" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,4,0" />
-                                                    <StackPanel>
-                                                        <TextBlock Text="P&amp;L" Style="{StaticResource TeamCardLabelStyle}" />
-                                                        <TextBlock Text="{Binding TotalProfitLossText}" Tag="{Binding TotalProfitLossState}" Style="{StaticResource TeamCardValueStyle}" FontSize="21" />
-                                                    <ItemsControl ItemsSource="{Binding TopPerformerChips}" Margin="0,4,0,0">
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock FontFamily="Arial" FontSize="10.5" Margin="0,1,0,0" TextTrimming="CharacterEllipsis">
-                                                                    <Run Text="★" Foreground="#E0A800" />
-                                                                    <Run Text="{Binding Label, Mode=OneWay}" Foreground="{StaticResource CfMuted}" FontWeight="Bold" />
-                                                                    <Run Text="{Binding Names, Mode=OneWay}" Foreground="{StaticResource CfDeepBlue}" FontWeight="Bold" />
-                                                                    <Run Text="{Binding Value, Mode=OneWay}" Foreground="{StaticResource CfDeepBlue}" />
+                                            <!-- Q4 (owner, 4 Dec 2026, concept PLCARD3.png): the P&amp;L on a little tilted greeting card with confetti,
+                                                 on a pale yellow card. The best people are badges in the Team table (T3), so their lines are gone here. -->
+                                            <Border Grid.Column="4" Background="#FFF6D6" CornerRadius="12" Margin="6,0,0,0" ClipToBounds="True">
+                                                <Grid Margin="14,10,16,10" RenderTransformOrigin="0.5,0.5">
+                                                    <Grid.RenderTransform><RotateTransform Angle="-3" /></Grid.RenderTransform>
+                                                    <!-- Shadow on its own empty card so the card's text stays sharp. -->
+                                                    <Border CornerRadius="8" Background="White" IsHitTestVisible="False">
+                                                        <Border.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.18" Color="#00285C" Direction="270" /></Border.Effect>
+                                                    </Border>
+                                                    <Border CornerRadius="8" Background="White" BorderBrush="{StaticResource CfYellow}" BorderThickness="6,0,0,0" Padding="11,6,8,6">
+                                                        <Grid>
+                                                            <Rectangle Width="10" Height="4" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource CfDeepBlue}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,16,0">
+                                                                <Rectangle.RenderTransform><RotateTransform Angle="-25" /></Rectangle.RenderTransform>
+                                                            </Rectangle>
+                                                            <Ellipse Width="4" Height="4" Fill="#35C46F" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,4,0" />
+                                                            <Rectangle Width="6" Height="3" RadiusX="1" RadiusY="1" Fill="{StaticResource CfYellow}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,4">
+                                                                <Rectangle.RenderTransform><RotateTransform Angle="30" /></Rectangle.RenderTransform>
+                                                            </Rectangle>
+                                                            <StackPanel VerticalAlignment="Center">
+                                                                <TextBlock Text="TEAM P&amp;L" Style="{StaticResource TeamCardLabelStyle}" />
+                                                                <TextBlock Text="{Binding TotalProfitLossText}" Tag="{Binding TotalProfitLossState}" Style="{StaticResource TeamCardValueStyle}"
+                                                                           FontFamily="{StaticResource CfTitleFont}" FontWeight="Normal" FontSize="28" Margin="0,-2,0,-2" />
+                                                                <TextBlock FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}">
+                                                                    <TextBlock.Text>
+                                                                        <MultiBinding StringFormat="ABV £{0:N2} vs £{1:N2}">
+                                                                            <Binding Path="ActualAbv" />
+                                                                            <Binding Path="AbvTarget" />
+                                                                        </MultiBinding>
+                                                                    </TextBlock.Text>
                                                                 </TextBlock>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                    </StackPanel>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
                                                 </Grid>
                                             </Border>
                                         </Grid>
