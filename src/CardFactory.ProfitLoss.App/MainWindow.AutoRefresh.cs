@@ -65,5 +65,5 @@ public partial class MainWindow
         await GrabFlooidReportsAsync(fresh: !_reportsActive);
     }
 
-    private bool AnyPopupOpen() => MainMenuPopup.IsOpen || FlooidAccountMenu.IsOpen || AddOnSuggestPopup.IsOpen;
+    private bool AnyPopupOpen() => FlooidAccountMenu.IsOpen || AddOnSuggestPopup.IsOpen;
 }

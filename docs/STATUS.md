@@ -15,7 +15,9 @@ or released without the owner's say-so. A push to `main` starts a build.
 
 | Change | State |
 |---|---|
-| "Close the day" bar (concept Q1, owner 4 Dec 01:45): the Team view's spare slot at the bottom (CalculateSpacer, now a Grid, still the same height) holds a navy 40px bar - the day in one line (date · Sales · ABV · AUB · P&L, bound to the totals) and Print Daily Briefing (pulls the day, then prints straight away with the saved print settings - DailyBriefingPreviewWindow.DoStraightAway = Print), Team Scorecard, PDF (SavePdf straight away). Problems leave the preview open with the message. | Written, not built |
+| "Close the day" bar (concept Q1, owner 4 Dec 01:45): the Team view's spare slot at the bottom (CalculateSpacer, now a Grid, still the same height) holds a navy 40px bar - the day in one line (date · Sales · ABV · AUB · P&L, bound to the totals) and Print Daily Briefing (pulls the day, then prints straight away with the saved print settings - DailyBriefingPreviewWindow.DoStraightAway = Print), Team Scorecard, PDF (SavePdf straight away). Problems leave the preview open with the message. Print summary added to the bar (4 Dec, the Menu is gone). | Written, not built |
+| Settings page in place of the Menu (owner 4 Dec 01:59 "I like PB", 02:01 "I like SD2"): the Menu pill and its pop-up are removed from the title bar; a fifth header tab "⚙ Settings" after Add-on Sales with a thin line before it (tab grid's first column fixed at 334 so the four tabs stay where they were). The page (SettingsModePanel, MainWindow.Settings.cs) has sections down the left showing their current value - Flooid, Targets, PeopleHub, Store, Print & share, Lock, Updates & help, Start fresh - and the open one on the right. Targets from last year and Store name are now changed on the page (LastYearTargetsWindow and PreferencesWindow deleted; same saving and same "apply to the figures already pulled"); the lock's PIN and Start fresh still ask in their own windows. A pull started while Settings shows comes back to Settings. | Written, not built |
+
 ## Released - v1.2.4 (4 Dec 2026, owner's say-so: "Release all"), from branch `next-features`
 
 | Change | State |

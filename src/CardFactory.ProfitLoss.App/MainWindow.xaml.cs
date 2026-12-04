@@ -607,11 +607,14 @@ public partial class MainWindow : Window
         else _ = CheckForUpdateAsync(userAsked: true);
     }
 
-    // Concept A: Menu > Settings > Check for updates.
-    private void CheckForUpdatesMenu_Click(object sender, RoutedEventArgs e)
+    // Settings › Updates & help › Check now.
+    private async void CheckForUpdatesMenu_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
-        _ = CheckForUpdateAsync(userAsked: true);
+        var check = CheckForUpdateAsync(userAsked: true);
+        UpdateCheckForUpdatesDetail();   // "checking…"
+        await check;
+        UpdateCheckForUpdatesDetail();
+        UpdateMenuVersionPill();
     }
 
     // The menu row's second line: "v1.3.0 · checked 5 min ago".
@@ -629,33 +632,6 @@ public partial class MainWindow : Window
         CheckForUpdatesDetail.Text = text;
     }
 
-    // D1: the Menu button shows "Close" in yellow while the menu is open, however it closes.
-    // Pressing "Close" first closes the popup (it closes on any click outside it), then the
-    // click lands on the button; without this check that click would open it straight again.
-    private DateTime _menuClosedAtUtc = DateTime.MinValue;
-    private void MainMenuPopup_Opened(object? sender, EventArgs e) => MenuButton.Tag = "Open";
-    private void MainMenuPopup_Closed(object? sender, EventArgs e)
-    {
-        MenuButton.Tag = null;
-        _menuClosedAtUtc = DateTime.UtcNow;
-    }
-
-    private void MenuButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (!MainMenuPopup.IsOpen && DateTime.UtcNow - _menuClosedAtUtc < TimeSpan.FromMilliseconds(300)) return;
-        MainMenuPopup.PlacementTarget = MenuButton;
-        UpdateCheckForUpdatesDetail();
-        UpdateDailyBriefingCardDetail();
-        UpdateMenuVersionPill();
-        if (!MainMenuPopup.IsOpen) ShowMenuTab(MenuTabShare);   // opens on Print & Share
-        // Stage 6B.30: read the setting each time the menu opens, so it always shows what is
-        // actually in force - including a value written into the file by hand.
-        if (!MainMenuPopup.IsOpen) { LoadRetrievalSpeedOptions(); LoadLastYearTargetsHint(); }
-        MainMenuPopup.IsOpen = !MainMenuPopup.IsOpen;
-    }
-
-
-
     // Stage 6B.02: two segments, each selecting its own section, rather than one button
     // toggling to whatever the other one was. Selecting the section already showing is a
     // no-op by way of SetBranchPerformanceView, which is idempotent.
@@ -671,21 +647,26 @@ public partial class MainWindow : Window
     // reports, so on this tab the button is Generate reports, as on Reports.
     private void AddOnsSection_Click(object sender, RoutedEventArgs e) => SetBranchPerformanceView(false, addOns: true);
 
+    // Settings (owner, 4 Dec 2026, PB + SD2): the fifth header tab, in place of the Menu pop-up.
+    private void SettingsSection_Click(object sender, RoutedEventArgs e) => SetBranchPerformanceView(false, settings: true);
+
     private void BranchHourlyTab_Click(object sender, RoutedEventArgs e) => SetBranchDetailView(BranchDetail.Performance);
 
     private void BranchGiftCardsTab_Click(object sender, RoutedEventArgs e) => SetBranchDetailView(BranchDetail.GiftCards);
 
-    private void SetBranchPerformanceView(bool branchActive, bool reports = false, bool addOns = false)
+    private void SetBranchPerformanceView(bool branchActive, bool reports = false, bool addOns = false, bool settings = false)
     {
         if (TeamModePanel is null || BranchModePanel is null) return;
 
+        if (settings) { branchActive = false; reports = false; addOns = false; }
         if (addOns) { branchActive = false; reports = false; }
         _branchPerformanceActive = branchActive;
         _addOnsActive = addOns;
+        _settingsActive = settings;
         // Add-on Sales pulls the same way as Reports (Generate reports), so it counts as Reports
         // for the button and the pulls; only the panel shown differs.
         _reportsActive = reports || addOns;
-        var teamActive = !branchActive && !reports && !addOns;
+        var teamActive = !branchActive && !reports && !addOns && !settings;
         TeamModePanel.Visibility = teamActive ? Visibility.Visible : Visibility.Collapsed;
         BranchModePanel.Visibility = branchActive ? Visibility.Visible : Visibility.Collapsed;
         if (ReportsModePanel is not null)
@@ -696,8 +677,13 @@ public partial class MainWindow : Window
             AddOnsModePanel.Visibility = addOns ? Visibility.Visible : Visibility.Collapsed;
         if (AddOnsSectionSegment is not null)
             AddOnsSectionSegment.Tag = addOns ? "Active" : null;
+        if (SettingsModePanel is not null)
+            SettingsModePanel.Visibility = settings ? Visibility.Visible : Visibility.Collapsed;
+        if (SettingsSectionSegment is not null)
+            SettingsSectionSegment.Tag = settings ? "Active" : null;
         if (addOns) RedrawAddOns();
-        var otherThanTeam = branchActive || reports || addOns;
+        if (settings) LoadSettingsPage();
+        var otherThanTeam = branchActive || reports || addOns || settings;
         reports = reports || addOns;
 
         // Stage 6A.35 gives Branch Performance the vertical space normally used by
@@ -727,7 +713,8 @@ public partial class MainWindow : Window
 
         if (DataContext is MainViewModel viewModel)
         {
-            viewModel.SetStatus(addOns ? "Add-on Sales · by SKU and by person"
+            viewModel.SetStatus(settings ? "Settings"
+                : addOns ? "Add-on Sales · by SKU and by person"
                 : reports ? "Reports · voids, returns and no sales"
                 : branchActive ? "Branch Performance · team figures preserved"
                 : "Team Performance · branch figures preserved", notify: false);
@@ -830,6 +817,7 @@ public partial class MainWindow : Window
         RetrievalSpeedHint.Text = fast
             ? "No fixed waits. About 4 seconds quicker per refresh."
             : "The original proven timings.";
+        UpdateFlooidSettingsValue();
         viewModel.SetStatus("Retrieval speed set to " + (fast ? "Fast" : "Safe"));
     }
 
@@ -837,7 +825,6 @@ public partial class MainWindow : Window
     // copy where the person chooses (the desktop to start with), to attach and send.
     private void SaveDiagnosticLog_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
         var viewModel = DataContext as MainViewModel;
         var dialog = new SaveFileDialog
         {
@@ -864,7 +851,6 @@ public partial class MainWindow : Window
     // figures (as before), or erase everything on this PC (was Reset everything in Store & defaults).
     private async void ClearFigures_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
         if (DataContext is not MainViewModel viewModel) return;
 
         var choice = new StartFreshWindow { Owner = this };
@@ -886,36 +872,6 @@ public partial class MainWindow : Window
         LastYearTargetsHint.Text = LastYearTargetSettings.Summary;
     }
 
-    /// <summary>Menu → Settings → Targets from last year (owner, 16 Oct 2026, concept T2).</summary>
-    private void LastYearTargetsMenu_Click(object sender, RoutedEventArgs e)
-    {
-        MainMenuPopup.IsOpen = false;
-        if (DataContext is not MainViewModel viewModel) return;
-
-        LastYearTargetSettings.Load();
-        var window = new LastYearTargetsWindow(
-            LastYearTargetSettings.Enabled, LastYearTargetSettings.AbvPercent, LastYearTargetSettings.AubPercent,
-            viewModel.LastYearResult)
-        {
-            Owner = this
-        };
-        if (window.ShowDialog() != true) return;
-
-        if (!LastYearTargetSettings.TrySave(window.Enabled, window.AbvPercent, window.AubPercent))
-        {
-            viewModel.SetStatus("Targets from last year could not be saved");
-            return;
-        }
-
-        // New percentages apply straight away to the figures already pulled, if any.
-        if (window.Enabled && viewModel.LastYearResult is { } held)
-        {
-            var updated = LastYearTargetCalculator.Calculate(held.FromDate, held.ToDate, 1, held.LastYearAbv, held.LastYearAub,
-                window.AbvPercent, window.AubPercent);
-            if (updated is not null) viewModel.ApplyLastYearTargets(updated);
-        }
-        viewModel.SetStatus("Targets from last year · " + LastYearTargetSettings.Summary);
-    }
 
     /// <summary>
     /// Targets from last year: last year's Team ABV and AUB for the same weekdays 52 weeks back,
@@ -1214,26 +1170,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private void PreferencesMenu_Click(object sender, RoutedEventArgs e)
-    {
-        MainMenuPopup.IsOpen = false;
-        if (DataContext is not MainViewModel viewModel) return;
-
-        var preferences = new PreferencesWindow(viewModel.StoreLocation)
-        {
-            Owner = this
-        };
-
-        if (preferences.ShowDialog() != true) return;
-
-        // Stage 6A.92: the store location is not carried between sessions. It is read back
-        // out of each Flooid report's Outlet field, so the first grab repopulates it.
-        viewModel.StoreLocation = preferences.StoreLocation.Trim();
-        viewModel.SetStatus(string.IsNullOrWhiteSpace(viewModel.StoreLocation)
-            ? "Preferences saved"
-            : $"Preferences saved · {viewModel.StoreLocation}");
-    }
-
     // Owner, 16 Nov 2026 (concept R1): Reset everything. Signs out of Flooid (both sign-ins, each
     // given at most 10 s - the files go whether or not Flooid answers), deletes every file the
     // app keeps on this PC, and closes; what is still in use is removed just after it has
@@ -1271,7 +1207,6 @@ public partial class MainWindow : Window
     // page in the app's look - opened straight away as a PDF in the browser, with no save box.
     private async void ExportReport_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
         if (DataContext is not MainViewModel viewModel) return;
         try
         {
@@ -1295,24 +1230,7 @@ public partial class MainWindow : Window
         }
     }
 
-    // Menu design P3: three tabs on the left, one pane showing at a time.
-    private void MenuTab_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is Button tab) ShowMenuTab(tab);
-    }
-
-    private void ShowMenuTab(Button open)
-    {
-        var tabs = new[] { (MenuTabShare, MenuPaneShare), (MenuTabSettings, MenuPaneSettings) };
-        foreach (var (tab, pane) in tabs)
-        {
-            var isOpen = ReferenceEquals(tab, open);
-            tab.Tag = isOpen ? "Active" : null;
-            pane.Visibility = isOpen ? Visibility.Visible : Visibility.Collapsed;
-        }
-    }
-
-    // The version chip's state, repeated in the menu's navy band.
+    // The version chip's state, repeated on Settings › Updates & help.
     private void UpdateMenuVersionPill()
     {
         var current = "v" + UpdateService.Display(UpdateService.CurrentVersion);
@@ -1328,7 +1246,7 @@ public partial class MainWindow : Window
         MenuVersionText.Foreground = (Brush)new BrushConverter().ConvertFromString(fore)!;
     }
 
-    // Daily Briefing (Menu, Print & Share). One day only: the sheet is a daily form.
+    // Daily Briefing (Settings › Print & share). One day only: the sheet is a daily form.
     private void UpdateDailyBriefingCardDetail()
     {
         if (DataContext is not MainViewModel viewModel) return;
@@ -1342,7 +1260,6 @@ public partial class MainWindow : Window
 
     private async void ExportDailyBriefing_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
         await ExportDailyBriefingAsync();
     }
 
@@ -1404,7 +1321,6 @@ public partial class MainWindow : Window
     // on screen and re-flowed to the printer's paper when printed, as they always were.
     private void PrintReport_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
         if (DataContext is not MainViewModel viewModel) return;
         try
         {
@@ -1778,6 +1694,7 @@ public partial class MainWindow : Window
         var wasBranchView = _branchPerformanceActive;
         var wasReportsView = _reportsActive;
         var wasAddOnsView = _addOnsActive;
+        var wasSettingsView = _settingsActive;
         var wasBranchDetail = _branchDetail;
         // Staff discounts come with the full pull from Reports, and always for the Daily Briefing.
         var includeDiscounts = wasReportsView || forBriefing;
@@ -2033,7 +1950,7 @@ public partial class MainWindow : Window
             _flooidGrabBusy = false;
             _pullFresh = false;
             // Stage 6A.93: back to whichever section was showing when this started.
-            SetBranchPerformanceView(wasBranchView, wasReportsView && !wasAddOnsView, wasAddOnsView);
+            SetBranchPerformanceView(wasBranchView, wasReportsView && !wasAddOnsView, wasAddOnsView, wasSettingsView);
             SetBranchDetailView(wasBranchDetail);
         }
         if (quietFrom is DateTime qFrom && quietTo is DateTime qTo)
@@ -2054,6 +1971,7 @@ public partial class MainWindow : Window
         var wasBranchView = _branchPerformanceActive;
         var wasReportsView = _reportsActive;
         var wasAddOnsView = _addOnsActive;
+        var wasSettingsView = _settingsActive;
         var wasBranchDetail = _branchDetail;
         try
         {
@@ -2146,7 +2064,7 @@ public partial class MainWindow : Window
             await WaitQuietly(planRun);
             _flooidGrabBusy = false;
             _pullFresh = false;
-            SetBranchPerformanceView(wasBranchView, wasReportsView && !wasAddOnsView, wasAddOnsView);
+            SetBranchPerformanceView(wasBranchView, wasReportsView && !wasAddOnsView, wasAddOnsView, wasSettingsView);
             SetBranchDetailView(wasBranchDetail);
         }
     }

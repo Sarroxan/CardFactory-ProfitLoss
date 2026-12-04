@@ -81,7 +81,6 @@ public partial class MainWindow
 
     private void Lock()
     {
-        MainMenuPopup.IsOpen = false;
         FlooidAccountMenu.IsOpen = false;
         AddOnSuggestPopup.IsOpen = false;
         _locked = true;
@@ -270,7 +269,6 @@ public partial class MainWindow
 
     private void LockMenu_Click(object sender, RoutedEventArgs e)
     {
-        MainMenuPopup.IsOpen = false;
         OpenLockSettings();
     }
 
@@ -287,5 +285,8 @@ public partial class MainWindow
         LockMenuNote.Text = choices.Enabled && choices.HasPin
             ? $"On · after {(choices.Minutes >= 120 ? "2 hours" : choices.Minutes >= 60 ? "1 hour" : $"{choices.Minutes} min")} unused"
             : "A 4-digit PIN after a while unused";
+        SettingsValueLock.Text = choices.Enabled && choices.HasPin
+            ? $"On · {(choices.Minutes >= 120 ? "2 hours" : choices.Minutes >= 60 ? "1 hour" : $"{choices.Minutes} min")}"
+            : "Off";
     }
 }
