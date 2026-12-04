@@ -769,16 +769,16 @@
                                         <TextBlock Text="Branch Performance" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="ReportsSectionSegment" Style="{StaticResource PanelNavButtonStyle}" Click="ReportsSection_Click" ToolTip="Show voids, returns and no sales by person">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Style="{StaticResource PanelNavIconStyle}" Data="M5,2 L12,2 L16,6 L16,18 L5,18 Z M8,10 L13,10 M8,14 L13,14" />
-                                        <TextBlock Text="Reports" />
-                                    </StackPanel>
-                                </Button>
                                 <Button x:Name="AddOnsSectionSegment" Style="{StaticResource PanelNavButtonStyle}" Click="AddOnsSection_Click" ToolTip="Show add-on sales by SKU and by person">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Style="{StaticResource PanelNavIconStyle}" Data="M3,7 L17,7 L16,18 L4,18 Z M7,7 C7,2 13,2 13,7" />
                                         <TextBlock Text="Add-on Sales" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="ReportsSectionSegment" Style="{StaticResource PanelNavButtonStyle}" Click="ReportsSection_Click" ToolTip="Show voids, returns and no sales by person">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource PanelNavIconStyle}" Data="M5,2 L12,2 L16,6 L16,18 L5,18 Z M8,10 L13,10 M8,14 L13,14" />
+                                        <TextBlock Text="Reports" />
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
