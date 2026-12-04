@@ -2675,9 +2675,9 @@
                                         <Run Text=" · P&amp;L " /><Run Text="{Binding TotalProfitLossText, Mode=OneWay}" Foreground="#FFC907" FontWeight="Bold" />
                                     </TextBlock>
                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Button Content="🖨 Print Daily Briefing" Height="30" Padding="14,0" FontSize="12"
+                                        <Button Content="Daily Briefing" Height="30" Padding="14,0" FontSize="12"
                                                 Style="{StaticResource FlooidActionButtonStyle}" Tag="NoGlyph" Click="CloseDayPrint_Click"
-                                                ToolTip="Get the day's figures and print the Daily Briefing with your saved print settings" />
+                                                ToolTip="Get the day's figures and open the Daily Briefing - print it from there if you like" />
                                         <Button Content="Team Scorecard" Height="30" Padding="12,0" Margin="6,0,0,0" Click="CloseDayScorecard_Click"
                                                 Style="{StaticResource CloseDayGhostButtonStyle}" ToolTip="The team on one page" />
                                         <Button Content="PDF" Height="30" Padding="12,0" Margin="6,0,0,0" Click="CloseDayPdf_Click"

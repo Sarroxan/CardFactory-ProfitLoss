@@ -1204,8 +1204,9 @@ public partial class MainWindow : Window
     }
 
     // Close the day (owner, 4 Dec 2026, concept Q1): the bar under Targets.
+    // Owner 4 Dec 16:54: it opens the Daily Briefing instead of printing at once; print from there if wanted.
     private async void CloseDayPrint_Click(object sender, RoutedEventArgs e) =>
-        await ExportDailyBriefingAsync(DailyBriefingPreviewWindow.StraightAway.Print);
+        await ExportDailyBriefingAsync();
 
     private async void CloseDayPdf_Click(object sender, RoutedEventArgs e) =>
         await ExportDailyBriefingAsync(DailyBriefingPreviewWindow.StraightAway.SavePdf);
