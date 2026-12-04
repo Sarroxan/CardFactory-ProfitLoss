@@ -422,11 +422,11 @@
                                      Same 330x84 slot. -->
                                 <Viewbox Canvas.Left="0" Canvas.Top="4" Width="330" Height="84" Stretch="Uniform">
                                     <Canvas Width="330" Height="84">
-                                        <Image Canvas.Left="0" Canvas.Top="3" Width="78" Height="78" Source="Assets/HeaderSmileyFace.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
-                                        <Ellipse Canvas.Left="49" Canvas.Top="51" Width="30" Height="30" Fill="White" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2.5" />
-                                        <Rectangle Canvas.Left="56" Canvas.Top="65" Width="4" Height="8" RadiusX="2" RadiusY="2" Fill="{StaticResource CfDeepBlue}" />
-                                        <Rectangle Canvas.Left="62" Canvas.Top="61" Width="4" Height="12" RadiusX="2" RadiusY="2" Fill="{StaticResource CfDeepBlue}" />
-                                        <Rectangle Canvas.Left="68" Canvas.Top="57" Width="4" Height="16" RadiusX="2" RadiusY="2" Fill="{StaticResource CfYellow}" />
+                                        <Image Canvas.Left="4" Canvas.Top="7" Width="70" Height="70" Source="Assets/HeaderSmileyFace.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        <Ellipse Canvas.Left="48" Canvas.Top="50" Width="27" Height="27" Fill="White" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2.3" />
+                                        <Rectangle Canvas.Left="54.2" Canvas.Top="62.6" Width="3.6" Height="7.2" RadiusX="1.8" RadiusY="1.8" Fill="{StaticResource CfDeepBlue}" />
+                                        <Rectangle Canvas.Left="59.6" Canvas.Top="59" Width="3.6" Height="10.8" RadiusX="1.8" RadiusY="1.8" Fill="{StaticResource CfDeepBlue}" />
+                                        <Rectangle Canvas.Left="65" Canvas.Top="55.4" Width="3.6" Height="14.4" RadiusX="1.8" RadiusY="1.8" Fill="{StaticResource CfYellow}" />
                                         <!-- Title Y1 (owner, 15 Oct): the pre-V1 logo's own sizes and spacing - "Card Factory"
                                              in Fredoka 14, "Profit & Loss" in Chewy 42, CALCULATOR (Fredoka 12, 3.5px
                                              letter spacing) between two yellow bars the title's width, 5px and 7px apart,
@@ -435,18 +435,22 @@
                                              tail of "Factory" clears the title by 5px. -->
                                         <!-- Owner, 3 Dec 2026 (concept H6): "Card" as a greeting card with confetti; "Factory"
                                              stays where "Card Factory" was (top 5). -->
-                                        <views:CardFactoryMark Canvas.Left="88" Canvas.Top="-7" />
-                                        <TextBlock Canvas.Left="90" Canvas.Top="17" Text="Profit &amp; Loss" FontFamily="{StaticResource CfTitleFont}"
-                                                   FontSize="42" Foreground="White" />
+                                        <!-- B1 (owner, 4 Dec 2026): the card 20% bigger and clear of the header's top edge; the title a size down
+                                             (42 → 36) to make room, CALCULATOR 11. -->
+                                        <views:CardFactoryMark Canvas.Left="90" Canvas.Top="-1">
+                                            <views:CardFactoryMark.RenderTransform><ScaleTransform ScaleX="1.2" ScaleY="1.2" /></views:CardFactoryMark.RenderTransform>
+                                        </views:CardFactoryMark>
+                                        <TextBlock Canvas.Left="92" Canvas.Top="26" Text="Profit &amp; Loss" FontFamily="{StaticResource CfTitleFont}"
+                                                   FontSize="36" Foreground="White" />
                                         <!-- H6: a few pieces of confetti that have landed on the title. -->
-                                        <Rectangle Canvas.Left="140" Canvas.Top="23" Width="4" Height="2.2" RadiusX="0.7" RadiusY="0.7" Fill="#FFC907">
+                                        <Rectangle Canvas.Left="135" Canvas.Top="31" Width="4" Height="2.2" RadiusX="0.7" RadiusY="0.7" Fill="#FFC907">
                                             <Rectangle.RenderTransform><RotateTransform Angle="25" /></Rectangle.RenderTransform>
                                         </Rectangle>
-                                        <Ellipse Canvas.Left="213" Canvas.Top="22" Width="3" Height="3" Fill="White" />
-                                        <Rectangle Canvas.Left="297" Canvas.Top="33" Width="4" Height="2.2" RadiusX="0.7" RadiusY="0.7" Fill="#FFC907">
+                                        <Ellipse Canvas.Left="197.5" Canvas.Top="30.3" Width="3" Height="3" Fill="White" />
+                                        <Rectangle Canvas.Left="269.5" Canvas.Top="39.7" Width="4" Height="2.2" RadiusX="0.7" RadiusY="0.7" Fill="#FFC907">
                                             <Rectangle.RenderTransform><RotateTransform Angle="-20" /></Rectangle.RenderTransform>
                                         </Rectangle>
-                                        <Grid Canvas.Left="90" Canvas.Top="63" Width="214" Height="12">
+                                        <Grid Canvas.Left="92" Canvas.Top="68" Width="190" Height="12">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
@@ -454,8 +458,8 @@
                                             </Grid.ColumnDefinitions>
                                             <Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#FFD100" VerticalAlignment="Center" />
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="7,0" VerticalAlignment="Center"
-                                                        TextBlock.FontFamily="{StaticResource CfLogoSmallFont}" TextBlock.FontSize="12" TextBlock.Foreground="White">
-                                                <TextBlock Text="C" Margin="0,0,3.5,0" /><TextBlock Text="A" Margin="0,0,3.5,0" /><TextBlock Text="L" Margin="0,0,3.5,0" /><TextBlock Text="C" Margin="0,0,3.5,0" /><TextBlock Text="U" Margin="0,0,3.5,0" /><TextBlock Text="L" Margin="0,0,3.5,0" /><TextBlock Text="A" Margin="0,0,3.5,0" /><TextBlock Text="T" Margin="0,0,3.5,0" /><TextBlock Text="O" Margin="0,0,3.5,0" /><TextBlock Text="R" Margin="0,0,0,0" />
+                                                        TextBlock.FontFamily="{StaticResource CfLogoSmallFont}" TextBlock.FontSize="11" TextBlock.Foreground="White">
+                                                <TextBlock Text="C" Margin="0,0,3.2,0" /><TextBlock Text="A" Margin="0,0,3.2,0" /><TextBlock Text="L" Margin="0,0,3.2,0" /><TextBlock Text="C" Margin="0,0,3.2,0" /><TextBlock Text="U" Margin="0,0,3.2,0" /><TextBlock Text="L" Margin="0,0,3.2,0" /><TextBlock Text="A" Margin="0,0,3.2,0" /><TextBlock Text="T" Margin="0,0,3.2,0" /><TextBlock Text="O" Margin="0,0,3.2,0" /><TextBlock Text="R" Margin="0,0,0,0" />
                                             </StackPanel>
                                             <Rectangle Grid.Column="2" Height="4" RadiusX="2" RadiusY="2" Fill="#FFD100" VerticalAlignment="Center" />
                                         </Grid>
