@@ -107,7 +107,11 @@ public sealed class MainViewModel : ObservableObject
     // Stage 6B.21: replaces what the section labels used to say. Since 6B.11 removed them
     // the time of the last retrieval has had nowhere to live, and the overlay only exists
     // while a retrieval is running.
-    public string HeaderUpdatedText { get => _headerUpdatedText; set => SetProperty(ref _headerUpdatedText, value); }
+    public string HeaderUpdatedText { get => _headerUpdatedText; set { if (SetProperty(ref _headerUpdatedText, value)) OnPropertyChanged(nameof(PanelStoreSubText)); } }
+
+    // SDE4 (owner, 4 Dec 2026): the second line of the side panel's store card - "Thu 4 Dec · updated 2 min ago".
+    public string PanelStoreSubText =>
+        ((SelectedDate ?? DateTime.Today).ToString("ddd d MMM") + " " + HeaderUpdatedText).Trim();
 
     // Freshness (design 1A): when the figures were last retrieved. The header reads
     // "updated 12 min ago"; after an hour the dot and text turn amber (IsStale).
@@ -138,7 +142,7 @@ public sealed class MainViewModel : ObservableObject
     public DateTime? SelectedDate
     {
         get => _selectedDate;
-        set { if (SetProperty(ref _selectedDate, value)) { OnPropertyChanged(nameof(RangeDayCountText)); OnPropertyChanged(nameof(PeriodDisplayText)); ClearReportsIfPeriodChanged(); } }
+        set { if (SetProperty(ref _selectedDate, value)) { OnPropertyChanged(nameof(RangeDayCountText)); OnPropertyChanged(nameof(PeriodDisplayText)); OnPropertyChanged(nameof(PanelStoreSubText)); ClearReportsIfPeriodChanged(); } }
     }
 
     // Stage 6A.75: in Date Range mode the PERIOD control is an explicit range rather

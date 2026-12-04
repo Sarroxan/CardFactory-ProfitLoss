@@ -152,6 +152,108 @@
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,2,0,0" />
         </Style>
+        <!-- SDE4 (owner, 4 Dec 2026): the floating navy panel on the left - pages, the day and Refresh. -->
+        <Style x:Key="PanelNavButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="0,0,0,3" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="13" Padding="12,0">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#22FFFFFF" /></Trigger>
+                            <Trigger Property="Tag" Value="Active">
+                                <Setter TargetName="B" Property="Background" Value="{StaticResource CfYellow}" />
+                                <Setter Property="Foreground" Value="#002F6C" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PanelNavIconStyle" TargetType="Path">
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <Setter Property="StrokeThickness" Value="1.7" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+            <Setter Property="StrokeStartLineCap" Value="Round" />
+            <Setter Property="StrokeEndLineCap" Value="Round" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <!-- Small buttons inside the day box: arrows, Today / Yesterday / Week, the month's days. -->
+        <Style x:Key="PanelDayButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#1FFFFFFF" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#38FFFFFF" /></Trigger>
+                            <Trigger Property="Tag" Value="Active">
+                                <Setter TargetName="B" Property="Background" Value="White" />
+                                <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Picked">
+                                <Setter TargetName="B" Property="Background" Value="{StaticResource CfYellow}" />
+                                <Setter Property="Foreground" Value="#002F6C" />
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Future">
+                                <Setter Property="Foreground" Value="#668FBFE8" />
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Blank">
+                                <Setter TargetName="B" Property="Background" Value="Transparent" />
+                                <Setter Property="IsHitTestVisible" Value="False" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PanelRefreshButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource CfDeepBlue}" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" Background="{StaticResource CfYellow}" CornerRadius="11">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#FFD63F" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="#F2BC00" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.6" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <converters:ZeroBlankDecimalConverter x:Key="ZeroBlankDecimalConverter" />
         <converters:StringEqualsConverter x:Key="StringEqualsConverter" />
 
@@ -383,44 +485,41 @@
                  Margin="0"
                  RenderOptions.BitmapScalingMode="HighQuality"
                  SnapsToDevicePixels="False">
+                <!-- SDE4 (owner, 4 Dec 2026): 248px wider - the floating panel (236) and its gap (12) on the left,
+                     the pages at their old 1212 on the right on a white card, Close the day across the bottom. -->
                 <Border x:Name="CalculatorView"
-                        Width="1220"
+                        Width="1468"
                         Padding="4,10,4,10"
-                        Background="White"
+                        Background="#EEF3FA"
                         BorderThickness="0"
                         CornerRadius="0">
 
-                    <StackPanel Width="1212">
-                        <!-- HEADER: restored preferred HTML smiley, cleaner metadata spacing and compact Flooid status. -->
-                        <!-- Stage 6B.21: the header was three things on white - logo, tabs, login
-                             pill - with 190px of nothing between the tabs and the pill, which is
-                             what made it read as bare. A tint gives it a body, and the gap now
-                             carries the two facts every figure on this page depends on: which
-                             store and which day. The bottom rule stays #DCE6F3 rather than yellow,
-                             because 6B.06 reserved yellow for the controls you act on and a yellow
-                             rule across the whole header would undo that. -->
-                        <!-- Stage 6B.60: navy header, the chosen colour (navy). CfDeepBlue with the app's 14px card radius; no rule needed.
-                             Everything on it is recoloured to suit: white logo lettering, white
-                             tabs, white/pale-blue store details. The Flooid pill keeps its own
-                             blue and yellow border. -->
-                        <Border Height="93" Background="{StaticResource CfDeepBlue}" CornerRadius="14">
-                            <Canvas Width="1212" Height="93" ClipToBounds="False">
-                                <!-- Stage 6A.71: supplied combined logo + title artwork replaces the
-                                     separately drawn smiley tile and the captured Chewy title image.
-                                     Cropped to its ink so it sits flush at the left of the header.
-                                     Stage 6B.58: concept F2 - the same smiley, "Card Factory", "Profit &
-                                     Loss" in Chewy, and CALCULATOR between two yellow bars the width of the
-                                     title. 6B.60: S1 (+2px title letter spacing) in white for the navy
-                                     header, 991x252 (3x), shown at 330x84. tools/render-header-logo.py. -->
-                                <!-- The logo as vector shapes (tools/header-logo-xaml.py) instead of the 991x252 picture,
-                                     so it is sharp at any scale: the same smiley, letters and bars, each letter where the
-                                     old artwork had it (within 0.3px). The Viewbox fits it to the old 330x84 slot.
-                                     The smiley's square is see-through here (HeaderSmileyFace.png), so it is
-                                     the header's own blue. -->
-                                <!-- Logo: the S2 mark - the Card Factory smiley (the same image as before,
-                                     unchanged) with a white badge of three bars - and the pre-V1 title (Y1).
-                                     Same 330x84 slot. -->
-                                <Viewbox Canvas.Left="0" Canvas.Top="4" Width="330" Height="84" Stretch="Uniform">
+                  <StackPanel Width="1460">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="236" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="1212" />
+                    </Grid.ColumnDefinitions>
+                    <!-- SDE4 (owner, 4 Dec 2026): the floating control panel - the title, the day (‹ date ›, Today /
+                         Yesterday / Week, the month on request) with Refresh, the pages, Settings, and the store card
+                         that opens the account box. It replaces the header and the date row; the pages sit on the right
+                         exactly as before. Names kept (TeamSectionSegment, RefreshButton, FlooidConnectButton, …) so the
+                         code that drives them is unchanged. -->
+                    <Border x:Name="SidePanel" Grid.Column="0" CornerRadius="22" Padding="12,10,12,12">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#0A5BC0" Offset="0" />
+                                <GradientStop Color="#00418F" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect Color="#00285C" Opacity="0.22" BlurRadius="18" ShadowDepth="5" Direction="270" />
+                        </Border.Effect>
+                        <DockPanel LastChildFill="False">
+                            <!-- Title -->
+                            <Grid DockPanel.Dock="Top" Height="58">
+                                <Viewbox Width="212" Height="54" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center">
                                     <Canvas Width="330" Height="84">
                                         <Image Canvas.Left="4" Canvas.Top="7" Width="70" Height="70" Source="Assets/HeaderSmileyFace.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                         <Ellipse Canvas.Left="48" Canvas.Top="50" Width="27" Height="27" Fill="White" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2.3" />
@@ -465,159 +564,150 @@
                                         </Grid>
                                     </Canvas>
                                 </Viewbox>
+                                <Rectangle Width="9" Height="4" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource CfYellow}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,0,0">
+                                    <Rectangle.RenderTransform><RotateTransform Angle="-25" /></Rectangle.RenderTransform>
+                                </Rectangle>
+                                <Ellipse Width="4" Height="4" Fill="White" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,4,0" />
+                            </Grid>
 
-                                <!-- Stage 6A.32: Branch Performance uses the previously empty header space. -->
-                                <!-- Stage 6B.05: concept FF. No box - two underline tabs. The logo
-                                     above already sets its title over a yellow rule, so this repeats
-                                     the header's own device rather than placing another object in it.
+                            <!-- The day -->
+                            <Border DockPanel.Dock="Top" Margin="0,10,0,0" Padding="10" CornerRadius="16" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="26" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="26" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button Content="‹" FontSize="15" Style="{StaticResource PanelDayButtonStyle}" Background="Transparent" Click="PanelPreviousDay_Click" ToolTip="The day before" />
+                                        <Button Grid.Column="1" Height="30" Background="Transparent" Style="{StaticResource PanelDayButtonStyle}" Click="PeriodDate_Click"
+                                                ToolTip="Choose a single day or a date range">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding PeriodDisplayText}" FontSize="13" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding RangeDayCountText}" FontSize="9.5" Foreground="#D6E4F5" HorizontalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsRangeMode}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Grid.Column="2" Content="›" FontSize="15" Style="{StaticResource PanelDayButtonStyle}" Background="Transparent" Click="PanelNextDay_Click" ToolTip="The day after" />
+                                    </Grid>
+                                    <UniformGrid Columns="3" Margin="0,8,0,0">
+                                        <Button x:Name="PanelTodayButton" Content="Today" Margin="0,0,3,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelToday_Click" />
+                                        <Button x:Name="PanelYesterdayButton" Content="Yesterday" Margin="1.5,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelYesterday_Click" />
+                                        <Button x:Name="PanelWeekButton" Content="Week" Margin="3,0,0,0" Style="{StaticResource PanelDayButtonStyle}" Click="PanelWeek_Click"
+                                                ToolTip="Monday to today" />
+                                    </UniformGrid>
 
-                                     Moved left from 720 to 470. The header was bunched to the right:
-                                     308px of dead space sat between the logo and this control while
-                                     only 40px separated it from the login pill. At 470 with a 190px
-                                     width it clears the logo comfortably and leaves the empty space in
-                                     the middle, where it reads as spacing rather than a gap. Nothing
-                                     else in the header moves. -->
-                                <!-- Stage 6B.08: full names. Width is no longer fixed - the Grid sizes
-                                     to its content, so the labels set the width rather than a number
-                                     guessed here. Left stays at 470, so the block now runs roughly
-                                     470-820 against a 1212 header, putting its middle near the centre
-                                     of the screen without the tabs being centred in the gap or moved
-                                     onto separate lines. The 26px gap between them drops to 20: with
-                                     labels three times longer, the old gap read as a gulf. -->
-                                <!-- Stage 6B.59: header layout B - the tabs
-                                     sit exactly in the centre of the header, between the logo on the left
-                                     and the store details + pill on the right. The Grid spans the full
-                                     1212px with star columns either side, so the pair centres itself
-                                     whatever the label widths; with no Background its empty columns are
-                                     not hit-testable, so the logo and pill stay clickable beneath it. -->
-                                <Grid x:Name="SectionTabControl"
-                                      Canvas.Left="0"
-                                      Canvas.Top="24"
-                                      Width="1212"
-                                      Height="44">
-                                    <!-- Settings (owner, 4 Dec 2026, PB): after the four tabs, set apart by a thin line.
-                                         The first column is fixed where the star column used to put the four
-                                         tabs (centred), so they stay put and Settings sits to their right
-                                         instead of the group sliding left into the logo. -->
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="334" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="20" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="20" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="20" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="12" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="12" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Button x:Name="TeamSectionSegment"
-                                            Grid.Column="1"
-                                            Tag="Active"
-                                            Style="{StaticResource SectionTabButtonStyle}"
-                                            Click="TeamSection_Click"
-                                            ToolTip="Show Team Performance">
-                                        <TextBlock Text="Team Performance" />
-                                    </Button>
-                                    <Button x:Name="BranchSectionSegment"
-                                            Grid.Column="3"
-                                            Style="{StaticResource SectionTabButtonStyle}"
-                                            Click="BranchSection_Click"
-                                            ToolTip="Show Branch Performance">
-                                        <TextBlock Text="Branch Performance" />
-                                    </Button>
-                                    <Button x:Name="ReportsSectionSegment"
-                                            Grid.Column="5"
-                                            Style="{StaticResource SectionTabButtonStyle}"
-                                            Click="ReportsSection_Click"
-                                            ToolTip="Show voids, returns and no sales by person">
-                                        <TextBlock Text="Reports" />
-                                    </Button>
-                                    <!-- Add-on Sales (owner, 16 Nov 2026, concept T1): the fourth header tab. -->
-                                    <Button x:Name="AddOnsSectionSegment"
-                                            Grid.Column="7"
-                                            Style="{StaticResource SectionTabButtonStyle}"
-                                            Click="AddOnsSection_Click"
-                                            ToolTip="Show add-on sales by SKU and by person">
-                                        <TextBlock Text="Add-on Sales" />
-                                    </Button>
-                                    <Border Grid.Column="9" Width="1" Height="18" Margin="0,0,0,5" Background="#4F7DBF" VerticalAlignment="Center" />
-                                    <Button x:Name="SettingsSectionSegment"
-                                            Grid.Column="11"
-                                            Style="{StaticResource SectionTabButtonStyle}"
-                                            Click="SettingsSection_Click"
-                                            ToolTip="Flooid speed, targets, store, printing, lock and updates">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Path Data="M13,10 A3,3 0 1 1 7,10 A3,3 0 1 1 13,10 Z M10,2 L10,4 M10,16 L10,18 M2,10 L4,10 M16,10 L18,10 M4.3,4.3 L5.7,5.7 M14.3,14.3 L15.7,15.7 M4.3,15.7 L5.7,14.3 M14.3,5.7 L15.7,4.3"
-                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.7"
-                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="14" Height="14" Stretch="Uniform"
-                                                  VerticalAlignment="Center" Margin="0,0,6,0" />
-                                            <TextBlock Text="Settings" VerticalAlignment="Center" />
-                                        </StackPanel>
-                                    </Button>
-                                </Grid>
-
-                                <!-- Stage 6A.33: user-approved FLOOID LOGIN cloud/keyhole pill. -->
-                                <!-- Stage 6B.21: store, date and last retrieval, right-aligned into
-                                     the gap ahead of the login pill. Right-aligned so a long outlet
-                                     name grows leftwards into empty space instead of pushing the
-                                     pill. -->
-                                <!-- Stage 6B.59 (layout B): grouped with the pill - 24px from it, as drawn
-                                     - and 250 wide so its box ends clear of the centred tabs. -->
-                                <!-- Owner, 16 Nov 2026 (concept H3): with the fourth tab (Add-on Sales) the
-                                     centred tabs ran into the store name, so the store and "updated" now sit on
-                                     one line under the Connected pill, right edge with the pill's (1206). -->
-                                <StackPanel Canvas.Left="606"
-                                            Canvas.Top="67"
-                                            Width="600">
-                                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <!-- Owner, 4 Dec 2026 (U1 + C4): the store name moved into the pill, so this
-                                         line is just the date and "updated" - short enough to clear the Settings tab. -->
-                                    <!-- Freshness (design 1A): green dot and "updated 12 min ago"; after an hour
-                                         the dot and the words turn amber. -->
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Ellipse Width="7" Height="7" Margin="0,0,5,0" VerticalAlignment="Center">
-                                            <Ellipse.Style>
-                                                <Style TargetType="Ellipse">
-                                                    <Setter Property="Fill" Value="#35C46F" />
-                                                    <Setter Property="Visibility" Value="Visible" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsStale}" Value="True"><Setter Property="Fill" Value="#F5A623" /></DataTrigger>
-                                                        <DataTrigger Binding="{Binding HasUpdateTime}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Ellipse.Style>
-                                        </Ellipse>
-                                        <TextBlock FontFamily="Arial" FontSize="10" VerticalAlignment="Center">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Foreground" Value="#D6E4F5" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsStale}" Value="True">
-                                                            <Setter Property="Foreground" Value="#FFD27A" />
-                                                            <Setter Property="FontWeight" Value="Bold" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                            <Run Text="{Binding SelectedDate, StringFormat='ddd d MMM', Mode=OneWay}" />
-                                            <Run Text="{Binding HeaderUpdatedText, Mode=OneWay}" />
-                                        </TextBlock>
+                                    <!-- The month, opened from "show the month" and left as it was last time. -->
+                                    <StackPanel x:Name="PanelMonth" Visibility="Collapsed" Margin="0,8,0,0">
+                                        <Border Height="1" Background="#26FFFFFF" Margin="0,0,0,6" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="24" />
+                                                <ColumnDefinition Width="24" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="PanelMonthTitle" Foreground="White" FontFamily="Arial" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" />
+                                            <Button Grid.Column="1" Content="‹" FontSize="13" Background="Transparent" Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthBack_Click" />
+                                            <Button Grid.Column="2" Content="›" FontSize="13" Background="Transparent" Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthOn_Click" />
+                                        </Grid>
+                                        <UniformGrid Columns="7" Margin="0,4,0,2" TextBlock.Foreground="#D6E4F5" TextBlock.FontFamily="Arial" TextBlock.FontSize="9" TextBlock.FontWeight="Bold">
+                                            <TextBlock Text="M" HorizontalAlignment="Center" /><TextBlock Text="T" HorizontalAlignment="Center" /><TextBlock Text="W" HorizontalAlignment="Center" />
+                                            <TextBlock Text="T" HorizontalAlignment="Center" /><TextBlock Text="F" HorizontalAlignment="Center" /><TextBlock Text="S" HorizontalAlignment="Center" />
+                                            <TextBlock Text="S" HorizontalAlignment="Center" />
+                                        </UniformGrid>
+                                        <UniformGrid x:Name="PanelMonthDays" Columns="7" />
                                     </StackPanel>
-                                  </StackPanel>
+                                    <Button x:Name="PanelMonthToggle" Content="▾ show the month" FontSize="10" Height="20" Margin="0,6,0,0" Background="Transparent" Foreground="#D6E4F5"
+                                            Style="{StaticResource PanelDayButtonStyle}" Click="PanelMonthToggle_Click" />
+                                    <Button x:Name="RefreshButton" Margin="0,6,0,0" Content="⟳ Refresh" Style="{StaticResource PanelRefreshButtonStyle}"
+                                            Click="GrabFromFlooid_Click" ToolTip="Refresh Team and Branch Performance from Flooid" />
                                 </StackPanel>
+                            </Border>
 
-                                <!-- Stage 6B.27: concept MA. Opens from the pill when signed in, in place
-                                     of reopening the Flooid window, which was not useful once connected.
-                                     A Popup is its own window, so WebView2 airspace cannot affect it. -->
-                                <Popup x:Name="FlooidAccountMenu"
-                                       PlacementTarget="{Binding ElementName=FlooidAccountMenuAnchor}"
-                                       Placement="Bottom"
-                                       HorizontalOffset="-108"
-                                       VerticalOffset="6"
+                            <!-- The pages -->
+                            <StackPanel DockPanel.Dock="Top" Margin="0,12,0,0">
+                                <Button x:Name="TeamSectionSegment" Tag="Active" Style="{StaticResource PanelNavButtonStyle}" Click="TeamSection_Click" ToolTip="Show Team Performance">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource PanelNavIconStyle}" Data="M4,6 A3,3 0 1 1 10,6 A3,3 0 1 1 4,6 Z M11.5,7 A2.5,2.5 0 1 1 16.5,7 A2.5,2.5 0 1 1 11.5,7 Z M1.5,17 C1.5,11.5 12.5,11.5 12.5,17 M13,11.2 C16.5,11 18.5,13 18.5,16" />
+                                        <TextBlock Text="Team Performance" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="BranchSectionSegment" Style="{StaticResource PanelNavButtonStyle}" Click="BranchSection_Click" ToolTip="Show Branch Performance">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource PanelNavIconStyle}" Data="M3,9 L10,3 L17,9 L17,17 L3,17 Z M8,17 L8,12 L12,12 L12,17" />
+                                        <TextBlock Text="Branch Performance" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="ReportsSectionSegment" Style="{StaticResource PanelNavButtonStyle}" Click="ReportsSection_Click" ToolTip="Show voids, returns and no sales by person">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource PanelNavIconStyle}" Data="M5,2 L12,2 L16,6 L16,18 L5,18 Z M8,10 L13,10 M8,14 L13,14" />
+                                        <TextBlock Text="Reports" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="AddOnsSectionSegment" Style="{StaticResource PanelNavButtonStyle}" Click="AddOnsSection_Click" ToolTip="Show add-on sales by SKU and by person">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource PanelNavIconStyle}" Data="M3,7 L17,7 L16,18 L4,18 Z M7,7 C7,2 13,2 13,7" />
+                                        <TextBlock Text="Add-on Sales" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Store card: signed in it shows the store (C4); click for the account box (K1). -->
+                            <Button x:Name="FlooidConnectButton" DockPanel.Dock="Bottom" Margin="0,4,0,0" Height="50" Cursor="Hand"
+                                    ToolTip="{Binding FlooidStatusText}" Click="FlooidConnect_Click">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="FlooidPill" Background="White" CornerRadius="14" Padding="12,0,10,0">
+                                            <Grid VerticalAlignment="Center">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/></Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                                <Ellipse x:Name="FlooidTemplateVersionDot" Width="8" Height="8" Fill="#8A99AD" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                <TextBlock x:Name="FlooidConnectText" Grid.Column="1" Text="CONNECT" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                <Path x:Name="FlooidConnectArrow" Grid.Column="2" Data="M2,8 L16,8 M11,3 L16,8 L11,13" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="12" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="FlooidCardSubText" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,3,0,0" FontFamily="Arial" FontSize="10" Foreground="{StaticResource CfMuted}" Text="Sign in to Flooid" TextTrimming="CharacterEllipsis"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="FlooidPill" Property="Background" Value="#FFF8D8"/></Trigger>
+                                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="FlooidPill" Property="Background" Value="#FFF0A8"/></Trigger>
+                                            <Trigger Property="Tag" Value="Good">
+                                                <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="#35C46F"/>
+                                                <Setter TargetName="FlooidConnectText" Property="Text" Value="{Binding HeaderPillText}"/>
+                                                <Setter TargetName="FlooidConnectArrow" Property="Data" Value="M3,6 L8,11 L13,6"/>
+                                                <Setter TargetName="FlooidConnectArrow" Property="Width" Value="10"/>
+                                                <Setter TargetName="FlooidCardSubText" Property="Text" Value="{Binding PanelStoreSubText}"/>
+                                            </Trigger>
+                                            <Trigger Property="Tag" Value="Working">
+                                                <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="{StaticResource CfYellow}"/>
+                                                <Setter TargetName="FlooidTemplateVersionDot" Property="Stroke" Value="{StaticResource CfDeepBlue}"/>
+                                                <Setter TargetName="FlooidTemplateVersionDot" Property="StrokeThickness" Value="1.5"/>
+                                                <Setter TargetName="FlooidCardSubText" Property="Text" Value="Signing in…"/>
+                                            </Trigger>
+                                            <Trigger Property="Tag" Value="Bad"><Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="#FF6B73"/></Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button x:Name="SettingsSectionSegment" DockPanel.Dock="Bottom" Style="{StaticResource PanelNavButtonStyle}" Click="SettingsSection_Click"
+                                    ToolTip="Flooid speed, targets, store, printing, lock and updates">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource PanelNavIconStyle}" Data="M13,10 A3,3 0 1 1 7,10 A3,3 0 1 1 13,10 Z M10,2 L10,4 M10,16 L10,18 M2,10 L4,10 M16,10 L18,10 M4.3,4.3 L5.7,5.7 M14.3,14.3 L15.7,15.7 M4.3,15.7 L5.7,14.3 M14.3,5.7 L15.7,4.3" />
+                                    <TextBlock Text="Settings" />
+                                </StackPanel>
+                            </Button>
+                            <Popup x:Name="FlooidAccountMenu"
+                                       PlacementTarget="{Binding ElementName=FlooidConnectButton}"
+                                       Placement="Right"
+                                       HorizontalOffset="16"
+                                       VerticalOffset="-250"
                                        StaysOpen="False"
                                        AllowsTransparency="True">
                                     <Popup.Resources>
@@ -730,163 +820,15 @@
                                         </StackPanel>
                                     </Border>
                                 </Popup>
+                        </DockPanel>
+                    </Border>
 
-                                <!-- Stage 6B.27: compact, as drawn in the account menu mockup. Was
-                                     196x48, which read as bulky next to the text tabs and the store
-                                     line. Right edge held at 1206 and vertical centre held at 45, so
-                                     it shrinks in place and nothing else in the header moves. -->
-                                <!-- The account box opens from where the pill always used to be, so it stays put
-                                     now that the pill's width follows the store name. -->
-                                <Border x:Name="FlooidAccountMenuAnchor" Canvas.Left="1034" Canvas.Top="27" Width="172" Height="36"
-                                        IsHitTestVisible="False" />
-                                <!-- C4 (owner, 4 Dec 2026): right edge fixed at 1206, width follows the text -
-                                     at least the old 172, at most 200 so it never reaches the Settings tab. -->
-                                <Button x:Name="FlooidConnectButton"
-                                        Canvas.Right="6"
-                                        Canvas.Top="27"
-                                        MinWidth="172"
-                                        MaxWidth="200"
-                                        Height="36"
-                                        Padding="0"
-                                        Background="Transparent"
-                                        BorderThickness="0"
-                                        Cursor="Hand"
-                                        ToolTip="{Binding FlooidStatusText}"
-                                        Click="FlooidConnect_Click">
-                                    <!-- Stage 6A.95: concept K. Blue fill with a
-                                         yellow edge is the pairing the section headers already use, so the button
-                                         reads as part of the app rather than a badge on it. The box is unchanged -
-                                         same 196x48 at the same place on the canvas - so nothing else in the header
-                                         moves; only the contents differ.
-
-                                         The cloud-and-keyhole artwork is gone. It was approved at Stage 6A.33, but
-                                         it was drawn in CfBlue and would have disappeared into a blue fill, and the
-                                         status dot it carried in its corner now stands on its own. The two Path
-                                         geometries are recoverable from git history if it is ever wanted back.
-
-                                         Dot colours are lifted for a blue background: the greys and greens used on
-                                         the old white pill go muddy here. -->
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <!-- Stage 6B.62: option 1 from the pill concepts - white with navy text and
-                                                 the yellow border, so it stands out on the navy header (6B.60). The grey
-                                                 dot is darker (#8A99AD) to read on white, and the yellow "signing in"
-                                                 dot gets a thin navy ring for the same reason. -->
-                                            <Border x:Name="FlooidPill" Background="White" BorderBrush="{StaticResource CfYellow}" BorderThickness="2" CornerRadius="18">
-                                                <Grid Margin="13,0,11,0">
-                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
-                                                    <Ellipse x:Name="FlooidTemplateVersionDot" Grid.Column="0" Width="9" Height="9" Fill="#8A99AD" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                                    <TextBlock x:Name="FlooidConnectText" Grid.Column="1" Text="CONNECT" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                                    <Path x:Name="FlooidConnectArrow" Grid.Column="2" Data="M2,8 L16,8 M11,3 L16,8 L11,13" Stroke="{StaticResource CfDeepBlue}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="16" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Grid>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="FlooidPill" Property="Background" Value="#FFF8D8"/></Trigger>
-                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="FlooidPill" Property="Background" Value="#FFF0A8"/></Trigger>
-                                                <!-- Signed in: green dot, the label says so, and the arrow goes - there is
-                                                     nothing to go to. The button stays clickable on purpose: reopening the
-                                                     window is still the only way to force a fresh sign-in when Flooid has
-                                                     timed the session out. -->
-                                                <Trigger Property="Tag" Value="Good">
-                                                    <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="#35C46F"/>
-                                                    <!-- C4: the store's name, and a small ▾ for the account box. -->
-                                                    <Setter TargetName="FlooidConnectText" Property="Text" Value="{Binding HeaderPillText}"/>
-                                                    <Setter TargetName="FlooidConnectText" Property="FontSize" Value="11.5"/>
-                                                    <Setter TargetName="FlooidConnectArrow" Property="Data" Value="M3,6 L8,11 L13,6"/>
-                                                    <Setter TargetName="FlooidConnectArrow" Property="Width" Value="10"/>
-                                                </Trigger>
-                                                <Trigger Property="Tag" Value="Working">
-                                                    <Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="{StaticResource CfYellow}"/>
-                                                    <Setter TargetName="FlooidTemplateVersionDot" Property="Stroke" Value="{StaticResource CfDeepBlue}"/>
-                                                    <Setter TargetName="FlooidTemplateVersionDot" Property="StrokeThickness" Value="1.5"/>
-                                                </Trigger>
-                                                <Trigger Property="Tag" Value="Bad"><Setter TargetName="FlooidTemplateVersionDot" Property="Fill" Value="#FF6B73"/></Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                               </Button>
-                            </Canvas>
-                        </Border>
-
+                  <Border Grid.Column="2" Background="White" CornerRadius="22" Padding="0,2,0,12">
+                    <StackPanel Width="1212">
                         <!-- Stage 6A.30: the mode toggle stays left; adaptive Period is right-aligned with the target cards. -->
-                        <Grid x:Name="HistoricalTargetRow" Height="30" Margin="18,6,18,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-
-                            <!-- Stage 6B.10: the mode toggle moved down into the targets row. This
-                                 row had TARGET and the toggle on the left, Refresh and PERIOD on the
-                                 right, and roughly 560px of nothing between them; the toggle now uses
-                                 space that was already there and the row loses nothing but dead air. -->
-
-                            <StackPanel Grid.Column="2"
-                                        Orientation="Horizontal"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center">
-                                <!-- Stage 6B.70 (P1): the date as a card like the targets - white, the
-                                     CfLine edge and a pale-blue label segment - instead of a pale-yellow
-                                     pill with PERIOD floating beside it. The row is 30px tall, so the
-                                     label sits at the left rather than on top. Yellow stays for Refresh. -->
-                                <Border Height="30"
-                                        Background="White"
-                                        BorderBrush="{StaticResource CfLine}"
-                                        BorderThickness="1"
-                                        CornerRadius="10"
-                                        Padding="0,1,0,1">
-                                    <!-- K1: one button. It opens the calendar, where Single day or Date range
-                                         is chosen. Shows "Thu 24/09/2026", or a range with its day count. -->
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border Background="{StaticResource CfBlueSoft}" CornerRadius="9,0,0,9" Margin="0,-1,8,-1" Padding="10,0">
-                                            <TextBlock Text="{Binding PeriodLabel}" VerticalAlignment="Center" Foreground="{StaticResource CfBlue}"
-                                                       FontFamily="Arial" FontSize="9.5" FontWeight="Bold" />
-                                        </Border>
-                                        <Button MinWidth="145"
-                                                Height="26"
-                                                Padding="8,0"
-                                                Style="{StaticResource ThemedPeriodDateButtonStyle}"
-                                                Click="PeriodDate_Click"
-                                                ToolTip="Choose a single day or a date range">
-                                            <TextBlock Text="{Binding PeriodDisplayText}"
-                                                       FontFamily="Arial"
-                                                       FontSize="11.5"
-                                                       FontWeight="SemiBold"
-                                                       Foreground="{StaticResource CfDeepBlue}"
-                                                       VerticalAlignment="Center" />
-                                        </Button>
-                                        <TextBlock Text="{Binding RangeDayCountText}"
-                                                   VerticalAlignment="Center"
-                                                   Foreground="{StaticResource CfMuted}"
-                                                   FontFamily="Arial"
-                                                   FontSize="9.5"
-                                                   FontWeight="Bold"
-                                                   Margin="2,0,6,0">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsRangeMode}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <!-- R1 (owner, 14 Oct): Refresh is the yellow end of the date card -
-                                             day, date, then the action, one unit - so it reads as "pull
-                                             this date". On Reports it reads "Generate reports" with a report
-                                             mark (Tag="Reports") and pulls only the Reports reports; see
-                                             SetBranchPerformanceView. Stage 6B.01: one Refresh for all sections. -->
-                                        <Button x:Name="RefreshButton"
-                                                Content="Refresh"
-                                                Style="{StaticResource DateCardActionButtonStyle}"
-                                                Height="30"
-                                                Margin="0,-1,0,-1"
-                                                Click="GrabFromFlooid_Click"
-                                                ToolTip="Refresh Team and Branch Performance from Flooid" />
-                                    </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </Grid>
+                        <!-- The date and Refresh moved into the side panel (SDE4, 4 Dec 2026). The row stays, empty and
+                             0px tall, because the team-row compaction in code still sets its margin. -->
+                        <Grid x:Name="HistoricalTargetRow" Height="0" Margin="18,6,18,0" />
 
                         <!-- L3: the target inputs moved down into the Targets section, beside their
                              results, and Day / Range into the calendar (K1). The row is kept, collapsed,
@@ -2315,7 +2257,7 @@
                                                             </Border>
                                                         </Grid>
                                                     </Border>
-                                                    <TextBlock Text="Safe waits a little longer at each step - use it if a slow till keeps failing to pull. Signing out, changing store and PeopleHub are on the store pill in the header."
+                                                    <TextBlock Text="Safe waits a little longer at each step - use it if a slow till keeps failing to pull. Signing out, changing store and PeopleHub are on the store card at the bottom of the side panel."
                                                                Style="{StaticResource SettingsRowNoteStyle}" Margin="0,12,0,0"/>
                                                 </StackPanel>
 
@@ -2683,6 +2625,10 @@
                               Margin="28,12,0,0"
                               HorizontalAlignment="Stretch"
                               Visibility="Visible" />
+
+                    </StackPanel>
+                  </Border>
+                  </Grid>
 
                         <!-- Close the day footer (owner, 4 Dec 2026, concept L1): edge to edge along the bottom of the
                              window on every tab - the negative margins reach past CalculatorView's padding, and the

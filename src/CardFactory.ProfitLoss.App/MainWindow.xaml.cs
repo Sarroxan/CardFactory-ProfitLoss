@@ -68,6 +68,7 @@ public partial class MainWindow : Window
             viewModel.PropertyChanged += ViewModel_PropertyChanged;
             viewModel.Notice += (_, text) => ShowNotice(text);
         }
+        Loaded += (_, _) => UpdatePanelDay();   // SDE4: the side panel's day buttons and month
     }
 
     // Deep check 1: every SetStatus used to land in a property nothing on screen showed.
@@ -114,6 +115,9 @@ public partial class MainWindow : Window
     {
         if (e.PropertyName == nameof(MainViewModel.HasTopPerformers)) UpdateTeamSpacer();
         ByHour_ViewModelChanged(e.PropertyName);
+        if (e.PropertyName is nameof(MainViewModel.SelectedDate) or nameof(MainViewModel.RangeStartDate)
+            or nameof(MainViewModel.HistoricalTargetMode))
+            UpdatePanelDay();
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e) => WindowAppearance.PreferRoundedCorners(this);
@@ -171,7 +175,7 @@ public partial class MainWindow : Window
         if (WindowState == WindowState.Maximized) return;
 
         CalculatorView.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        var contentWidth = CalculatorView.DesiredSize.Width > 1 ? CalculatorView.DesiredSize.Width : 1220.0;
+        var contentWidth = CalculatorView.DesiredSize.Width > 1 ? CalculatorView.DesiredSize.Width : 1468.0;
         var scale = Math.Max(0.1, (Width - 2) / contentWidth);
 
         _oneRowWindowHeight = Height;
@@ -276,7 +280,7 @@ public partial class MainWindow : Window
         // page-level scrolling or non-uniform stretching.
         const double chromeHeight = 34.0;
         const double workAreaMargin = 12.0;
-        const double fallbackContentWidth = 1220.0;
+        const double fallbackContentWidth = 1468.0;   // SDE4: side panel + pages
         const double fallbackContentHeight = 765.0;
         const double maximumUpscale = 1.00;
         const double preferredScaleFactor = 0.97;
@@ -767,9 +771,16 @@ public partial class MainWindow : Window
             viewModel.SelectedDate = dialog.SelectedDate;
         }
 
-        // Owner, 3 Dec 2026: a new date pulls its figures straight away - the same as pressing
-        // Refresh (or Generate reports on Reports) - when signed in and nothing is already pulling.
-        // Signed out or busy: as before, press the button when ready.
+        await PullNewPeriodAsync(before);
+    }
+
+    // Owner, 3 Dec 2026: a new date pulls its figures straight away - the same as pressing
+    // Refresh (or Generate reports on Reports) - when signed in and nothing is already pulling.
+    // Signed out or busy: as before, press the button when ready. Also used by the side panel's
+    // day buttons (SDE4).
+    private async Task PullNewPeriodAsync((string HistoricalTargetMode, DateTime?, DateTime?) before)
+    {
+        if (DataContext is not MainViewModel viewModel) return;
         var after = (viewModel.HistoricalTargetMode, viewModel.RangeStartDate?.Date, viewModel.SelectedDate?.Date);
         if (after == before) return;
         _ = FillBudgetFromPeopleHubAsync();   // the new date's Budget Sales, even without a Flooid pull
