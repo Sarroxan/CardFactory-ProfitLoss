@@ -14,4 +14,11 @@ public partial class CardFactoryMark : UserControl
         get => FactoryText.Foreground;
         set => FactoryText.Foreground = value;
     }
+
+    /// <summary>Whether the little confetti across the name shows (on by default; off in the side panel's title, owner 4 Dec 2026).</summary>
+    public bool ShowConfetti
+    {
+        get => MarkConfetti.Visibility == System.Windows.Visibility.Visible;
+        set => MarkConfetti.Visibility = value ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+    }
 }

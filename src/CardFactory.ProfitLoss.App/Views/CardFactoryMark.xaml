@@ -28,26 +28,28 @@
                                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,1,0,0" />
                 </Grid>
             </Canvas>
-            <!-- Confetti trailing behind the card, and drifting across "Factory". -->
-            <Rectangle Canvas.Left="0" Canvas.Top="9.5" Width="2.9" Height="1.7" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
-                <Rectangle.RenderTransform><RotateTransform Angle="-35" /></Rectangle.RenderTransform>
-            </Rectangle>
-            <Ellipse Canvas.Left="4" Canvas.Top="7" Width="2" Height="2" Fill="White" />
-            <Rectangle Canvas.Left="47" Canvas.Top="11.5" Width="3.4" Height="2" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
-                <Rectangle.RenderTransform><RotateTransform Angle="24" /></Rectangle.RenderTransform>
-            </Rectangle>
-            <Ellipse Canvas.Left="54.7" Canvas.Top="7.8" Width="2.6" Height="2.6" Fill="White" />
-            <Rectangle Canvas.Left="65" Canvas.Top="12.5" Width="2.6" Height="1.5" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
-                <Rectangle.RenderTransform><RotateTransform Angle="-10" /></Rectangle.RenderTransform>
-            </Rectangle>
-            <Ellipse Canvas.Left="72.8" Canvas.Top="7.7" Width="2.4" Height="2.4" Fill="#E3ECF7" />
-            <Rectangle Canvas.Left="83" Canvas.Top="11.5" Width="3.1" Height="1.8" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
-                <Rectangle.RenderTransform><RotateTransform Angle="26" /></Rectangle.RenderTransform>
-            </Rectangle>
-            <Ellipse Canvas.Left="90.9" Canvas.Top="8" Width="2.2" Height="2.2" Fill="White" />
-            <Rectangle Canvas.Left="100" Canvas.Top="12" Width="2.4" Height="1.4" RadiusX="0.5" RadiusY="0.5" Fill="#FFC907">
-                <Rectangle.RenderTransform><RotateTransform Angle="25" /></Rectangle.RenderTransform>
-            </Rectangle>
+            <!-- Confetti trailing behind the card, and drifting across "Factory" (hidden where ShowConfetti is off). -->
+            <Canvas x:Name="MarkConfetti">
+                <Rectangle Canvas.Left="0" Canvas.Top="9.5" Width="2.9" Height="1.7" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
+                    <Rectangle.RenderTransform><RotateTransform Angle="-35" /></Rectangle.RenderTransform>
+                </Rectangle>
+                <Ellipse Canvas.Left="4" Canvas.Top="7" Width="2" Height="2" Fill="White" />
+                <Rectangle Canvas.Left="47" Canvas.Top="11.5" Width="3.4" Height="2" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
+                    <Rectangle.RenderTransform><RotateTransform Angle="24" /></Rectangle.RenderTransform>
+                </Rectangle>
+                <Ellipse Canvas.Left="54.7" Canvas.Top="7.8" Width="2.6" Height="2.6" Fill="White" />
+                <Rectangle Canvas.Left="65" Canvas.Top="12.5" Width="2.6" Height="1.5" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
+                    <Rectangle.RenderTransform><RotateTransform Angle="-10" /></Rectangle.RenderTransform>
+                </Rectangle>
+                <Ellipse Canvas.Left="72.8" Canvas.Top="7.7" Width="2.4" Height="2.4" Fill="#E3ECF7" />
+                <Rectangle Canvas.Left="83" Canvas.Top="11.5" Width="3.1" Height="1.8" RadiusX="0.6" RadiusY="0.6" Fill="#FFC907">
+                    <Rectangle.RenderTransform><RotateTransform Angle="26" /></Rectangle.RenderTransform>
+                </Rectangle>
+                <Ellipse Canvas.Left="90.9" Canvas.Top="8" Width="2.2" Height="2.2" Fill="White" />
+                <Rectangle Canvas.Left="100" Canvas.Top="12" Width="2.4" Height="1.4" RadiusX="0.5" RadiusY="0.5" Fill="#FFC907">
+                    <Rectangle.RenderTransform><RotateTransform Angle="25" /></Rectangle.RenderTransform>
+                </Rectangle>
+            </Canvas>
         </Canvas>
         <TextBlock x:Name="FactoryText" Canvas.Left="47" Canvas.Top="12" Text="Factory" FontFamily="{StaticResource CfLogoSmallFont}"
                    FontSize="14" Foreground="White" />
