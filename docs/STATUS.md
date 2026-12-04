@@ -10,6 +10,12 @@ or released without the owner's say-so. A push to `main` starts a build.
 
 
 
+
+## On branch `next-features` (owner, 4 Dec 2026) - not built or released yet
+
+| Change | State |
+|---|---|
+| "Close the day" bar (concept Q1, owner 4 Dec 01:45): the Team view's spare slot at the bottom (CalculateSpacer, now a Grid, still the same height) holds a navy 40px bar - the day in one line (date · Sales · ABV · AUB · P&L, bound to the totals) and Print Daily Briefing (pulls the day, then prints straight away with the saved print settings - DailyBriefingPreviewWindow.DoStraightAway = Print), Team Scorecard, PDF (SavePdf straight away). Problems leave the preview open with the message. | Written, not built |
 ## Released - v1.2.4 (4 Dec 2026, owner's say-so: "Release all"), from branch `next-features`
 
 | Change | State |

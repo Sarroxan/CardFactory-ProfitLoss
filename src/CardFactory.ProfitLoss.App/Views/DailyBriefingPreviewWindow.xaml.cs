@@ -54,6 +54,13 @@ public partial class DailyBriefingPreviewWindow : Window
 
     public string? Outcome { get; private set; }
 
+    /// <summary>Close the day (owner, 4 Dec 2026, concept Q1): print with the saved settings, or
+    /// save as a PDF, as soon as the sheet is showing - one press from the main screen. A problem
+    /// (no printer, say) leaves the preview open with the message, as pressing Print would.</summary>
+    public enum StraightAway { Nothing, Print, SavePdf }
+
+    public StraightAway DoStraightAway { get; init; }
+
     public DailyBriefingPreviewWindow(DailyBriefingSheet.Data data)
         : this($"Daily Briefing · {data.Date:ddd dd/MM/yyyy}", $"Daily Briefing for {data.Date:dd/MM/yyyy}",
                $"Daily Briefing {data.Date:dd-MM-yyyy}", PageOrientation.Landscape,
@@ -89,7 +96,14 @@ public partial class DailyBriefingPreviewWindow : Window
         Height = Math.Min(Math.Round(area.Height * 0.9), 1100);
         _printChoices = PrintSettings.Load();
         ShowPrintChoices();
-        Loaded += (_, _) => ShowPage(0);
+        Loaded += (_, _) =>
+        {
+            ShowPage(0);
+            if (DoStraightAway == StraightAway.Print)
+                Dispatcher.InvokeAsync(() => PrintWith(_printChoices, firstPageOnly: false), System.Windows.Threading.DispatcherPriority.Background);
+            else if (DoStraightAway == StraightAway.SavePdf)
+                Dispatcher.InvokeAsync(() => SavePdf_Click(this, new RoutedEventArgs()), System.Windows.Threading.DispatcherPriority.Background);
+        };
         PreviewKeyDown += Window_PreviewKeyDown;
     }
 

@@ -706,7 +706,7 @@ public partial class MainWindow : Window
         if (PerformanceSummarySection is not null)
             PerformanceSummarySection.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;
         if (CalculateSpacer is not null)
-            CalculateSpacer.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Hidden;
+            CalculateSpacer.Visibility = otherThanTeam ? Visibility.Collapsed : Visibility.Visible;   // holds Close the day (Q1)
 
         // Generate reports (concept B): the same button, renamed on Reports, with a report
         // mark in place of the refresh arrows. It pulls only what Reports shows.
@@ -1346,10 +1346,19 @@ public partial class MainWindow : Window
         await ExportDailyBriefingAsync();
     }
 
+    // Close the day (owner, 4 Dec 2026, concept Q1): the bar under Targets.
+    private async void CloseDayPrint_Click(object sender, RoutedEventArgs e) =>
+        await ExportDailyBriefingAsync(DailyBriefingPreviewWindow.StraightAway.Print);
+
+    private async void CloseDayPdf_Click(object sender, RoutedEventArgs e) =>
+        await ExportDailyBriefingAsync(DailyBriefingPreviewWindow.StraightAway.SavePdf);
+
+    private void CloseDayScorecard_Click(object sender, RoutedEventArgs e) => ExportReport_Click(sender, e);
+
     // Pulls every report the sheet uses - Team, Gift Cards, Branch (hourly), and Staff
     // Discounts - for the chosen day, then shows the sheet filled in. Not signed in: sign in
     // first, and the export carries on by itself afterwards, as Refresh does.
-    private async Task ExportDailyBriefingAsync()
+    private async Task ExportDailyBriefingAsync(DailyBriefingPreviewWindow.StraightAway straightAway = DailyBriefingPreviewWindow.StraightAway.Nothing)
     {
         if (_flooidGrabBusy || DataContext is not MainViewModel viewModel) return;
         if (viewModel.IsRangeMode)
@@ -1377,7 +1386,7 @@ public partial class MainWindow : Window
         try
         {
             var data = DailyBriefingSheet.FromViewModel(viewModel, TrackedAddOns);
-            var preview = new DailyBriefingPreviewWindow(data) { Owner = this };
+            var preview = new DailyBriefingPreviewWindow(data) { Owner = this, DoStraightAway = straightAway };
             preview.ShowDialog();
             var missing = DailyBriefingPreviewWindow.Missing(data);
             viewModel.SetStatus(preview.Outcome is null
