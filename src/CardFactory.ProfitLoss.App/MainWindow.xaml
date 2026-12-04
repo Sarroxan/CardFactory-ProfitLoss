@@ -2395,51 +2395,122 @@
                                                 </Grid>
                                             </Grid>
 
-                                            <!-- Gift Cards use the same large table area. -->
+                                            <!-- Gift Cards as cards (owner, 4 Dec 2026, concept K1 in GIFT2.png): each gift card sold drawn as the app's own card for
+                                                 its kind - gaming, shopping, food & drink, entertainment, or ours - worked out from words in Flooid's item name
+                                                 (BranchGiftCardRowViewModel.Kind). Never a brand's logo or card design: the brand's name in plain text only.
+                                                 Same rows and figures as the list it replaces. -->
                                             <Grid x:Name="BranchGiftCardsPanel" Grid.Row="2" Margin="12,0,12,10" Visibility="Hidden">
                                                 <Grid.RowDefinitions>
-                                                    <RowDefinition Height="29"/>
-                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="32" />
+                                                    <RowDefinition Height="*" />
                                                 </Grid.RowDefinitions>
-                                                <Border Grid.Row="0" Background="{StaticResource CfBlueSoft}" BorderBrush="{StaticResource CfLine}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="136"/><ColumnDefinition Width="168"/><ColumnDefinition Width="352"/>
-                                                            <ColumnDefinition Width="200"/><ColumnDefinition Width="76"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <TextBlock Grid.Column="0" Text="GIFT CARD QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="1" Text="GIFT CARD SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="2" Text="CARD / ITEM" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="3" Text="OPERATOR" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-                                                    </Grid>
-                                                </Border>
-                                                <Border Grid.Row="1" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1" CornerRadius="0,0,8,8" ClipToBounds="True">
-                                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
-                                                        <ScrollViewer.Resources>
-                                                            <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}"/>
-                                                        </ScrollViewer.Resources>
-                                                        <ItemsControl ItemsSource="{Binding BranchGiftCards}">
-                                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                                                            <ItemsControl.ItemTemplate>
-                                                                <DataTemplate>
-                                                                    <Border Height="38" Background="White" BorderBrush="{StaticResource CfLineSoft}" BorderThickness="0,0,0,1">
-                                                                        <Grid>
-                                                                            <Grid.ColumnDefinitions>
-                                                                                <ColumnDefinition Width="136"/><ColumnDefinition Width="168"/><ColumnDefinition Width="352"/>
-                                                                                <ColumnDefinition Width="200"/><ColumnDefinition Width="76"/>
-                                                                            </Grid.ColumnDefinitions>
-                                                                            <TextBlock Grid.Column="0" Text="{Binding Quantity}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                            <TextBlock Grid.Column="1" Text="{Binding Sales, StringFormat=£{0:N2}}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                            <TextBlock Grid.Column="2" Text="{Binding Item}" Style="{StaticResource BranchMetricTextStyle}" TextTrimming="CharacterEllipsis"/>
-                                                                            <TextBlock Grid.Column="3" Text="{Binding OperatorName}" Style="{StaticResource BranchMetricTextStyle}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Gift cards sold" FontFamily="{StaticResource CfTitleFont}" FontSize="19" Foreground="{StaticResource CfDeepBlue}" VerticalAlignment="Center" />
+                                                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource CfInk}">
+                                                    <Run Text="{Binding BranchGiftCardQuantity, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding BranchGiftCardSales, Mode=OneWay, StringFormat=£{0:N2}}" />
+                                                    <Run Text="  in the sales, taken out of the team's counted sales" FontWeight="Normal" FontSize="10.5" Foreground="{StaticResource CfMuted}" />
+                                                </TextBlock>
+                                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                    <ScrollViewer.Resources>
+                                                        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}"/>
+                                                    </ScrollViewer.Resources>
+                                                    <ItemsControl ItemsSource="{Binding BranchGiftCards}">
+                                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border Width="300" Margin="0,0,10,10" Padding="12" Background="White" BorderBrush="#DCE5F0" BorderThickness="1" CornerRadius="16">
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsEmpty}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="124" />
+                                                                            <ColumnDefinition Width="*" />
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <!-- The card: the app's own drawing for the kind. -->
+                                                                        <Grid Width="124" Height="78">
+                                                                            <Border CornerRadius="10" IsHitTestVisible="False">
+                                                                                <Border.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="3" Opacity="0.25" Color="#00285C" Direction="270" /></Border.Effect>
+                                                                                <Border.Style>
+                                                                                    <Style TargetType="Border">
+                                                                                        <Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#0A5BC0" Offset="0" /><GradientStop Color="#00418F" Offset="1" /></LinearGradientBrush></Setter.Value></Setter>
+                                                                                        <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Kind}" Value="Gaming"><Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#2B2F6B" Offset="0" /><GradientStop Color="#141738" Offset="1" /></LinearGradientBrush></Setter.Value></Setter></DataTrigger>
+                                                                                <DataTrigger Binding="{Binding Kind}" Value="Shopping"><Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#2E7D5B" Offset="0" /><GradientStop Color="#164A35" Offset="1" /></LinearGradientBrush></Setter.Value></Setter></DataTrigger>
+                                                                                <DataTrigger Binding="{Binding Kind}" Value="Food"><Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#8A4B2A" Offset="0" /><GradientStop Color="#4E2814" Offset="1" /></LinearGradientBrush></Setter.Value></Setter></DataTrigger>
+                                                                                <DataTrigger Binding="{Binding Kind}" Value="Entertainment"><Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#7A2E6E" Offset="0" /><GradientStop Color="#3E1238" Offset="1" /></LinearGradientBrush></Setter.Value></Setter></DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </Border.Style>
+                                                                            </Border>
+                                                                            <Canvas ClipToBounds="True">
+                                                                                <Ellipse Canvas.Left="80" Canvas.Top="-18" Width="62" Height="62" Opacity="0.25">
+                                                                                    <Ellipse.Style>
+                                                                                        <Style TargetType="Ellipse">
+                                                                                            <Setter Property="Fill" Value="#FFC907" />
+                                                                                            <Style.Triggers>
+                                                                                                <DataTrigger Binding="{Binding Kind}" Value="Gaming"><Setter Property="Fill" Value="#8FA2FF" /></DataTrigger>
+                                                                                                <DataTrigger Binding="{Binding Kind}" Value="Shopping"><Setter Property="Fill" Value="#9FE0B8" /></DataTrigger>
+                                                                                                <DataTrigger Binding="{Binding Kind}" Value="Food"><Setter Property="Fill" Value="#F3C9A8" /></DataTrigger>
+                                                                                                <DataTrigger Binding="{Binding Kind}" Value="Entertainment"><Setter Property="Fill" Value="#F0A8E0" /></DataTrigger>
+                                                                                            </Style.Triggers>
+                                                                                        </Style>
+                                                                                    </Ellipse.Style>
+                                                                                </Ellipse>
+                                                                            </Canvas>
+                                                                            <Grid Margin="8,6,8,5">
+                                                                                <TextBlock Text="{Binding KindLabel}" FontFamily="Arial" FontSize="8.5" FontWeight="Bold" VerticalAlignment="Top">
+                                                                                    <TextBlock.Style>
+                                                                                        <Style TargetType="TextBlock">
+                                                                                            <Setter Property="Foreground" Value="#FFC907" />
+                                                                                            <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding Kind}" Value="Gaming"><Setter Property="Foreground" Value="#8FA2FF" /></DataTrigger>
+                                                                                            <DataTrigger Binding="{Binding Kind}" Value="Shopping"><Setter Property="Foreground" Value="#9FE0B8" /></DataTrigger>
+                                                                                            <DataTrigger Binding="{Binding Kind}" Value="Food"><Setter Property="Foreground" Value="#F3C9A8" /></DataTrigger>
+                                                                                            <DataTrigger Binding="{Binding Kind}" Value="Entertainment"><Setter Property="Foreground" Value="#F0A8E0" /></DataTrigger>
+                                                                                            </Style.Triggers>
+                                                                                        </Style>
+                                                                                    </TextBlock.Style>
+                                                                                </TextBlock>
+                                                                                <TextBlock Text="{Binding KindIcon}" FontSize="16" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                                                                                <StackPanel VerticalAlignment="Bottom">
+                                                                                    <TextBlock Text="{Binding Brand}" FontFamily="Arial" FontSize="11.5" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                                                                                    <TextBlock Text="{Binding CardValue}" FontFamily="{StaticResource CfTitleFont}" FontSize="19" Foreground="White" Margin="0,-2,0,0" />
+                                                                                </StackPanel>
+                                                                            </Grid>
                                                                         </Grid>
-                                                                    </Border>
-                                                                </DataTemplate>
-                                                            </ItemsControl.ItemTemplate>
-                                                        </ItemsControl>
-                                                    </ScrollViewer>
-                                                </Border>
+                                                                        <!-- What it was, who sold it, how many and how much. -->
+                                                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                                            <TextBlock Text="{Binding Item}" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="{StaticResource CfInk}" TextWrapping="Wrap" MaxHeight="32" TextTrimming="CharacterEllipsis" />
+                                                                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                                                <Border Width="22" Height="22" CornerRadius="11" Background="#D9E6F7">
+                                                                                    <TextBlock Text="{Binding OperatorInitials}" FontFamily="Arial" FontSize="9" FontWeight="Bold" Foreground="{StaticResource CfDeepBlue}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                                </Border>
+                                                                                <TextBlock Text="{Binding OperatorName}" FontFamily="Arial" FontSize="11.5" Foreground="{StaticResource CfInk}" VerticalAlignment="Center" Margin="6,0,0,0" MaxWidth="110" TextTrimming="CharacterEllipsis" />
+                                                                            </StackPanel>
+                                                                            <TextBlock FontFamily="Arial" FontSize="11" Foreground="{StaticResource CfMuted}" Margin="0,4,0,0">
+                                                                                <Run Text="qty " /><Run Text="{Binding Quantity, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Sales, Mode=OneWay, StringFormat=£{0:N2}}" FontWeight="Bold" Foreground="{StaticResource CfInk}" />
+                                                                            </TextBlock>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </ScrollViewer>
+                                                <TextBlock Grid.Row="1" Text="No gift cards sold in this period." HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Arial" FontSize="12" Foreground="{StaticResource CfMuted}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding BranchGiftCardQuantity}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </Grid>
 
                                             <!-- Stage 6A.78: the Branch Total footer now matches the formula strip
