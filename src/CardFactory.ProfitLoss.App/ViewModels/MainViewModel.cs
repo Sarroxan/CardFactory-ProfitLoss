@@ -861,6 +861,11 @@ public sealed class MainViewModel : ObservableObject
     public decimal? ReportStaffDiscountValue => _reportStaffDiscounts?.Sum(line => line.DiscountValue);
     public decimal? ReportStaffDiscountQuantity => _reportStaffDiscounts?.Sum(line => line.Quantity);
 
+    /// <summary>One person's staff discount lines (Reports › Staff discount, owner 5 Dec 2026, R4);
+    /// null when the Discounts and Price Overrides report has not been retrieved.</summary>
+    public IReadOnlyList<DiscountLineRecord>? StaffDiscountLinesFor(string operatorId) =>
+        _reportStaffDiscounts?.Where(line => line.OperatorId == operatorId).ToList();
+
     // Stamps (owner, 16 Nov 2026): only the Stamps add-on uses them now - the Reports tile, the
     // Stamp Count and the Team Scorecard tile are gone - so only the report's lines are kept.
     /// <param name="items">The stamp lines (the Stamps department of the all-items report, since
@@ -931,6 +936,9 @@ public sealed class MainViewModel : ObservableObject
         string StaffDiscountFor(string operatorId) => discounts is null
             ? "—"
             : $"£{(discountByOperator.TryGetValue(operatorId, out var value) ? value : 0m):N2}";
+        decimal? StaffDiscountValueFor(string operatorId) => discounts is null
+            ? null
+            : discountByOperator.GetValueOrDefault(operatorId);
 
         var people = activity
             .Select(p => (p.OperatorId, Row: new ReportPersonRow(
@@ -942,11 +950,14 @@ public sealed class MainViewModel : ObservableObject
                 p.NoSales,
                 p.VoidsValue >= VoidsFlagValue,
                 p.TotalRefundsValue >= RefundsFlagValue,
-                StaffDiscountFor(p.OperatorId))))
+                StaffDiscountFor(p.OperatorId),
+                p.OperatorId,
+                StaffDiscountValueFor(p.OperatorId))))
             .ToList();
         // Anyone who gave a staff discount but is not on the Refunds report still appears.
         foreach (var operatorId in discountByOperator.Keys.Where(id => activity.All(p => p.OperatorId != id)))
-            people.Add((operatorId, new ReportPersonRow(operatorId, 0, 0m, 0, 0m, 0, false, false, StaffDiscountFor(operatorId))));
+            people.Add((operatorId, new ReportPersonRow(operatorId, 0, 0m, 0, 0m, 0, false, false, StaffDiscountFor(operatorId),
+                operatorId, StaffDiscountValueFor(operatorId))));
 
         ReportRows.Clear();
         foreach (var (_, row) in people
@@ -1028,4 +1039,11 @@ public sealed record ReportPersonRow(
     int NoSales,
     bool VoidsFlagged,
     bool RefundsFlagged,
-    string StaffDiscount);
+    string StaffDiscount,
+    string OperatorId = "",
+    decimal? StaffDiscountValue = null)
+{
+    /// <summary>Initials for the circle beside the name (R4, 5 Dec 2026).</summary>
+    public string Initials =>
+        string.Concat((Name ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+}

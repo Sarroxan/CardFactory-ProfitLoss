@@ -61,6 +61,7 @@ public partial class MainWindow : Window
         if (DataContext is MainViewModel viewModel)
         {
             viewModel.Operators.CollectionChanged += Operators_CollectionChanged;
+            viewModel.ReportRows.CollectionChanged += ReportRows_CollectionChanged;   // Reports R4
             viewModel.PropertyChanged += ViewModel_PropertyChanged;
             viewModel.Notice += (_, text) => ShowNotice(text);
         }
@@ -622,6 +623,7 @@ public partial class MainWindow : Window
         if (SettingsSectionSegment is not null)
             SettingsSectionSegment.Tag = settings ? "Active" : null;
         if (addOns) RedrawAddOns();
+        if (reports) DrawReports();
         if (settings) LoadSettingsPage();
         var otherThanTeam = branchActive || reports || addOns || settings;
         reports = reports || addOns;

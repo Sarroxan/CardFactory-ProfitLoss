@@ -1429,186 +1429,127 @@
                                      No Sales report every Refresh already downloads. Staff discounts to follow. -->
                                 <Grid x:Name="ReportsModePanel" Height="556" Visibility="Collapsed">
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="42"/>
-                                        <RowDefinition Height="514"/>
+                                        <RowDefinition Height="48"/>
+                                        <RowDefinition Height="96"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
 
-                                    <Canvas Grid.Row="0" Height="42" Width="984" ClipToBounds="False">
-                                        <Border Canvas.Left="28" Canvas.Top="0" Width="956" Height="42"
-                                                Background="{StaticResource CfBlue}" BorderBrush="{StaticResource CfYellow}"
-                                                BorderThickness="3,3,3,0" CornerRadius="16,16,0,0">
-                                            <TextBlock Text="Reports" Style="{StaticResource SectionTitleTextStyle}" />
-                                        </Border>
-                                        <Image Canvas.Left="-4" Canvas.Top="-12" Width="66" Height="66"
-                                               Source="Assets/SectionSmiley.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    </Canvas>
-
-                                    <Border Grid.Row="1" Width="956" Height="514" Margin="28,0,0,0" HorizontalAlignment="Left"
-                                            Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1,0,1,1"
-                                            CornerRadius="0,0,13,13" ClipToBounds="True">
+                                    <!-- Reports R4 (owner, 5 Dec 2026, REPORTS2.png): the dashboard's Chewy title and navy band (the four
+                                         totals), then a tab per report - Voids, Returns, No sales, Staff discount - with a bar per person
+                                         (the £30.00 / £25.00 look-into line drawn on Voids and Returns) and, on the right, the picked
+                                         person's card. Drawn in code (MainWindow.Reports.cs) from the same figures as before; display only. -->
+                                    <Grid Grid.Row="0" Margin="28,0,0,0">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Reports" FontFamily="{StaticResource CfTitleFont}" FontSize="30" Foreground="{StaticResource CfDeepBlue}" />
+                                            <TextBlock Text="{Binding PeriodDisplayText, Mode=OneWay}" FontFamily="Arial" FontSize="11.5" Foreground="{StaticResource CfMuted}" Margin="1,-2,0,0" />
+                                        </StackPanel>
+                                        <Button Content="⟳ Generate reports" Tag="Reports" Height="30" FontSize="11" Padding="14,0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Style="{StaticResource FlooidActionButtonStyle}" Click="GrabFromFlooid_Click" ToolTip="Fetch voids, returns, no sales and staff discounts from Flooid" />
+                                    </Grid>
+                                    <Border Grid.Row="1" Margin="28,4,0,10" Width="956" HorizontalAlignment="Left" CornerRadius="16" Padding="6,8,12,8">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#0A5BC0" Offset="0" />
+                                                <GradientStop Color="#00418F" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
                                         <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Style="{StaticResource HeroTileStyle}">
+                                                <StackPanel>
+                                                    <TextBlock Text="VOIDS" Style="{StaticResource HeroLabelStyle}" />
+                                                    <TextBlock Text="{Binding ReportVoidsValue, StringFormat=£{0:N2}}" Style="{StaticResource HeroValueStyle}" />
+                                                    <TextBlock x:Name="ReportVoidsSub" FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="1" Style="{StaticResource HeroTileStyle}">
+                                                <StackPanel>
+                                                    <TextBlock Text="RETURNS" Style="{StaticResource HeroLabelStyle}" />
+                                                    <TextBlock Text="{Binding ReportRefundsValue, StringFormat=£{0:N2}}" Style="{StaticResource HeroValueStyle}" />
+                                                    <TextBlock x:Name="ReportRefundsSub" FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="2" Style="{StaticResource HeroTileStyle}">
+                                                <StackPanel>
+                                                    <TextBlock Text="NO SALES" Style="{StaticResource HeroLabelStyle}" />
+                                                    <TextBlock Text="{Binding ReportNoSales}" Style="{StaticResource HeroValueStyle}" />
+                                                    <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="drawer opens" /></TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="3" Style="{StaticResource HeroTileStyle}">
+                                                <StackPanel>
+                                                    <TextBlock Text="STAFF DISCOUNT" Style="{StaticResource HeroLabelStyle}" />
+                                                    <TextBlock Text="{Binding ReportStaffDiscountText}" Style="{StaticResource HeroValueStyle}" />
+                                                    <TextBlock FontFamily="Arial" FontSize="10.5" Foreground="#D6E4F5" TextTrimming="CharacterEllipsis"><Run Text="{Binding ReportStaffDiscountDetail, Mode=OneWay}" /></TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <Border Grid.Row="2" Width="956" Margin="28,0,0,0" HorizontalAlignment="Left"
+                                            Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1"
+                                            CornerRadius="16" ClipToBounds="True">
+                                        <Grid Margin="12,6,12,12">
                                             <Grid.RowDefinitions>
-                                                <RowDefinition Height="90"/>
-                                                <RowDefinition Height="30"/>
+                                                <RowDefinition Height="36"/>
                                                 <RowDefinition Height="*"/>
-                                                <RowDefinition Height="30"/>
                                             </Grid.RowDefinitions>
-
-                                            <UniformGrid Grid.Row="0" Rows="1" Margin="14,14,0,14">
-                                                    <Border Margin="0,0,14,0" Height="62" Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" ClipToBounds="True">
-                                                        <Grid>
-                                                            <Grid.RowDefinitions><RowDefinition Height="18"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                                            <Border Background="{StaticResource CfBlueSoft}" CornerRadius="13,13,0,0">
-                                                                <TextBlock Text="VOIDS" Margin="11,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="10" FontWeight="Bold" />
-                                                            </Border>
-                                                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding ReportVoidsValue, StringFormat=£{0:N2}}" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" />
-                                                                <TextBlock Text="{Binding ReportVoidsQuantity, StringFormat='{}{0} items'}" Margin="8,0,0,0" Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="10" VerticalAlignment="Center" />
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Border>
-                                                    <Border Margin="0,0,14,0" Height="62" Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" ClipToBounds="True">
-                                                        <Grid>
-                                                            <Grid.RowDefinitions><RowDefinition Height="18"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                                            <Border Background="{StaticResource CfBlueSoft}" CornerRadius="13,13,0,0">
-                                                                <TextBlock Text="RETURNS" Margin="11,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="10" FontWeight="Bold" />
-                                                            </Border>
-                                                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding ReportRefundsValue, StringFormat=£{0:N2}}" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" />
-                                                                <TextBlock Text="{Binding ReportRefundsQuantity, StringFormat='{}{0} refunds'}" Margin="8,0,0,0" Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="10" VerticalAlignment="Center" />
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Border>
-                                                    <Border Margin="0,0,14,0" Height="62" Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" ClipToBounds="True">
-                                                        <Grid>
-                                                            <Grid.RowDefinitions><RowDefinition Height="18"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                                            <Border Background="{StaticResource CfBlueSoft}" CornerRadius="13,13,0,0">
-                                                                <TextBlock Text="NO SALES" Margin="11,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="10" FontWeight="Bold" />
-                                                            </Border>
-                                                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding ReportNoSales}" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" />
-                                                                <TextBlock Text="drawer opens" Margin="8,0,0,0" Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="10" VerticalAlignment="Center" />
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Border>
-                                                    <Border Margin="0,0,14,0" Height="62" Background="White" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" ClipToBounds="True">
-                                                        <Grid>
-                                                            <Grid.RowDefinitions><RowDefinition Height="18"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                                            <Border Background="{StaticResource CfBlueSoft}" CornerRadius="13,13,0,0">
-                                                                <TextBlock Text="STAFF DISCOUNT" Margin="11,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource CfBlue}" FontFamily="Arial" FontSize="10" FontWeight="Bold" />
-                                                            </Border>
-                                                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding ReportStaffDiscountText}" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" />
-                                                                <TextBlock Text="{Binding ReportStaffDiscountDetail}" Margin="8,0,0,0" Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="10" VerticalAlignment="Center" />
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Border>
-                                                    <!-- Stamps sold (21 Oct 2026, R1) removed from here (owner, 16 Nov 2026): stamps are an
-                                                         add-on now, in the Add-on Sales tab. The four tiles share the row. -->
-                                            </UniformGrid>
-
-                                            <Grid Grid.Row="1" Background="{StaticResource CfBlueSoft}">
-                                                <Grid.ColumnDefinitions><ColumnDefinition Width="232"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="NAME" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,0,0" HorizontalAlignment="Left" />
-                                                <TextBlock Grid.Column="1" Text="VOIDS QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                                                <TextBlock Grid.Column="2" Text="VOIDS VALUE" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                                                <TextBlock Grid.Column="3" Text="RETURNS QTY" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                                                <TextBlock Grid.Column="4" Text="RETURNS VALUE" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                                                <TextBlock Grid.Column="5" Text="NO SALES" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                                                <TextBlock Grid.Column="6" Text="STAFF DISCOUNT" Foreground="{StaticResource CfDeepBlue}" FontFamily="Arial" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                            <Grid Grid.Row="0">
+                                                <Border Width="440" Height="30" HorizontalAlignment="Left" VerticalAlignment="Center" Background="#F4F7FB"
+                                                        BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="10">
+                                                    <UniformGrid Rows="1">
+                                                        <Button x:Name="ReportVoidsTabButton" Content="Voids" Tag="Active" Style="{StaticResource BranchSplitLeftStyle}" Click="ReportTab_Click"/>
+                                                        <Button x:Name="ReportRefundsTabButton" Content="Returns" Style="{StaticResource BranchSplitLeftStyle}" Click="ReportTab_Click"/>
+                                                        <Button x:Name="ReportNoSalesTabButton" Content="No sales" Style="{StaticResource BranchSplitLeftStyle}" Click="ReportTab_Click"/>
+                                                        <Button x:Name="ReportStaffTabButton" Content="Staff discount" Style="{StaticResource BranchSplitRightStyle}" Click="ReportTab_Click"/>
+                                                    </UniformGrid>
+                                                </Border>
+                                                <TextBlock x:Name="ReportTabNote" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Arial" FontSize="10.5"
+                                                           Foreground="{StaticResource CfMuted}" Text="transaction and line voids" />
                                             </Grid>
-
-                                            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                                <!-- Deep check 4: the slim themed scrollbar, as on Team. -->
-                                                <ScrollViewer.Resources>
-                                                    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}" />
-                                                </ScrollViewer.Resources>
-                                                <ItemsControl ItemsSource="{Binding ReportRows}">
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <Grid Height="38">
-                                                                <Grid.ColumnDefinitions><ColumnDefinition Width="232"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                                <Border Grid.ColumnSpan="7" BorderBrush="{StaticResource CfLineSoft}" BorderThickness="0,0,0,1"/>
-                                                                <TextBlock Grid.Column="0" Text="{Binding Name}" Margin="14,0,0,0" HorizontalAlignment="Left" Style="{StaticResource BranchMetricTextStyle}" TextTrimming="CharacterEllipsis"/>
-                                                                <TextBlock Grid.Column="1" Text="{Binding VoidsQuantity}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                <Border Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="8,3" CornerRadius="8">
-                                                                    <Border.Style>
-                                                                        <Style TargetType="Border">
-                                                                            <Setter Property="Background" Value="Transparent"/>
-                                                                            <Style.Triggers>
-                                                                                <DataTrigger Binding="{Binding VoidsFlagged}" Value="True"><Setter Property="Background" Value="#FFF1DC"/></DataTrigger>
-                                                                            </Style.Triggers>
-                                                                        </Style>
-                                                                    </Border.Style>
-                                                                    <TextBlock Text="{Binding VoidsValue, StringFormat=£{0:N2}}">
-                                                                        <TextBlock.Style>
-                                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BranchMetricTextStyle}">
-                                                                                <Style.Triggers>
-                                                                                    <DataTrigger Binding="{Binding VoidsFlagged}" Value="True"><Setter Property="Foreground" Value="#9A5B00"/></DataTrigger>
-                                                                                </Style.Triggers>
-                                                                            </Style>
-                                                                        </TextBlock.Style>
-                                                                    </TextBlock>
-                                                                </Border>
-                                                                <TextBlock Grid.Column="3" Text="{Binding RefundsQuantity}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                <Border Grid.Column="4" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="8,3" CornerRadius="8">
-                                                                    <Border.Style>
-                                                                        <Style TargetType="Border">
-                                                                            <Setter Property="Background" Value="Transparent"/>
-                                                                            <Style.Triggers>
-                                                                                <DataTrigger Binding="{Binding RefundsFlagged}" Value="True"><Setter Property="Background" Value="#FFF1DC"/></DataTrigger>
-                                                                            </Style.Triggers>
-                                                                        </Style>
-                                                                    </Border.Style>
-                                                                    <TextBlock Text="{Binding RefundsValue, StringFormat=£{0:N2}}">
-                                                                        <TextBlock.Style>
-                                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BranchMetricTextStyle}">
-                                                                                <Style.Triggers>
-                                                                                    <DataTrigger Binding="{Binding RefundsFlagged}" Value="True"><Setter Property="Foreground" Value="#9A5B00"/></DataTrigger>
-                                                                                </Style.Triggers>
-                                                                            </Style>
-                                                                        </TextBlock.Style>
-                                                                    </TextBlock>
-                                                                </Border>
-                                                                <TextBlock Grid.Column="5" Text="{Binding NoSales}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                                <TextBlock Grid.Column="6" Text="{Binding StaffDiscount}" Style="{StaticResource BranchMetricTextStyle}"/>
-                                                            </Grid>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </ScrollViewer>
-                                            <!-- Polish 4 (owner, 15 Oct): a friendly empty state instead of a line of grey text. -->
-                                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <StackPanel.Style>
-                                                    <Style TargetType="StackPanel">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding HasReportData}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </StackPanel.Style>
-                                                <Image Width="52" Height="52" Source="Assets/HeaderSmileyFace.png" VerticalAlignment="Center" Opacity="0.9"
-                                                       RenderOptions.BitmapScalingMode="HighQuality" />
-                                                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                                                    <TextBlock Text="No reports yet" FontFamily="{StaticResource CfTitleFont}" FontSize="20" Foreground="{StaticResource CfDeepBlue}" />
-                                                    <TextBlock FontFamily="Arial" FontSize="11" Foreground="{StaticResource CfMuted}" Margin="0,3,0,9">
-                                                        <Run Text="Generate voids, returns, no sales and staff discounts for " /><Run Text="{Binding PeriodDisplayText, Mode=OneWay}" /><Run Text="." />
+                                            <Grid x:Name="ReportCards" Grid.Row="1" Margin="0,6,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="12"/>
+                                                    <ColumnDefinition Width="300"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="14,8,14,8">
+                                                    <DockPanel>
+                                                        <TextBlock x:Name="ReportBarsTitle" DockPanel.Dock="Top" Text="Voids by person" FontFamily="{StaticResource CfTitleFont}" FontSize="19" Foreground="{StaticResource CfDeepBlue}" />
+                                                        <TextBlock x:Name="ReportBarsNote" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,4,0,0" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" Foreground="#C53D46" />
+                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,4,0,0">
+                                                            <ScrollViewer.Resources>
+                                                                <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}" />
+                                                            </ScrollViewer.Resources>
+                                                            <StackPanel x:Name="ReportBars" />
+                                                        </ScrollViewer>
+                                                    </DockPanel>
+                                                </Border>
+                                                <Border Grid.Column="2" BorderBrush="{StaticResource CfLine}" BorderThickness="1" CornerRadius="14" Padding="14,8,14,10">
+                                                    <DockPanel>
+                                                        <TextBlock x:Name="ReportDetailTitle" DockPanel.Dock="Top" FontFamily="{StaticResource CfTitleFont}" FontSize="18" Foreground="{StaticResource CfDeepBlue}" TextTrimming="CharacterEllipsis" />
+                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,4,0,0">
+                                                            <ScrollViewer.Resources>
+                                                                <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource CfTeamScrollBarStyle}" />
+                                                            </ScrollViewer.Resources>
+                                                            <StackPanel x:Name="ReportDetail" />
+                                                        </ScrollViewer>
+                                                    </DockPanel>
+                                                </Border>
+                                            </Grid>
+                                            <!-- Before Generate reports: the empty page (as before, in the new look). -->
+                                            <StackPanel x:Name="ReportEmptyState" Grid.Row="0" Grid.RowSpan="2" Background="White" Visibility="Collapsed">
+                                                <StackPanel HorizontalAlignment="Center" Margin="0,70,0,0">
+                                                    <Image Width="64" Height="64" Source="Assets/HeaderSmileyFace.png" Opacity="0.9" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                    <TextBlock Text="No reports yet" HorizontalAlignment="Center" Margin="0,8,0,0" FontFamily="{StaticResource CfTitleFont}" FontSize="26" Foreground="{StaticResource CfDeepBlue}" />
+                                                    <TextBlock HorizontalAlignment="Center" FontFamily="Arial" FontSize="12.5" Foreground="{StaticResource CfMuted}" Margin="0,4,0,14">
+                                                        <Run Text="Voids, returns, no sales and staff discounts for " /><Run Text="{Binding PeriodDisplayText, Mode=OneWay}" /><Run Text="." />
                                                     </TextBlock>
-                                                    <Button Content="Generate reports" Tag="Reports" Height="28" FontSize="11" HorizontalAlignment="Left" Padding="14,0"
+                                                    <Button Content="⟳ Generate reports" Tag="Reports" Height="36" FontSize="13" HorizontalAlignment="Center" Padding="22,0"
                                                             Style="{StaticResource FlooidActionButtonStyle}" Click="GrabFromFlooid_Click" />
                                                 </StackPanel>
-                                            </StackPanel>
-
-                                            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
-                                                <!-- Owner, 2 Nov 2026 (concept K1): one label each. -->
-                                                <Border Background="#FFF1DC" CornerRadius="7" Padding="7,2">
-                                                    <TextBlock Text="Voids £30.00+" Foreground="#9A5B00" FontFamily="Arial" FontSize="9.5" FontWeight="Bold"/>
-                                                </Border>
-                                                <Border Background="#FFF1DC" CornerRadius="7" Padding="7,2" Margin="5,0,0,0">
-                                                    <TextBlock Text="Refunds £25.00+" Foreground="#9A5B00" FontFamily="Arial" FontSize="9.5" FontWeight="Bold"/>
-                                                </Border>
-                                                <TextBlock Text="highlighted to look into · voids include transaction and line voids" Margin="6,0,0,0"
-                                                           Foreground="{StaticResource CfMuted}" FontFamily="Arial" FontSize="9.5" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Grid>
                                     </Border>
