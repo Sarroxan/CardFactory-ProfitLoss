@@ -850,6 +850,7 @@ public sealed class MainViewModel : ObservableObject
     // as a dash, never as £0.00.
     private IReadOnlyList<OperatorActivityRecord> _reportActivity = Array.Empty<OperatorActivityRecord>();
     private IReadOnlyList<DiscountLineRecord>? _reportStaffDiscounts;
+    private IReadOnlyList<ActivityReasonRecord>? _reportReasons;
     private string _reportStaffDiscountText = "—";
     private string _reportStaffDiscountDetail = string.Empty;
 
@@ -907,6 +908,20 @@ public sealed class MainViewModel : ObservableObject
         _reportAllItems is null
             ? null
             : AddOnSalesSummary.Build(tracked.Where(i => !i.IsStamps || _reportStampItems is not null).ToList(), _reportAllItems, _reportStampItems);
+
+    /// <summary>Reports R4 (5 Dec 2026): the reasons from Flooid's "Detailed by Reason" output, or null
+    /// when they could not be retrieved. Shown on the picked person's card only; no figure uses them.</summary>
+    public void ApplyActivityReasons(IReadOnlyList<ActivityReasonRecord>? reasons)
+    {
+        _reportReasons = reasons;
+        ReportReasonsChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public event EventHandler? ReportReasonsChanged;
+
+    /// <summary>One person's reason lines, or null when the reasons were not retrieved.</summary>
+    public IReadOnlyList<ActivityReasonRecord>? ReasonsFor(string operatorId) =>
+        _reportReasons?.Where(line => line.OperatorId == operatorId).ToList();
 
     public void ApplyActivityReport(IReadOnlyList<OperatorActivityRecord> activity)
     {
@@ -982,6 +997,7 @@ public sealed class MainViewModel : ObservableObject
     {
         _reportActivity = Array.Empty<OperatorActivityRecord>();
         _reportStaffDiscounts = null;
+        _reportReasons = null;
         _reportStampItems = null;
         _reportAllItems = null;
         _reportPeriod = null;

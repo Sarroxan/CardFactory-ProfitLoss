@@ -12,9 +12,10 @@ namespace CardFactory.ProfitLoss.App;
 /// Reports R4 (owner, 5 Dec 2026, REPORTS2.png): a tab per report - Voids, Returns, No sales, Staff discount - each
 /// a bar per person (Voids and Returns with the look-into line drawn at £30.00 / £25.00), and a card on the right
 /// for the person picked. The figures are <see cref="MainViewModel.ReportRows"/> as before; nothing is worked out
-/// differently. Each void's and refund's own lines need Flooid's detailed report, which the app does not fetch yet,
-/// so their cards show the person's totals for now. The staff discount card lists the lines of the Discounts and
-/// Price Overrides report the app already pulls.
+/// differently. Voids, Returns and No sales show the picked person's reasons from the same report's "Detailed by
+/// Reason" output (saved page 21; Flooid has no list of each void with its time or item), falling back to their
+/// totals when the reasons were not retrieved. The staff discount card lists the lines of the Discounts and Price
+/// Overrides report the app already pulls.
 /// </summary>
 public partial class MainWindow
 {
@@ -233,7 +234,7 @@ public partial class MainWindow
         Child = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontFamily = new FontFamily("Arial"), FontSize = 10.5, Foreground = good ? ReportGoodInk : ReportNoteInk },
     };
 
-    private static FrameworkElement DetailLine(string left, string? sub, string right, Brush? rightBrush = null, string? struck = null, bool first = false)
+    private static FrameworkElement DetailLine(string left, string? sub, string right, Brush? rightBrush = null, string? struck = null, bool first = false, string? count = null)
     {
         var g = new Grid { MinHeight = 34, Margin = new Thickness(0, 0, 0, 0) };
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -250,6 +251,12 @@ public partial class MainWindow
             Grid.SetColumn(s, 1);
             g.Children.Add(s);
         }
+        else if (count is not null)
+        {
+            var c = new TextBlock { Text = count, FontFamily = new FontFamily("Arial"), FontSize = 11, Foreground = ReportMuted, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
+            Grid.SetColumn(c, 1);
+            g.Children.Add(c);
+        }
         var r = new TextBlock { Text = right, FontFamily = new FontFamily("Arial"), FontSize = 12.5, FontWeight = FontWeights.Bold, Foreground = rightBrush ?? ReportInk, VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(r, 2);
         g.Children.Add(r);
@@ -264,6 +271,35 @@ public partial class MainWindow
             case ReportTab.Refunds:
             {
                 var voids = _reportTab == ReportTab.Voids;
+                var reasons = vm.ReasonsFor(picked.OperatorId);
+                if (reasons is not null)
+                {
+                    // R4 (owner, 5 Dec 2026, REPORTS3.png): why - from Flooid's "Detailed by Reason".
+                    ReportDetailTitle.Text = voids ? $"{picked.Name} · why voided" : $"{picked.Name} · why refunded";
+                    var mine = reasons.Where(r => voids ? r.IsVoid : r.IsRefund)
+                        .OrderByDescending(r => voids ? r.VoidsValue : r.RefundsValue).ToList();
+                    if (mine.Count == 0)
+                    {
+                        ReportDetail.Children.Add(new TextBlock
+                        {
+                            Text = voids ? "No voids." : "No refunds.", FontFamily = new FontFamily("Arial"), FontSize = 12,
+                            Foreground = ReportMuted, Margin = new Thickness(0, 6, 0, 0),
+                        });
+                        break;
+                    }
+                    var firstReason = true;
+                    foreach (var r in mine)
+                    {
+                        ReportDetail.Children.Add(DetailLine(r.Reason.Length == 0 ? r.Type : r.Reason, r.Reason.Length == 0 ? null : r.Type,
+                            $"£{(voids ? r.VoidsValue : r.RefundsValue):N2}", first: firstReason,
+                            count: (voids ? r.VoidsQuantity : r.RefundsQuantity).ToString()));
+                        firstReason = false;
+                    }
+                    ReportDetail.Children.Add(DetailLine($"{picked.Name} total", null,
+                        $"£{(voids ? picked.VoidsValue : picked.RefundsValue):N2}", (voids ? picked.VoidsFlagged : picked.RefundsFlagged) ? ReportRed : ReportNavy,
+                        count: (voids ? picked.VoidsQuantity : picked.RefundsQuantity).ToString()));
+                    break;
+                }
                 ReportDetailTitle.Text = voids ? $"{picked.Name} · voids" : $"{picked.Name} · returns";
                 var value = voids ? picked.VoidsValue : picked.RefundsValue;
                 var flagged = voids ? picked.VoidsFlagged : picked.RefundsFlagged;
@@ -273,13 +309,33 @@ public partial class MainWindow
                 ReportDetail.Children.Add(DetailLine(flagged ? "Over the look-into line" : "Under the look-into line", null, $"£{limit:N2}", flagged ? ReportRed : ReportMuted));
                 var team = voids ? vm.ReportVoidsValue : vm.ReportRefundsValue;
                 ReportDetail.Children.Add(DetailLine("Everyone", null, $"£{team:N2}"));
-                ReportDetail.Children.Add(NoteBox(voids
-                    ? "Each void's time and item will show here once the app reads Flooid's detailed voids report."
-                    : "Each refund's time and item will show here once the app reads Flooid's detailed refunds report.", false));
+                ReportDetail.Children.Add(NoteBox("The reasons weren't retrieved from Flooid this time. Press Generate reports to try again.", false));
                 break;
             }
             case ReportTab.NoSales:
             {
+                var reasons = vm.ReasonsFor(picked.OperatorId);
+                if (reasons is not null)
+                {
+                    ReportDetailTitle.Text = $"{picked.Name} · why the drawer opened";
+                    var mine = reasons.Where(r => r.IsNoSale).OrderByDescending(r => r.NoSales).ToList();
+                    if (mine.Count == 0)
+                    {
+                        ReportDetail.Children.Add(new TextBlock
+                        {
+                            Text = "No no-sales.", FontFamily = new FontFamily("Arial"), FontSize = 12, Foreground = ReportMuted, Margin = new Thickness(0, 6, 0, 0),
+                        });
+                        break;
+                    }
+                    var firstReason = true;
+                    foreach (var r in mine)
+                    {
+                        ReportDetail.Children.Add(DetailLine(r.Reason.Length == 0 ? r.Type : r.Reason, r.Reason.Length == 0 ? null : r.Type,
+                            r.NoSales.ToString(), first: firstReason));
+                        firstReason = false;
+                    }
+                    break;
+                }
                 ReportDetailTitle.Text = "Compared with the team";
                 var average = everyone.Count == 0 ? 0m : (decimal)everyone.Sum(r => r.NoSales) / everyone.Count;
                 var first = true;

@@ -62,6 +62,7 @@ public partial class MainWindow : Window
         {
             viewModel.Operators.CollectionChanged += Operators_CollectionChanged;
             viewModel.ReportRows.CollectionChanged += ReportRows_CollectionChanged;   // Reports R4
+            viewModel.ReportReasonsChanged += (_, _) => QueueReportDraw();
             viewModel.PropertyChanged += ViewModel_PropertyChanged;
             viewModel.Notice += (_, text) => ShowNotice(text);
         }
@@ -1969,6 +1970,9 @@ public partial class MainWindow : Window
                 () => loginWindow.FetchRefundsVoidsHtmlAsync(startDate, endDate), v => v.FetchRefundsVoidsHtmlAsync(startDate, endDate));
             var discountsPull = AddToPlan(pulls, "Discounts", startDate, endDate, 2.2,
                 () => loginWindow.FetchDiscountsHtmlAsync(startDate, endDate), v => v.FetchDiscountsHtmlAsync(startDate, endDate));
+            // Reports R4 (5 Dec 2026): the same report "Detailed By Reason", for the picked person's card.
+            var reasonsPull = AddToPlan(pulls, "RefundReasons", startDate, endDate, 2.4,
+                () => loginWindow.FetchRefundReasonsHtmlAsync(startDate, endDate), v => v.FetchRefundReasonsHtmlAsync(startDate, endDate));
             var addOnsPull = AddToPlan(pulls, "AllItems", startDate, endDate, 2.0,
                 () => loginWindow.FetchAllItemSalesHtmlAsync(startDate, endDate), v => v.FetchAllItemSalesHtmlAsync(startDate, endDate));
             plan = NewPlan("Generate reports", pulls);
@@ -2009,6 +2013,19 @@ public partial class MainWindow : Window
                 discountsError = ex.Message;
                 viewModel.ApplyStaffDiscounts(null);
                 _staffDiscountPeriod = null;
+            }
+
+            // The reasons only fill the picked person's card: a failure is noted in the log and the
+            // card says they weren't retrieved, nothing else changes.
+            try
+            {
+                var reasonsHtml = await TakeAsync(reasonsPull);
+                viewModel.ApplyActivityReasons(new RefundReasonsReportParser().Parse(reasonsHtml));
+            }
+            catch (Exception ex)
+            {
+                viewModel.ApplyActivityReasons(null);
+                AppFiles.AppendDiagnostic($"[{DateTime.Now:HH:mm:ss}] Refunds by reason not retrieved: {ex.Message}{Environment.NewLine}");
             }
 
             var addOnsNote = await PullAddOnsAsync(viewModel, loginWindow, startDate, endDate, planned: addOnsPull);

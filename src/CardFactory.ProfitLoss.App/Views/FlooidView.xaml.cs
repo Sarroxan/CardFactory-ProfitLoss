@@ -480,7 +480,7 @@ public partial class FlooidView : UserControl
         var succeeded = false;
         try
         {
-            var html = await FetchRefundsVoidsHtmlCoreAsync(fromDate, toDate, timing);
+            var html = await FetchRefundsVoidsHtmlCoreAsync(fromDate, toDate, timing, byReason: false);
             succeeded = true;
             return html;
         }
@@ -490,7 +490,28 @@ public partial class FlooidView : UserControl
         }
     }
 
-    private async Task<string> FetchRefundsVoidsHtmlCoreAsync(DateTime fromDate, DateTime toDate, PhaseLog timing)
+    /// <summary>
+    /// The same Refunds, Voids &amp; No Sales report with Report Output "Detailed By Reason"
+    /// (radio form_model_reportOutput1, saved page 04): per person, the reason the till asked for
+    /// each void, refund and no sale, with how many and how much (saved page 21). Reports R4, 5 Dec 2026.
+    /// </summary>
+    public async Task<string> FetchRefundReasonsHtmlAsync(DateTime fromDate, DateTime toDate)
+    {
+        var timing = new PhaseLog(LogPrefix + "Refunds/Voids by reason");
+        var succeeded = false;
+        try
+        {
+            var html = await FetchRefundsVoidsHtmlCoreAsync(fromDate, toDate, timing, byReason: true);
+            succeeded = true;
+            return html;
+        }
+        finally
+        {
+            timing.Write(succeeded ? "ok" : "failed");
+        }
+    }
+
+    private async Task<string> FetchRefundsVoidsHtmlCoreAsync(DateTime fromDate, DateTime toDate, PhaseLog timing, bool byReason)
     {
         await InitialiseBrowserAsync();
         EnsureReadyForAutomation();
@@ -546,6 +567,18 @@ public partial class FlooidView : UserControl
                     || ((action.includes('submit.action') || action.includes('submit')) && ((body.includes('refund') && body.includes('void')) || text.includes('no sales')));
               }) || forms.find(f => (f.getAttribute('action') || '').toLowerCase().includes('submit'));
               if (!form) return 'ERROR: Refunds/Voids submit form was not found.';
+
+              // Report Output (saved page 04): form_model_reportOutput2 "Summary" (the default) or
+              // form_model_reportOutput1 "Detailed By Reason" (Reports R4, 5 Dec 2026). Picked by id.
+              const outputId = __OUTPUT_ID__;
+              const outputRadio = document.getElementById(outputId);
+              if (outputRadio) {
+                try { outputRadio.click(); } catch (_) {}
+                outputRadio.checked = true;
+                try { outputRadio.dispatchEvent(new Event('change', {bubbles:true})); } catch (_) {}
+              } else if (outputId !== 'form_model_reportOutput2') {
+                return 'ERROR: Refunds/Voids Report Output "Detailed By Reason" (form_model_reportOutput1) was not found.';
+              }
 
               const contextFor = element => ((element.closest('tr')?.innerText || element.parentElement?.innerText || '') + ' ' + (element.name || '')).toLowerCase();
               const fire = element => {
@@ -936,7 +969,8 @@ public partial class FlooidView : UserControl
             .Replace("__FROM__", JsonSerializer.Serialize(from), StringComparison.Ordinal)
             .Replace("__TO__", JsonSerializer.Serialize(to), StringComparison.Ordinal)
             .Replace("__YEAR__", JsonSerializer.Serialize(year), StringComparison.Ordinal)
-            .Replace("__SKIP_DATES__", skipDateEntry ? "true" : "false", StringComparison.Ordinal);
+            .Replace("__SKIP_DATES__", skipDateEntry ? "true" : "false", StringComparison.Ordinal)
+            .Replace("__OUTPUT_ID__", JsonSerializer.Serialize(byReason ? "form_model_reportOutput1" : "form_model_reportOutput2"), StringComparison.Ordinal);
 
         timing.Mark("criteria configured");
         await SubmitCurrentCriteriaAsync(configure, "Refunds/Voids", TimeSpan.FromSeconds(15));
@@ -945,7 +979,7 @@ public partial class FlooidView : UserControl
 
         var reportHtml = await WaitForGeneratedReportHtmlAsync(
             new[] { "refunds", "voids", "operator" },
-            "Refunds, Voids & No Sales — By Operator / Summary",
+            byReason ? "Refunds, Voids & No Sales — By Operator / Detailed by Reason" : "Refunds, Voids & No Sales — By Operator / Summary",
             TimeSpan.FromSeconds(35));
         timing.Mark("report generated and captured");
         return reportHtml;

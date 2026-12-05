@@ -422,6 +422,9 @@ public partial class FlooidLoginWindow : Window
     public Task<string> FetchRefundsVoidsHtmlAsync(DateTime fromDate, DateTime toDate) =>
         FlooidView.FetchRefundsVoidsHtmlAsync(fromDate, toDate);
 
+    public Task<string> FetchRefundReasonsHtmlAsync(DateTime fromDate, DateTime toDate) =>
+        FlooidView.FetchRefundReasonsHtmlAsync(fromDate, toDate);
+
     public Task<string> FetchBranchPerformanceHtmlAsync(DateTime fromDate, DateTime toDate) =>
         FlooidView.FetchBranchPerformanceHtmlAsync(fromDate, toDate);
 
